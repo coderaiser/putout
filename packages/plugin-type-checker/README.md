@@ -13,6 +13,7 @@ npm i @putout/plugin-type-checker -D
 
 ## Rules
 
+- ✅ [add-missing-arrow](#add-missing-arrow);
 - ✅ [add-missing-colon](#add-missing-colon);
 - ✅ [add-missing-spaces](#add-missing-spaces);
 - ✅ [add-missing-tuples](#add-missing-tuples);
@@ -35,6 +36,7 @@ npm i @putout/plugin-type-checker -D
 ```json
 {
     "rules": {
+        "type-checker/add-missing-arrow": "on",
         "type-checker/add-missing-colon": "on",
         "type-checker/add-missing-spaces": "on",
         "type-checker/add-missing-tuples": "on",
@@ -53,6 +55,28 @@ npm i @putout/plugin-type-checker -D
         "type-checker/apply-boolean-operator": "on"
     }
 }
+```
+
+## add-missing-arrow
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/445ad139750e34f61ea228a6d9acde51/6b1806a6d3c05c03bbf55642672a1a2009e4e7b9).
+
+### ❌ Example of incorrect code
+
+```js
+export const beforeIf = createTypeChecker([
+    ['+: !', isInsideArray],
+    ['-: parentPath ->', isCoupleLines],
+]);
+```
+
+### ✅ Example of correct code
+
+```js
+export const beforeIf = createTypeChecker([
+    ['+: -> !', isInsideArray],
+    ['-: parentPath -> !', isCoupleLines],
+]);
 ```
 
 ## add-missing-colon
@@ -421,32 +445,6 @@ const isMoreThenMaxElementLengthInOneLine = createTypeChecker([
     ['-: node.elements.length', '<', 2],
     ['-: node.elements.length', '>', 2],
 ]);
-```
-
-## reverse-comparison
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/be2bb33f5c7ac7b687c1fa856704bc73/e57fa5a3ded571adca03f5bdeb5a0f63a594aa81).
-
-### ❌ Example of incorrect code
-
-```js
-export const ExpressionStatement = {
-    print(path, {indent, print}) {
-        indent();
-        print('__expression');
-        print.newline();
-    },
-};
-```
-
-### ✅ Example of correct code
-
-```js
-export const ExpressionStatement = (path, {indent, print}) => {
-    indent();
-    print('__expression');
-    print.newline();
-};
 ```
 
 ## apply-boolean-operator
