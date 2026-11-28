@@ -62,7 +62,7 @@
   },
   "devDependencies": {
     "@babel/plugin-syntax-typescript": "^8.0.0",
-    "@putout/plugin-eslint-plugin": "^7.0.0",
+    "@putout/plugin-eslint-plugin": "^8.1.0",
     "@putout/test": "^15.0.0",
     "check-dts": "^2.0.0",
     "eslint": "^10.0.0",
