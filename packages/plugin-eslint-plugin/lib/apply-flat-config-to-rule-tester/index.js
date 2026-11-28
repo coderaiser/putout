@@ -18,18 +18,16 @@ export const fix = (path) => {
     ];
 };
 
-export const traverse = ({push}) => ({
-    ObjectExpression(path) {
-        const {parentPath} = path;
-        
-        if (!parentPath.isNewExpression())
-            return;
-        
-        const a = traverseProperties(path, 'languageOptions');
-        
-        if (a.length)
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ObjectExpression',
+];
+export const filter = (path) => {
+    const {parentPath} = path;
+    
+    if (!parentPath.isNewExpression())
+        return false;
+    
+    const a = traverseProperties(path, 'languageOptions');
+    
+    return !a.length;
+};

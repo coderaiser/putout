@@ -19,23 +19,24 @@ export const fix = (path) => {
     replaceWith(path, array);
 };
 
-export const traverse = ({push}) => ({
-    ObjectPattern(path) {
-        const properties = path.get('properties');
+export const include = () => [
+    'ObjectPattern',
+];
+export const filter = (path) => {
+    const properties = path.get('properties');
+    
+    if (!properties.length)
+        return false;
+    
+    for (const [i, prop] of properties.entries()) {
+        if (!isObjectProperty(prop))
+            return false;
         
-        if (!properties.length)
-            return;
+        const {key} = prop.node;
         
-        for (const [i, prop] of properties.entries()) {
-            if (!isObjectProperty(prop))
-                return;
-            
-            const {key} = prop.node;
-            
-            if (i !== key.value)
-                return;
-        }
-        
-        push(path);
-    },
-});
+        if (i !== key.value)
+            return false;
+    }
+    
+    return true;
+};

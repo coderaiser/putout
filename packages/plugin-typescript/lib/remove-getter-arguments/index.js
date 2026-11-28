@@ -4,16 +4,14 @@ export const fix = (path) => {
     path.node.params = [];
 };
 
-export const traverse = ({push}) => ({
-    TSMethodSignature(path) {
-        const {kind} = path.node;
-        
-        if (kind !== 'get')
-            return;
-        
-        if (!path.node.params.length)
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'TSMethodSignature',
+];
+export const filter = (path) => {
+    const {kind} = path.node;
+    
+    if (kind !== 'get')
+        return false;
+    
+    return path.node.params.length;
+};

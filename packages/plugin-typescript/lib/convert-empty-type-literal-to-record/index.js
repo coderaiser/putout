@@ -17,16 +17,12 @@ export const fix = (path) => {
     replaceWith(path, defaultType);
 };
 
-export const traverse = ({push}) => ({
-    TSTypeLiteral(path) {
-        const {node, parentPath} = path;
-        
-        if (node.members.length)
-            return;
-        
-        if (node !== parentPath.node.default)
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'TSTypeLiteral',
+];
+export const filter = ({node, parentPath}) => {
+    if (node.members.length)
+        return false;
+    
+    return node === parentPath.node.default;
+};

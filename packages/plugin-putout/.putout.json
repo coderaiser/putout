@@ -1,7 +1,8 @@
 {
     "match": {
         "*.md{js}": {
-            "putout": "off"
+            "putout": "off",
+            "return/simplify-boolean": "off"
         }
     }
 }

@@ -19,37 +19,37 @@ export const fix = (path) => {
     replaceWithMultiple(path, varNodes);
 };
 
-export const traverse = ({push}) => ({
-    VariableDeclaration(path) {
-        const {
-            node,
-            parent,
-            parentPath,
-        } = path;
+export const include = () => [
+    'VariableDeclaration',
+];
+export const filter = (path) => {
+    const {
+        node,
+        parent,
+        parentPath,
+    } = path;
+    
+    const {declarations} = node;
+    
+    if (parentPath.isExportDeclaration())
+        return false;
+    
+    if (declarations.length === 1)
+        return false;
+    
+    for (const declaration of declarations) {
+        const {name} = declaration.id;
         
-        const {declarations} = node;
-        
-        if (parentPath.isExportDeclaration())
-            return;
-        
-        if (declarations.length === 1)
-            return;
-        
-        for (const declaration of declarations) {
-            const {name} = declaration.id;
-            
-            if (isKeyword(name))
-                return;
-        }
-        
-        const init = node;
-        
-        if (isForStatement(parent, {init}))
-            return;
-        
-        push(path);
-    },
-});
+        if (isKeyword(name))
+            return false;
+    }
+    
+    const init = node;
+    
+    return !isForStatement(parent, {
+        init,
+    });
+};
 
 function getVarNodes({kind, declarations}) {
     const result = [];
