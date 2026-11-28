@@ -7,82 +7,82 @@ const test = createTest(import.meta.url, {
     ],
 });
 
-test('type-checker: transform: remove-trailing-spaces-from-type-checker', (t) => {
-    t.transform('remove-trailing-spaces-from-type-checker');
+test('type-checker: transform: remove-trailing-spaces', (t) => {
+    t.transform('remove-trailing-spaces');
     t.end();
 });
 
-test('type-checker: transform: add-missing-spaces-to-type-checker', (t) => {
-    t.transform('add-missing-spaces-to-type-checker');
+test('type-checker: transform: add-missing-spaces', (t) => {
+    t.transform('add-missing-spaces');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-spaces-from-type-checker', (t) => {
-    t.transform('remove-useless-spaces-from-type-checker');
+test('type-checker: transform: remove-useless-spaces', (t) => {
+    t.transform('remove-useless-spaces');
     t.end();
 });
 
-test('type-checker: transform: check-type-passed-to-type-checker', (t) => {
-    t.transform('check-type-passed-to-type-checker');
+test('type-checker: transform: check-type-passed', (t) => {
+    t.transform('check-type-passed');
     t.end();
 });
 
-test('type-checker: transform: add-missing-tuples-to-type-checker', (t) => {
-    t.transform('add-missing-tuples-to-type-checker');
+test('type-checker: transform: add-missing-tuples', (t) => {
+    t.transform('add-missing-tuples');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-tuples-from-type-checker', (t) => {
-    t.transform('remove-useless-tuples-from-type-checker');
+test('type-checker: transform: remove-useless-tuples', (t) => {
+    t.transform('remove-useless-tuples');
     t.end();
 });
 
-test('type-checker: transform: merge-tuples-of-type-checkers', (t) => {
-    t.transform('merge-tuples-of-type-checkers');
+test('type-checker: transform: merge-tuples', (t) => {
+    t.transform('merge-tuples');
     t.end();
 });
 
-test('type-checker: transform: add-missing-colon-to-type-checker', (t) => {
-    t.transform('add-missing-colon-to-type-checker');
+test('type-checker: transform: add-missing-colon', (t) => {
+    t.transform('add-missing-colon');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-colon-from-type-checker', (t) => {
-    t.transform('remove-useless-colon-from-type-checker');
+test('type-checker: transform: remove-useless-colon', (t) => {
+    t.transform('remove-useless-colon');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-not-from-type-checker', (t) => {
-    t.transform('remove-useless-not-from-type-checker');
+test('type-checker: transform: remove-useless-not', (t) => {
+    t.transform('remove-useless-not');
     t.end();
 });
 
-test('type-checker: transform: reverse-comparison-in-type-checker', (t) => {
-    t.transform('reverse-comparison-in-type-checker');
+test('type-checker: transform: reverse-comparison', (t) => {
+    t.transform('reverse-comparison');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-path-from-type-checker', (t) => {
-    t.transform('remove-useless-path-from-type-checker');
+test('type-checker: transform: remove-useless-path', (t) => {
+    t.transform('remove-useless-path');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-arrow-from-type-checker', (t) => {
-    t.transform('remove-useless-arrow-from-type-checker');
+test('type-checker: transform: remove-useless-arrow', (t) => {
+    t.transform('remove-useless-arrow');
     t.end();
 });
 
-test('type-checker: transform: add-missing-arrow-to-type-checker', (t) => {
-    t.transform('add-missing-arrow-to-type-checker');
+test('type-checker: transform: add-missing-arrow', (t) => {
+    t.transform('add-missing-arrow');
     t.end();
 });
 
-test('type-checker: transform: apply-boolean-operator-to-type-checker', (t) => {
-    t.transform('apply-boolean-operator-to-type-checker');
+test('type-checker: transform: apply-boolean-operator', (t) => {
+    t.transform('apply-boolean-operator');
     t.end();
 });
 
-test('type-checker: transform: remove-useless-success-from-type-checker', (t) => {
-    t.transform('remove-useless-success-from-type-checker');
+test('type-checker: transform: remove-useless-success', (t) => {
+    t.transform('remove-useless-success');
     t.end();
 });

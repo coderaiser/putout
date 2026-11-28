@@ -1,37 +1,37 @@
-import * as applyBooleanOperatorToTypeChecker from './apply-boolean-operator-to-type-checker/index.js';
-import * as addMissingArrowToTypeChecker from './add-missing-arrow-to-type-checker/index.js';
-import * as removeUselessArrowFromTypeChecker from './remove-useless-arrow-from-type-checker/index.js';
-import * as removeUselessPathFromTypeChecker from './remove-useless-path-from-type-checker/index.js';
-import * as reverseComparisonInTypeChecker from './reverse-comparison-in-type-checker/index.js';
-import * as removeUselessNotFromTypeChecker from './remove-useless-not-from-type-checker/index.js';
-import * as removeUselessColonFromTypeChecker from './remove-useless-colon-from-type-checker/index.js';
-import * as addMissingColonToTypeChecker from './add-missing-colon-to-type-checker/index.js';
-import * as mergeTuplesOfTypeCheckers from './merge-tuples-of-type-checkers/index.js';
-import * as checkIfSuccessPossibleInTypeChecker from './check-if-success-possible-in-type-checker/index.js';
-import * as removeUselessTuplesFromTypeChecker from './remove-useless-tuples-from-type-checker/index.js';
-import * as addMissingTuplesToTypeChecker from './add-missing-tuples-to-type-checker/index.js';
-import * as checkTypePassedToTypeChecker from './check-type-passed-to-type-checker/index.js';
-import * as removeUselessSpacesFromTypeChecker from './remove-useless-spaces-from-type-checker/index.js';
-import * as addMissingSpacesToTypeChecker from './add-missing-spaces-to-type-checker/index.js';
-import * as removeTrailingSpacesFromTypeChecker from './remove-trailing-spaces-from-type-checker/index.js';
-import * as removeUselessSuccessFromTypeChecker from './remove-useless-success-from-type-checker/index.js';
+import * as applyBooleanOperator from './apply-boolean-operator/index.js';
+import * as addMissingArrow from './add-missing-arrow/index.js';
+import * as removeUselessArrow from './remove-useless-arrow/index.js';
+import * as removeUselessPath from './remove-useless-path/index.js';
+import * as reverseComparison from './reverse-comparison/index.js';
+import * as removeUselessNot from './remove-useless-not/index.js';
+import * as removeUselessColon from './remove-useless-colon/index.js';
+import * as addMissingColon from './add-missing-colon/index.js';
+import * as mergeTuples from './merge-tuples/index.js';
+import * as checkIfSuccessPossible from './check-if-success-possible/index.js';
+import * as removeUselessTuples from './remove-useless-tuples/index.js';
+import * as addMissingTuples from './add-missing-tuples/index.js';
+import * as checkTypePassed from './check-type-passed/index.js';
+import * as removeUselessSpaces from './remove-useless-spaces/index.js';
+import * as addMissingSpaces from './add-missing-spaces/index.js';
+import * as removeTrailingSpaces from './remove-trailing-spaces/index.js';
+import * as removeUselessSuccess from './remove-useless-success/index.js';
 
 export const rules = {
-    'remove-useless-success-from-type-checker': removeUselessSuccessFromTypeChecker,
-    'remove-trailing-spaces-from-type-checker': removeTrailingSpacesFromTypeChecker,
-    'add-missing-spaces-to-type-checker': addMissingSpacesToTypeChecker,
-    'remove-useless-spaces-from-type-checker': removeUselessSpacesFromTypeChecker,
-    'check-type-passed-to-type-checker': checkTypePassedToTypeChecker,
-    'add-missing-tuples-to-type-checker': addMissingTuplesToTypeChecker,
-    'remove-useless-tuples-from-type-checker': removeUselessTuplesFromTypeChecker,
-    'check-if-success-possible-in-type-checker': checkIfSuccessPossibleInTypeChecker,
-    'merge-tuples-of-type-checkers': mergeTuplesOfTypeCheckers,
-    'add-missing-colon-to-type-checker': addMissingColonToTypeChecker,
-    'remove-useless-colon-from-type-checker': removeUselessColonFromTypeChecker,
-    'remove-useless-not-from-type-checker': removeUselessNotFromTypeChecker,
-    'reverse-comparison-in-type-checker': reverseComparisonInTypeChecker,
-    'remove-useless-path-from-type-checker': removeUselessPathFromTypeChecker,
-    'remove-useless-arrow-from-type-checker': removeUselessArrowFromTypeChecker,
-    'add-missing-arrow-to-type-checker': addMissingArrowToTypeChecker,
-    'apply-boolean-operator-to-type-checker': applyBooleanOperatorToTypeChecker,
+    'remove-useless-success': removeUselessSuccess,
+    'remove-trailing-spaces': removeTrailingSpaces,
+    'add-missing-spaces': addMissingSpaces,
+    'remove-useless-spaces': removeUselessSpaces,
+    'check-type-passed': checkTypePassed,
+    'add-missing-tuples': addMissingTuples,
+    'remove-useless-tuples': removeUselessTuples,
+    'check-if-success-possible': checkIfSuccessPossible,
+    'merge-tuples': mergeTuples,
+    'add-missing-colon': addMissingColon,
+    'remove-useless-colon': removeUselessColon,
+    'remove-useless-not': removeUselessNot,
+    'reverse-comparison': reverseComparison,
+    'remove-useless-path': removeUselessPath,
+    'remove-useless-arrow': removeUselessArrow,
+    'add-missing-arrow': addMissingArrow,
+    'apply-boolean-operator': applyBooleanOperator,
 };
