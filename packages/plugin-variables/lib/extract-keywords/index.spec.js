@@ -50,6 +50,11 @@ test('putout: plugin-variables: extract-keywords: transform: let-no-init', (t) =
     t.end();
 });
 
+test('putout: plugin-variables: extract-keywords: transform: literals', (t) => {
+    t.transform('literals');
+    t.end();
+});
+
 test('putout: plugin-variables: extract-keywords: transform: destr', (t) => {
     t.transform('destr');
     t.end();

@@ -67,6 +67,11 @@ test('putout: plugin-convert-webpack-to-rspack: apply-global-define: transform: 
     t.end();
 });
 
+test('putout: plugin-convert-webpack-to-rspack: apply-global-define: transform: other-import', (t) => {
+    t.transform('other-import');
+    t.end();
+});
+
 test('putout: plugin-convert-webpack-to-rspack: apply-global-define: no transform: export-not-object', (t) => {
     t.noTransform('export-not-object');
     t.end();

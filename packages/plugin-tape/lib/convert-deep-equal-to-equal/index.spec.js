@@ -27,6 +27,11 @@ test('plugin-tape: convert-deep-equal-to-equal: transform: string', (t) => {
     t.end();
 });
 
+test('plugin-tape: convert-deep-equal-to-equal: transform: string-literal', (t) => {
+    t.transform('string-literal');
+    t.end();
+});
+
 test('plugin-tape: convert-deep-equal-to-equal: transform: number', (t) => {
     t.transform('number');
     t.end();
