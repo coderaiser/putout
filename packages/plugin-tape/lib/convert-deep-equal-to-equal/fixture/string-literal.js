@@ -1,0 +1,1 @@
+t.deepEqual(result, 'hello');

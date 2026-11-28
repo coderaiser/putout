@@ -20,6 +20,11 @@ test('remove duplicate-keys: report: names', (t) => {
     t.end();
 });
 
+test('remove duplicate-keys: no report: spread-member', (t) => {
+    t.noReport('spread-member');
+    t.end();
+});
+
 test('remove duplicate-keys: report: spread', (t) => {
     t.report('spread', `Avoid duplicate keys: 'a', 'b'`);
     t.end();
