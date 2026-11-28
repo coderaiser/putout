@@ -21,28 +21,26 @@ export const fix = (path) => {
     remove(parentPath);
 };
 
-export const traverse = ({push}) => ({
-    ObjectExpression(path) {
-        if (path.node.innerComments)
-            return;
-        
-        if (path.node.properties.length)
-            return;
-        
-        if (!path.parentPath.isObjectProperty())
-            return;
-        
-        if (hasSpread(path))
-            return;
-        
-        const names = getPropertyNames(path);
-        
-        if (names.includes('ignores'))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ObjectExpression',
+];
+export const filter = (path) => {
+    if (path.node.innerComments)
+        return false;
+    
+    if (path.node.properties.length)
+        return false;
+    
+    if (!path.parentPath.isObjectProperty())
+        return false;
+    
+    if (hasSpread(path))
+        return false;
+    
+    const names = getPropertyNames(path);
+    
+    return !names.includes('ignores');
+};
 
 const getName = ({key}) => extract(key);
 

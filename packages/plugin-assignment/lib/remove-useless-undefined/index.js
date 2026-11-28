@@ -13,18 +13,18 @@ export const fix = (path) => {
     remove(path);
 };
 
-export const traverse = ({push}) => ({
-    ObjectProperty(path) {
-        const {parentPath} = path.parentPath;
-        
-        if (!isAssignmentPattern(parentPath))
-            return;
-        
-        const valuePath = path.get('value');
-        
-        if (!isIdentifier(valuePath.node, {name: 'undefined'}))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ObjectProperty',
+];
+export const filter = (path) => {
+    const {parentPath} = path.parentPath;
+    
+    if (!isAssignmentPattern(parentPath))
+        return false;
+    
+    const valuePath = path.get('value');
+    
+    return isIdentifier(valuePath.node, {
+        name: 'undefined',
+    });
+};

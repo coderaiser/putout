@@ -13,21 +13,17 @@ export const fix = (path) => {
     remove(path);
 };
 
-export const traverse = ({push}) => ({
-    ClassMethod(path) {
-        const {node} = path;
-        
-        if (node.key.name !== 'constructor')
-            return;
-        
-        if (node.body.body.length > 1)
-            return;
-        
-        const [first] = node.body.body;
-        
-        if (!isCallExpression(first?.expression) || !isSuper(first.expression.callee))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ClassMethod',
+];
+export const filter = ({node}) => {
+    if (node.key.name !== 'constructor')
+        return false;
+    
+    if (node.body.body.length > 1)
+        return false;
+    
+    const [first] = node.body.body;
+    
+    return isCallExpression(first?.expression) && Boolean(isSuper(first.expression.callee));
+};

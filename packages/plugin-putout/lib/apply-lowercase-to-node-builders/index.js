@@ -20,31 +20,29 @@ export const fix = (path) => {
     path.node.name = newName;
 };
 
-export const traverse = ({push}) => ({
-    ReferencedIdentifier(path) {
-        const {name} = path.node;
-        const [first, second] = name;
-        
-        const bindingPath = getBindingPath(path, name);
-        
-        if (!isVariableDeclarator(bindingPath))
-            return;
-        
-        if (!isIdentifier(bindingPath.node.init, {name: 'types'}))
-            return;
-        
-        if (!/[A-Z]/.test(first))
-            return;
-        
-        if (!/[a-z]/.test(second) && !/^(TS|JSX)/.test(name))
-            return;
-        
-        if (!types[name])
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ReferencedIdentifier',
+];
+export const filter = (path) => {
+    const {name} = path.node;
+    const [first, second] = name;
+    
+    const bindingPath = getBindingPath(path, name);
+    
+    if (!isVariableDeclarator(bindingPath))
+        return false;
+    
+    if (!isIdentifier(bindingPath.node.init, {name: 'types'}))
+        return false;
+    
+    if (!/[A-Z]/.test(first))
+        return false;
+    
+    if (!/[a-z]/.test(second) && !/^(TS|JSX)/.test(name))
+        return false;
+    
+    return types[name];
+};
 
 const getNewName = (name) => {
     if (name.startsWith('TS')) {

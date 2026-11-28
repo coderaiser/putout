@@ -13,22 +13,20 @@ export const fix = (path) => {
     path.parentPath.node.shorthand = true;
 };
 
-export const traverse = ({push}) => ({
-    AssignmentPattern(path) {
-        if (!isObjectProperty(path.parentPath))
-            return;
-        
-        if (path.parentPath.node.shorthand)
-            return;
-        
-        const {name} = path.parentPath.node.key;
-        
-        if (name === path.node.right.name)
-            return;
-        
-        if (getBinding(path, name))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'AssignmentPattern',
+];
+export const filter = (path) => {
+    if (!isObjectProperty(path.parentPath))
+        return false;
+    
+    if (path.parentPath.node.shorthand)
+        return false;
+    
+    const {name} = path.parentPath.node.key;
+    
+    if (name === path.node.right.name)
+        return false;
+    
+    return !getBinding(path, name);
+};

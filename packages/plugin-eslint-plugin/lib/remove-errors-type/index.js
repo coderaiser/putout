@@ -9,18 +9,18 @@ export const fix = (path) => {
     remove(path);
 };
 
-export const traverse = ({push}) => ({
-    ObjectProperty(path) {
-        const {key} = path.node;
-        
-        if (!isIdentifier(key, {name: 'type'}))
-            return;
-        
-        const {parentPath} = path.parentPath.parentPath;
-        
-        if (!isIdentifier(parentPath.node.key, {name: 'errors'}))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ObjectProperty',
+];
+export const filter = (path) => {
+    const {key} = path.node;
+    
+    if (!isIdentifier(key, {name: 'type'}))
+        return false;
+    
+    const {parentPath} = path.parentPath.parentPath;
+    
+    return isIdentifier(parentPath.node.key, {
+        name: 'errors',
+    });
+};

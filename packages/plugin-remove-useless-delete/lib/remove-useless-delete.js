@@ -13,19 +13,17 @@ export const fix = (path) => {
     remove(path);
 };
 
-export const traverse = ({push}) => ({
-    UnaryExpression(path) {
-        const {argument, operator} = path.node;
-        
-        if (operator !== 'delete')
-            return;
-        
-        if (isMemberExpression(argument))
-            return;
-        
-        if (isOptionalMemberExpression(argument))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'UnaryExpression',
+];
+export const filter = (path) => {
+    const {argument, operator} = path.node;
+    
+    if (operator !== 'delete')
+        return false;
+    
+    if (isMemberExpression(argument))
+        return false;
+    
+    return !isOptionalMemberExpression(argument);
+};

@@ -1772,6 +1772,43 @@ export const scan = (root, {push, progress, crawlFile}) => {
 ### ❌ Example of incorrect code
 
 ```js
+export const traverse = ({push}) => ({
+    AssignmentExpression(path) {
+        const {left} = path.node;
+        
+        if (!isIdentifier(left))
+            return;
+        
+        if (left.name === 'exports')
+            return;
+        
+        push(path);
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+export const include = () => [
+    'AssignmentExpression',
+];
+export const filter = (path) => {
+    const {left} = path.node;
+    
+    if (!isIdentifier(left))
+        return false;
+    
+    if (left.name === 'exports')
+        return false;
+    
+    return true;
+};
+```
+
+### ❌ Example of incorrect code
+
+```js
 module.exports.match = () => ({
     '__a = __b': (vars, path) => {},
 });

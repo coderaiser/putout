@@ -11,21 +11,19 @@ export const fix = (path) => {
     rename(path, 'eslint', 'putout');
 };
 
-export const traverse = ({push}) => ({
-    'const __object = predefined'(path) {
-        const properties = path.get('declarations.0.id.properties');
-        
-        const {eslint, putout} = getPredefined(properties);
-        
-        if (!eslint || putout)
-            return;
-        
-        if (isRulesdir(eslint.scope.bindings))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'const __object = predefined',
+];
+export const filter = (path) => {
+    const properties = path.get('declarations.0.id.properties');
+    
+    const {eslint, putout} = getPredefined(properties);
+    
+    if (!eslint || putout)
+        return false;
+    
+    return !isRulesdir(eslint.scope.bindings);
+};
 
 function getPredefined(properties) {
     const result = {};

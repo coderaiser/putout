@@ -18,18 +18,15 @@ const isBabelTypes = (path) => path.get('arguments.0').isStringLiteral({
     value: '@babel/types',
 });
 
-export const traverse = ({push}) => ({
-    CallExpression(path) {
-        if (!isRequire(path))
-            return;
-        
-        if (!isBabelTypes(path))
-            return;
-        
-        push(path);
-    },
-});
-
+export const include = () => [
+    'CallExpression',
+];
+export const filter = (path) => {
+    if (!isRequire(path))
+        return false;
+    
+    return isBabelTypes(path);
+};
 export const fix = (path) => {
     replaceWith(path, astRequire);
 };

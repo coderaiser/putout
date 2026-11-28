@@ -25,24 +25,25 @@ export const fix = (path) => {
     replaceWith(path, objectExpression(properties));
 };
 
-export const traverse = ({push}) => ({
-    ArrayExpression(path) {
-        if (!isObjectProperty(path.parentPath))
-            return;
-        
-        const keyPath = path.parentPath.get('key');
-        const name = extract(keyPath);
-        
-        if (name !== 'plugins')
-            return;
-        
-        const {elements} = path.node;
-        
-        for (const element of elements) {
-            if (!isIdentifier(element))
-                return;
-        }
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ArrayExpression',
+];
+export const filter = (path) => {
+    if (!isObjectProperty(path.parentPath))
+        return false;
+    
+    const keyPath = path.parentPath.get('key');
+    const name = extract(keyPath);
+    
+    if (name !== 'plugins')
+        return false;
+    
+    const {elements} = path.node;
+    
+    for (const element of elements) {
+        if (!isIdentifier(element))
+            return false;
+    }
+    
+    return true;
+};

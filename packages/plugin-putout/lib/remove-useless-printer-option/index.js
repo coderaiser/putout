@@ -13,23 +13,23 @@ export const fix = (path) => {
     remove(path);
 };
 
-export const traverse = ({push}) => ({
-    ObjectProperty(path) {
-        const {value} = path.node;
-        
-        if (value.value !== 'putout')
-            return;
-        
-        const {parentPath} = path.parentPath;
-        
-        if (!isCallExpression(parentPath))
-            return;
-        
-        const name = 'createTest';
-        
-        if (!isIdentifier(parentPath.node.callee, {name}))
-            return;
-        
-        push(path);
-    },
-});
+export const include = () => [
+    'ObjectProperty',
+];
+export const filter = (path) => {
+    const {value} = path.node;
+    
+    if (value.value !== 'putout')
+        return false;
+    
+    const {parentPath} = path.parentPath;
+    
+    if (!isCallExpression(parentPath))
+        return false;
+    
+    const name = 'createTest';
+    
+    return isIdentifier(parentPath.node.callee, {
+        name,
+    });
+};
