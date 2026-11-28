@@ -13,49 +13,49 @@ npm i @putout/plugin-type-checker -D
 
 ## Rules
 
-- ✅ [add-missing-colon-to-type-checker](#add-missing-colon-to-type-checker);
-- ✅ [add-missing-spaces-to-type-checker](#add-missing-spaces-to-type-checker);
-- ✅ [add-missing-tuples-to-type-checker](#add-missing-tuples-to-type-checker);
-- ✅ [check-if-success-possible-in-type-checker](#check-if-success-possible-in-type-checker);
-- ✅ [check-type-passed-to-type-checker](#check-type-passed-to-type-checker);
-- ✅ [merge-tuples-of-type-checkers](#merge-tuples-of-type-checkers);
-- ✅ [remove-trailing-spaces-from-type-checker](#remove-trailing-spaces-from-type-checker);
-- ✅ [remove-useless-arrow-from-type-checker](#remove-useless-arrow-from-type-checker);
-- ✅ [remove-useless-colon-from-type-checker](#remove-useless-colon-from-type-checker);
-- ✅ [remove-useless-not-from-type-checker](#remove-useless-not-from-type-checker);
-- ✅ [remove-useless-path-from-type-checker](#remove-useless-path-from-type-checker);
-- ✅ [remove-useless-spaces-from-type-checker](#remove-useless-spaces-from-type-checker);
-- ✅ [remove-useless-success-from-type-checker](#remove-useless-success-from-type-checker);
-- ✅ [remove-useless-tuples-from-type-checker](#remove-useless-tuples-from-type-checker);
-- ✅ [reverse-comparison-in-type-checker](#reverse-comparison-in-type-checker);
-- ✅ [apply-boolean-operator-to-type-checker](#apply-boolean-operator-to-type-checker);
+- ✅ [add-missing-colon](#add-missing-colon);
+- ✅ [add-missing-spaces](#add-missing-spaces);
+- ✅ [add-missing-tuples](#add-missing-tuples);
+- ✅ [check-if-success-possible](#check-if-success-possible);
+- ✅ [check-type-passed](#check-type-passed);
+- ✅ [merge-tuples](#merge-tuples);
+- ✅ [remove-trailing-spaces](#remove-trailing-spaces);
+- ✅ [remove-useless-arrow](#remove-useless-arrow);
+- ✅ [remove-useless-colon](#remove-useless-colon);
+- ✅ [remove-useless-not](#remove-useless-not);
+- ✅ [remove-useless-path](#remove-useless-path);
+- ✅ [remove-useless-spaces](#remove-useless-spaces);
+- ✅ [remove-useless-success](#remove-useless-success);
+- ✅ [remove-useless-tuples](#remove-useless-tuples);
+- ✅ [reverse-comparison](#reverse-comparison);
+- ✅ [apply-boolean-operator](#apply-boolean-operator);
 
 ## Config
 
 ```json
 {
     "rules": {
-        "type-checker/add-missing-colon-to-type-checker": "on",
-        "type-checker/add-missing-spaces-to-type-checker": "on",
-        "type-checker/add-missing-tuples-to-type-checker": "on",
-        "type-checker/check-if-success-possible-in-type-checker": "on",
-        "type-checker/check-type-passed-to-type-checker": "on",
-        "type-checker/merge-tuples-of-type-checkers": "on",
-        "type-checker/remove-trailing-spaces-from-type-checker": "on",
-        "type-checker/remove-useless-arrow-from-type-checker": "on",
-        "type-checker/remove-useless-colon-from-type-checker": "on",
-        "type-checker/remove-useless-not-from-type-checker": "on",
-        "type-checker/remove-useless-path-from-type-checker": "on",
-        "type-checker/remove-useless-spaces-from-type-checker": "on",
-        "type-checker/remove-useless-success-from-type-checker": "on",
-        "type-checker/remove-useless-tuples-from-type-checker": "on",
-        "type-checker/reverse-comparison-in-type-checker": "on",
-        "type-checker/apply-boolean-operator-to-type-checker": "on"
+        "type-checker/add-missing-colon": "on",
+        "type-checker/add-missing-spaces": "on",
+        "type-checker/add-missing-tuples": "on",
+        "type-checker/check-if-success-possible": "on",
+        "type-checker/check-type-passed": "on",
+        "type-checker/merge-tuples": "on",
+        "type-checker/remove-trailing-spaces": "on",
+        "type-checker/remove-useless-arrow": "on",
+        "type-checker/remove-useless-colon": "on",
+        "type-checker/remove-useless-not": "on",
+        "type-checker/remove-useless-path": "on",
+        "type-checker/remove-useless-spaces": "on",
+        "type-checker/remove-useless-success": "on",
+        "type-checker/remove-useless-tuples": "on",
+        "type-checker/reverse-comparison": "on",
+        "type-checker/apply-boolean-operator": "on"
     }
 }
 ```
 
-## add-missing-colon-to-type-checker
+## add-missing-colon
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/97d38d9bee0586deb8c627c19e399a27/889646df2dcfcfe86f7eb0efb6e3ed5791701f58).
 
@@ -77,7 +77,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## add-missing-spaces-to-type-checker
+## add-missing-spaces
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/2451cd51ebd3dfd20c32b6d22ca176b7/bd593860ff4bb2d66e06cf95bbe103cb1203129d).
 
@@ -99,7 +99,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## add-missing-tuples-to-type-checker
+## add-missing-tuples
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/9fdfda423df3af9b0f08541710706299/0259bba117997861fe7573bad5477282f4df8554).
 
@@ -127,7 +127,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## check-if-success-possible-in-type-checker
+## check-if-success-possible
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/4164addec1e1b2bb93ad7caf3ed13ad8/b04dc172f4094ea6b6902ec54deee779aba6b944).
 When you have only negative branch defined in type checker it never never succeeds (`+`), and always returns false.
@@ -172,7 +172,7 @@ const isSimpleAfterObject = createTypeChecker([
 ]);
 ```
 
-## check-type-passed-to-type-checker
+## check-type-passed
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/9b35f5f2f23bece832f0f87c929d30e2/b08df8ef8ce6c2a03bceebe6119846c45a78a119).
 
@@ -198,7 +198,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## merge-tuples-of-type-checkers
+## merge-tuples
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/7351b8359ac3da967e9b4b80d49b51da/74de1543f6e129f6e22f38e2eb597abce6c122a6).
 
@@ -222,7 +222,7 @@ export const isNewlineAfterComma = createTypeChecker([
 ]);
 ```
 
-## remove-trailing-spaces-from-type-checker
+## remove-trailing-spaces
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/91d33e39485c31e76b534ad8447ba4db/abca8d21ad6edc1f6fed23edb05fa166677f11d6).
 
@@ -242,7 +242,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## remove-useless-arrow-from-type-checker
+## remove-useless-arrow
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/c12c37b793192eadb60fac332d95cc3b/3f4aa557c65897f4967712f30e51c29483feddc8).
 
@@ -264,7 +264,7 @@ const isTwoLongStringsInsideArray = createTypeChecker([
 ]);
 ```
 
-## remove-useless-colon-from-type-checker
+## remove-useless-colon
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/49a35399bd43d56bfd0221b3a0ace3b0/3ff3bdc8cb5f2a06786e9b616252d1b5f506dd73).
 
@@ -286,7 +286,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## remove-useless-not-from-type-checker
+## remove-useless-not
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/051b981021fd1e048b675106f0850211/2022b9797125016d4e5c5e6b5d4e066ab2e103ad).
 
@@ -308,7 +308,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## remove-useless-path-from-type-checker
+## remove-useless-path
 
 Selector always starts from `path`, so it can be `parentPath.`, or `node.`, but never `path.`, since it is self reference.
 
@@ -330,7 +330,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## remove-useless-spaces-from-type-checker
+## remove-useless-spaces
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/2e90aa74898a496b488f9c369801b47a/fbd700d965952e80588ec61054b3ed7aee4d17a2).
 
@@ -350,7 +350,7 @@ export const beforeIf = createTypeChecker([
 ]);
 ```
 
-## remove-useless-success-from-type-checker
+## remove-useless-success
 
 When the last route is a bare success (`+ -> +`), the fail route before it that checks a negated type is redundant: invert it into a success route and remove the trailing one.
 
@@ -375,7 +375,7 @@ const isSingleMethod = createTypeChecker([
 ]);
 ```
 
-## remove-useless-tuples-from-type-checker
+## remove-useless-tuples
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/f53f386b607115e0a96f7e294e34761e/cefd72aba4fcade59bbf8faa59739bac5c2fe057).
 
@@ -397,7 +397,7 @@ export const allStrings = createTypeChecker([
 ]);
 ```
 
-## reverse-comparison-in-type-checker
+## reverse-comparison
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/ae2335d32022de240e918ce077144767/f25c5a11f746fe532f81adede991286cb77d1b11).
 
@@ -423,7 +423,7 @@ const isMoreThenMaxElementLengthInOneLine = createTypeChecker([
 ]);
 ```
 
-## reverse-comparison-in-type-checker
+## reverse-comparison
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/be2bb33f5c7ac7b687c1fa856704bc73/e57fa5a3ded571adca03f5bdeb5a0f63a594aa81).
 
@@ -449,7 +449,7 @@ export const ExpressionStatement = (path, {indent, print}) => {
 };
 ```
 
-## apply-boolean-operator-to-type-checker
+## apply-boolean-operator
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/053946bd010f04ad87e148c648d3af32/a69e0182048d692747b34df94ac4ce0b47d49f33).
 

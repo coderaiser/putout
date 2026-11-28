@@ -38,6 +38,6 @@ test('putout: type-checker: enabled', (t) => {
         },
     }))).join();
     
-    t.match(result, 'type-checker/apply-boolean-operator-to-type-checker');
+    t.match(result, 'type-checker/apply-boolean-operator');
     t.end();
 });
