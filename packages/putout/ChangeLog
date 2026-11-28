@@ -1,3 +1,9 @@
+2026.11.28, v42.26.7
+
+feature:
+- 6d268a362 putout: @putout/plugin-type-checker v2.0.0
+- 8a7a44ab2 @putout/plugin-type-checker: get rid of sufixes
+
 2026.11.28, v42.26.6
 
 feature:
