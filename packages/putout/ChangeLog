@@ -1,3 +1,9 @@
+2026.11.28, v42.26.6
+
+feature:
+- 84778dfb1 putout: @putout/plugin-eslint v16.0.0
+- 7c994216a eslint-plugin-putout: @putout/plugin-eslint-plugin v8.1.0
+
 2026.11.28, v42.26.5
 
 feature:
