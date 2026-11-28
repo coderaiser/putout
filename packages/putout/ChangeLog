@@ -1,3 +1,16 @@
+2026.11.28, v42.26.5
+
+feature:
+- 8132b161d putout: @putout/plugin-remove-useless-constructor v4.0.0
+- c3d47fa82 @putout/plugin-remove-useless-constructor: drop support of 🐊 < 42
+- 18216e562 @putout/plugin-eslint: drop support of 🐊 < 42
+- 1b243b31b putout: apply type checker
+- 709ed5c9a @putout/plugin-putout: convert-traverse-to-include: ESM: add support
+- 9d6cf58ec @putout/plugin-type-checker: remove-iseless-success-from-type-checker: add
+- a09357aaa @putout/plugin-assignment: convert-to-seclaration: apply type checker
+- 1e29d95d2 @putout/plugin-github: update-actions: actions/cache@6
+- 206309413 @putout/plugin-math: apply-numeric-separators: add support of prefixes
+
 2026.11.28, v42.26.4
 
 fix:
