@@ -1,6 +1,9 @@
 import {operator, types} from 'putout';
 
-const {getBinding} = operator;
+const {
+    getBinding,
+    createTypeChecker,
+} = operator;
 
 const {
     isIdentifier,
@@ -10,9 +13,19 @@ const {
     isArrayExpression,
 } = types;
 
+const isIncludes = createTypeChecker([
+    ['-: -> !MemberExpression'],
+    ['+: property.name', '=', 'includes'],
+]);
+
 export const report = () => `Extract result from assertion`;
 export const match = () => ({
-    't.__(__a(__b))': (vars, path) => !getBinding(path, 'result'),
+    't.__(__a(__b))': ({__a}, path) => {
+        if (getBinding(path, 'result'))
+            return false;
+        
+        return !isIncludes(__a);
+    },
     't.__a(__b, __c)': ({__a, __b, __c}, path) => {
         if (!/equal/i.test(__a.name))
             return false;

@@ -1,5 +1,6 @@
 import {createTest} from '@putout/test';
 import * as plugin from './index.js';
+import * as convertOkToMatch from '../convert-ok-to-match/index.js';
 
 const test = createTest(import.meta.url, {
     plugins: [
@@ -54,5 +55,12 @@ test('tape: extract-result-from-assertion: transform: no-expected', (t) => {
 
 test('tape: extract-result-from-assertion: transform: no-t', (t) => {
     t.transform('no-t');
+    t.end();
+});
+
+test('tape: extract-result-from-assertion: transform: convert-ok-to-match', (t) => {
+    t.transform('convert-ok-to-match', {
+        'tape/convert-ok-to-match': convertOkToMatch,
+    });
     t.end();
 });
