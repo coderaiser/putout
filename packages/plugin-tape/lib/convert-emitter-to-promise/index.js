@@ -5,12 +5,19 @@ import {
     types,
 } from 'putout';
 
+const {entries} = Object;
+
 const {
     compare,
     getTemplateValues,
+    compareAny,
 } = operator;
 
-const {isProgram} = types;
+const {
+    isProgram,
+    isAwaitExpression,
+} = types;
+
 const ON_ANY = `__e.on(__o, (__r) => __body)`;
 const ON_ANY_NO_RESULT = `__e.on(__o, () => __body)`;
 const ON_END = `__e.on('end', () => __body)`;
@@ -32,55 +39,106 @@ export const replace = () => ({
     'test(__a, async (__args) => __body)': doReplace,
 });
 
-function doMatch({__body}) {
-    for (const codeLine of __body.body) {
-        const {
-            expression = codeLine,
-        } = codeLine;
+const SKIP_KEYS = new Set([
+    'loc',
+    'start',
+    'end',
+    'range',
+    'leadingComments',
+    'trailingComments',
+    'innerComments',
+]);
+
+function hasAwaitExpression(node) {
+    if (!node || typeof node !== 'object')
+        return false;
+    
+    if (Array.isArray(node))
+        return node.some(hasAwaitExpression);
+    
+    if (isAwaitExpression(node))
+        return true;
+    
+    if (!node.type)
+        return false;
+    
+    for (const key of Object.keys(node)) {
+        if (SKIP_KEYS.has(key))
+            continue;
         
-        if (compare(expression, ON_END))
-            return true;
-        
-        if (compare(expression, ON_ANY))
-            return true;
-        
-        if (compare(expression, ON_ANY_NO_RESULT))
+        if (hasAwaitExpression(node[key]))
             return true;
     }
     
     return false;
 }
 
-function doReplace({__a}, path) {
-    declareOnce(path);
+const hasLaterAwait = (body, i) => body
+    .slice(i + 1)
+    .some(hasAwaitExpression);
+
+function doMatch({__body}) {
+    const {body} = __body;
     
-    const arg = path.get('arguments.1').node;
-    
-    arg.async = true;
-    
-    const {body} = arg.body;
-    const n = body.length;
-    
-    for (let i = 0; i < n; i++) {
-        let nodes = [];
-        const current = body[i];
+    for (const [i, codeLine] of body.entries()) {
+        const {
+            expression = codeLine,
+        } = codeLine;
         
+        if (!compareAny(expression, [ON_END, ON_ANY, ON_ANY_NO_RESULT]))
+            continue;
+        
+        if (hasLaterAwait(body, i))
+            continue;
+        
+        return true;
+    }
+    
+    return false;
+}
+
+const GET_NODES = {
+    [ON_ERROR]: getErrorNodes,
+    [ON_END]: getEndNodes,
+    [ON_ANY]: getAnyNodes,
+    [ON_ANY_NO_RESULT]: getAnyNoResultNodes,
+};
+
+function parseGetNode(expression) {
+    for (const [template, fn] of entries(GET_NODES)) {
+        if (compare(expression, template))
+            return fn;
+    }
+    
+    return null;
+}
+
+function doReplace({__a}, path) {
+    const arg = path.get('arguments.1').node;
+    const originalBody = arg.body.body;
+    let bodyModified = false;
+    
+    arg.body.body = originalBody.flatMap((current, i) => {
         const {
             expression = current,
         } = current;
         
-        if (compare(expression, ON_ERROR))
-            nodes = getErrorNodes(expression);
-        else if (compare(expression, ON_END))
-            nodes = getEndNodes(expression);
-        else if (compare(expression, ON_ANY))
-            nodes = getAnyNodes(expression);
-        else if (compare(expression, ON_ANY_NO_RESULT))
-            nodes = getAnyNoResultNodes(expression);
-        else
-            continue;
+        if (hasLaterAwait(originalBody, i))
+            return [current];
         
-        body.splice(i, 1, ...nodes);
+        const getNodes = parseGetNode(expression);
+        
+        if (!getNodes)
+            return [current];
+        
+        bodyModified = true;
+        
+        return getNodes(expression);
+    });
+    
+    if (bodyModified) {
+        declareOnce(path);
+        arg.async = true;
     }
     
     const {code} = generate(arg.body);

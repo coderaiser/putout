@@ -46,3 +46,8 @@ test('plugin-tape: convert-emitter-to-promise: template', (t) => {
     t.transform('template');
     t.end();
 });
+
+test('plugin-tape: convert-emitter-to-promise: function: trailing-await', (t) => {
+    t.noTransform('trailing-await');
+    t.end();
+});
