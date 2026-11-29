@@ -1,14 +1,16 @@
-# @putout/plugin-convert-webpack-to-rspack [![NPM version][NPMIMGURL]][NPMURL]
+# @putout/plugin-rspack [![NPM version][NPMIMGURL]][NPMURL]
 
-[NPMIMGURL]: https://img.shields.io/npm/v/@putout/plugin-convert-webpack-to-rspack.svg?style=flat&longCache=true
-[NPMURL]: https://npmjs.org/package/@putout/plugin-convert-webpack-to-rspack "npm"
+[NPMIMGURL]: https://img.shields.io/npm/v/@putout/plugin-rspack.svg?style=flat&longCache=true
+[NPMURL]: https://npmjs.org/package/@putout/plugin-rspack "npm"
 
 🐊[**Putout**](https://github.com/coderaiser/putout) plugin to convert `webpack.config.js` to [rspack](https://rspack.dev). *Not bundled*.
+
+Renamed to [@putout/plugin-rspack](https://npmjs.org/package/@putout/plugin-rspack).
 
 ## Install
 
 ```
-npm i putout @putout/plugin-convert-webpack-to-rspack -D
+npm i putout @putout/plugin-rspack -D
 ```
 
 ## Rules
@@ -25,13 +27,12 @@ npm i putout @putout/plugin-convert-webpack-to-rspack -D
 ```json
 {
     "rules": {
-        "convert-webpack-to-rspack/apply-asset-type": "on",
-        "convert-webpack-to-rspack/apply-global-define": "on",
-        "convert-webpack-to-rspack/apply-library-object": "on",
-        "convert-webpack-to-rspack/apply-rspack-import": "on",
-        "convert-webpack-to-rspack/apply-swc-loader": "on",
-        
-        "convert-webpack-to-rspack/remove-webpackbar": "on"
+        "rspack/apply-asset-type": "on",
+        "rspack/apply-global-define": "on",
+        "rspack/apply-library-object": "on",
+        "rspack/apply-rspack-import": "on",
+        "rspack/apply-swc-loader": "on",
+        "rspack/remove-webpackbar": "on"
     }
 }
 ```
