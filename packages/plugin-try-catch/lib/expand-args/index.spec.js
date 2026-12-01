@@ -33,6 +33,16 @@ test('plugin-tape: expand-try-catch-arguments: not-call', (t) => {
     t.end();
 });
 
+test('plugin-try-catch: expand-args: chained-call', (t) => {
+    t.noTransform('chained-call');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: spread-array', (t) => {
+    t.noTransform('spread-array');
+    t.end();
+});
+
 test('plugin-tape: expand-try-catch-arguments: no-expand', (t) => {
     t.noReport('no-expand');
     t.end();

@@ -6,10 +6,9 @@ const {
     remove,
     getBindingPath,
     extract,
+    createTypeChecker,
 } = operator;
 
-// moved nodes keep old location, and 'declare-before-reference'
-// thinks they are referenced before declaration: endless loop
 const removeLoc = (node) => {
     traverseFast(node, (current) => {
         delete current.loc;
@@ -19,6 +18,12 @@ const removeLoc = (node) => {
     
     return node;
 };
+
+const isSupportedCallee = createTypeChecker([
+    '-: node.object -> CallExpression',
+    '-: node.object.elements.0 -> SpreadElement',
+    '+: -> +',
+]);
 
 export const report = () => `Expand 'tryCatch()' arguments`;
 
@@ -42,6 +47,10 @@ export const match = () => ({
             return false;
         
         const calleePath = bodyPath.get('callee');
+        
+        if (!isSupportedCallee(calleePath))
+            return false;
+        
         const calleeName = extract(calleePath);
         
         return getBindingPath(path, calleeName);
