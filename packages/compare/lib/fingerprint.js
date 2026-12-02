@@ -64,7 +64,8 @@ const get = (current, path) => {
     return current;
 };
 
-const findMismatch = (node, leaves) => leaves.find(([path, value]) => get(node, path) !== value);
+const hasMismatch = (node) => ([path, value]) => get(node, path) !== value;
+const findMismatch = (node, leaves) => leaves.find(hasMismatch(node));
 
 const cache = new WeakMap();
 
