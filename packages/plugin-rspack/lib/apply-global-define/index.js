@@ -124,4 +124,3 @@ function hasWrongPlugins(path) {
     
     return pluginsProp && !isArrayExpression(pluginsProp.get('value'));
 }
-
