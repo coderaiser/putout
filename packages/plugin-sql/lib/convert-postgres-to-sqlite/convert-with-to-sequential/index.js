@@ -6,7 +6,14 @@ const {
     isCallExpression,
     tsAsExpression,
     tsLiteralType,
+    isIdentifier,
 } = types;
+
+const isReturning = ({callee}) => {
+    return isIdentifier(callee, {
+        name: 'returning',
+    });
+};
 
 export const report = () => `Use sequential queries instead of 'WITH'`;
 export const include = () => [
@@ -45,7 +52,7 @@ export const fix = (path) => {
             
             rewriteReferences(insertNode);
             
-            const returningIdx = insertNode.arguments.findIndex((a) => a.callee?.name === 'returning');
+            const returningIdx = insertNode.arguments.findIndex(isReturning);
             
             if (returningIdx >= 0) {
                 const returningNode = insertNode.arguments[returningIdx];
@@ -65,3 +72,4 @@ export const fix = (path) => {
     
     arrayPath.node.elements.splice(index, 1, ...statements);
 };
+
