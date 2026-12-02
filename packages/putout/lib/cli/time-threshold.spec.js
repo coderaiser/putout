@@ -1,5 +1,8 @@
 import {test} from 'supertape';
-import {getAnomalies, getThreshold} from './time-threshold.js';
+import {
+    getAnomalies,
+    getOtsuThreshold,
+} from './time-threshold.js';
 
 // The expected value comes from an independent Python implementation.
 const MATCH = [
@@ -46,14 +49,14 @@ const MATCH = [
 ];
 
 test('putout: cli: time-threshold: fewer than 3 values', (t) => {
-    const result = getThreshold([1, 2]);
+    const result = getOtsuThreshold([1, 2]);
     
     t.notOk(result);
     t.end();
 });
 
 test('putout: cli: time-threshold: all values are equal', (t) => {
-    const result = getThreshold([
+    const result = getOtsuThreshold([
         2,
         2,
         2,
@@ -65,7 +68,7 @@ test('putout: cli: time-threshold: all values are equal', (t) => {
 });
 
 test('putout: cli: time-threshold: one high group', (t) => {
-    const result = getThreshold([
+    const result = getOtsuThreshold([
         1,
         10,
         1,
@@ -79,7 +82,7 @@ test('putout: cli: time-threshold: one high group', (t) => {
 });
 
 test('putout: cli: time-threshold: high group is larger than half', (t) => {
-    const result = getThreshold([
+    const result = getOtsuThreshold([
         5,
         5,
         4,
@@ -93,7 +96,7 @@ test('putout: cli: time-threshold: high group is larger than half', (t) => {
 });
 
 test('putout: cli: time-threshold: group of equal values is not split', (t) => {
-    const result = getThreshold([
+    const result = getOtsuThreshold([
         10,
         10,
         1,
@@ -106,7 +109,7 @@ test('putout: cli: time-threshold: group of equal values is not split', (t) => {
 });
 
 test('putout: cli: time-threshold: same variance: first split wins', (t) => {
-    const result = getThreshold([
+    const result = getOtsuThreshold([
         10,
         5,
         5,
@@ -119,7 +122,7 @@ test('putout: cli: time-threshold: same variance: first split wins', (t) => {
 });
 
 test('putout: cli: time-threshold: reference data', (t) => {
-    const result = getThreshold(MATCH);
+    const result = getOtsuThreshold(MATCH);
     const expected = 0.89;
     
     t.equal(result, expected);

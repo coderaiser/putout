@@ -6,9 +6,50 @@ const FIELDS = [
     'find',
 ];
 
-// Otsu method: split the values in two groups,
-// so that the variance between the groups is the largest.
-export const getThreshold = (values) => {
+const round = (a) => Math.round(a * 1000) / 1000;
+const getFieldValue = (field) => (rule) => rule[field];
+
+export const getAnomalies = (rules) => {
+    const thresholds = {};
+    
+    for (const field of FIELDS) {
+        const values = rules
+            .map(getFieldValue(field))
+            .filter(Boolean)
+            .map(round);
+        
+        const threshold = getOtsuThreshold(values);
+        
+        thresholds[field] = threshold || null;
+    }
+    
+    const flags = [];
+    
+    for (const rule of rules) {
+        const set = new Set();
+        
+        for (const field of FIELDS) {
+            const threshold = thresholds[field];
+            
+            if (!threshold)
+                continue;
+            
+            const fieldValue = round(rule[field]);
+            
+            if (fieldValue >= threshold)
+                set.add(field);
+        }
+        
+        flags.push(set);
+    }
+    
+    return {
+        thresholds,
+        flags,
+    };
+};
+
+export const getOtsuThreshold = (values) => {
     const n = values.length;
     
     if (n < 3)
@@ -53,42 +94,4 @@ export const getThreshold = (values) => {
         return null;
     
     return sorted[best.k - 1];
-};
-
-// values are compared as they are shown: whole milliseconds,
-// so a value that shows as 0.000s is never an anomaly
-const round = (a) => Math.round(a * 1000) / 1000;
-
-export const getAnomalies = (rules) => {
-    const thresholds = {};
-    
-    for (const field of FIELDS) {
-        const values = rules
-            .filter((rule) => rule[field] !== undefined)
-            .map((rule) => round(rule[field]));
-        
-        const threshold = getThreshold(values);
-        
-        thresholds[field] = threshold || null;
-    }
-    
-    const flags = [];
-    
-    for (const rule of rules) {
-        const set = new Set();
-        
-        for (const field of FIELDS) {
-            const threshold = thresholds[field];
-            
-            if (threshold !== null && round(rule[field]) >= threshold)
-                set.add(field);
-        }
-        
-        flags.push(set);
-    }
-    
-    return {
-        thresholds,
-        flags,
-    };
 };
