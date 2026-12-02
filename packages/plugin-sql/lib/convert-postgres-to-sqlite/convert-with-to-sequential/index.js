@@ -27,30 +27,14 @@ export const fix = (path) => {
     
     const aliases = new Map(namedQueries.map((node) => [node.left.name, `${node.left.name}_id`]));
     
-    const rewriteReferences = (node) => {
-        for (const arg of node.arguments) {
-            if (isCallExpression(arg) && arg.callee.name === 'from') {
-                const [fromArg] = arg.arguments;
-                
-                const alias = aliases.get(fromArg.name);
-                
-                if (alias)
-                    arg.arguments[0] = stringLiteral(`:${alias}`);
-            }
-            
-            if (arg.arguments)
-                rewriteReferences(arg);
-        }
-    };
-    
-    rewriteReferences(finalStatement);
+    rewriteReferences(finalStatement, aliases);
     
     const statements = [
         ...namedQueries.map((node) => {
             const alias = aliases.get(node.left.name);
             const insertNode = node.right;
             
-            rewriteReferences(insertNode);
+            rewriteReferences(insertNode, aliases);
             
             const returningIdx = insertNode.arguments.findIndex(isReturning);
             
@@ -73,3 +57,18 @@ export const fix = (path) => {
     arrayPath.node.elements.splice(index, 1, ...statements);
 };
 
+const rewriteReferences = (node, aliases) => {
+    for (const arg of node.arguments) {
+        if (isCallExpression(arg) && arg.callee.name === 'from') {
+            const [fromArg] = arg.arguments;
+            
+            const alias = aliases.get(fromArg.name);
+            
+            if (alias)
+                arg.arguments[0] = stringLiteral(`:${alias}`);
+        }
+        
+        if (arg.arguments)
+            rewriteReferences(arg, aliases);
+    }
+};
