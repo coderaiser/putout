@@ -82,6 +82,8 @@ function restoreLeadingComments(node, ownLeadingComments) {
     delete node.leadingComments;
 }
 
+const isOwn = (own) => (comment) => !own.includes(comment);
+
 function mergeComments(own, comments) {
     if (!own)
         return comments;
@@ -89,7 +91,7 @@ function mergeComments(own, comments) {
     if (!comments)
         return own;
     
-    const rest = comments.filter((comment) => !own.includes(comment));
+    const rest = comments.filter(isOwn(own));
     
     return [...own, ...rest];
 }
