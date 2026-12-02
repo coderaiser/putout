@@ -225,6 +225,7 @@
         "apply-shorthand-properties",
         "apply-starts-with",
         "apply-template-literals",
+        "apply-to-reversed",
         "apply-to-sorted",
         "apply-overrides",
         "arguments",
