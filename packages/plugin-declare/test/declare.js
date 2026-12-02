@@ -128,7 +128,7 @@ test('putout: plugin: declare: options-declarations', (t) => {
 
 test('putout: plugin: declare: pipe', (t) => {
     t.transformCode('await pipe([stream]);', montag`
-        import pipe from 'pipe-io';\n
+        import {pipe} from 'pipe-io';\n
         await pipe([stream]);\n
     `);
     t.end();

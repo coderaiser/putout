@@ -34,7 +34,7 @@ export const declare = () => ({
     currify: `import currify from 'currify'`,
     wraptile: `import wraptile from 'wraptile'`,
     fullstore: `import {fullstore} from 'fullstore'`,
-    pipe: `import pipe from 'pipe-io'`,
+    pipe: `import {pipe} from 'pipe-io'`,
     pullout: `import {pullout} from 'pullout'`,
     chalk: `import chalk from 'chalk'`,
     table: `import table from 'table'`,
