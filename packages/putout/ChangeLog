@@ -1,3 +1,8 @@
+2026.12.02, v42.27.0
+
+feature:
+- 9a3144e13 @putout/plugin-apply-to-reversed: add
+
 2026.12.02, v42.26.8
 
 fix:
