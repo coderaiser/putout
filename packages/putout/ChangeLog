@@ -1,3 +1,26 @@
+2026.12.02, v42.26.8
+
+fix:
+- 8b0651523 @putout/operate: replace-with-multiple: simplify
+- 9e726a939 plugin-tape/apply-stub: exclude variables used before declaration
+- bc38f6d1e @putout/plugin-try-catch: expand-args: chained calls and spread arrays: exclude
+
+feature:
+- 8a78d02a1 putout: cli: time-threshold: simplify
+- 33ada3469 @putout/plugin-declare: pipe-io
+- a55cb90db @putout/plugin-tape: extract-result-from-assertion: improve support of convert-ok-to-match
+- 0d7c872e4 @putout/plugin-rspack: renamed from @putout/plugin-convet-webpack-to-rspack
+- 36157f34e putout: @putout/plugin-type-checker v2.0.0
+- a478b1163 @putout/plugin-type-checker: get rid of sufixes
+- ed00e0dee putout: @putout/plugin-eslint v16.0.0
+- 835e93c38 eslint-plugin-putout: @putout/plugin-eslint-plugin v8.1.0
+- 22745134e putout: @putout/plugin-remove-useless-constructor v4.0.0
+- 38d4a7a1c @putout/plugin-remove-useless-constructor: drop support of 🐊 < 42
+- de2586b5b @putout/plugin-eslint: drop support of 🐊 < 42
+- 7ff7231c7 putout: apply type checker
+- 495f97bc5 @putout/plugin-putout: convert-traverse-to-include: ESM: add support
+- 21f7ea545 @putout/plugin-type-checker: remove-useless-success-from-type-checker: add
+
 2026.11.28, v42.26.7
 
 feature:
