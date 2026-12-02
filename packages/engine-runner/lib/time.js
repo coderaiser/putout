@@ -167,6 +167,12 @@ const convert = (rule, entry) => {
     return result;
 };
 
+const addTotal = ({pass, runs, ns}) => ({
+    pass,
+    runs,
+    total: toSeconds(ns),
+});
+
 export const getTime = () => {
     const list = [];
     
@@ -181,11 +187,7 @@ export const getTime = () => {
         rules: list,
         passes: passes
             .filter(Boolean)
-            .map(({pass, runs, ns}) => ({
-                pass,
-                runs,
-                total: toSeconds(ns),
-            })),
+            .map(addTotal),
     };
 };
 
