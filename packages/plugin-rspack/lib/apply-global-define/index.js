@@ -4,6 +4,20 @@ import {
     template,
 } from 'putout';
 
+const createHasProperty = (name, propertyName) => (properties) => {
+    for (const property of properties) {
+        const is = isIdentifier(property[propertyName], {
+            name,
+        });
+        
+        if (is)
+            return true;
+    }
+};
+
+const hasGlobal = createHasProperty('global', 'key');
+const hasRspack = createHasProperty('rspack', 'imported');
+
 const {
     createTypeChecker,
     getProperty,
@@ -65,14 +79,6 @@ export const fix = (path) => {
 const includesNode = (a) => isStringLiteral(a) && a.value.includes('node');
 const hasNode = (a) => isArray(a) && a.some(includesNode);
 
-const hasGlobal = (properties) => properties.some(({key}) => isIdentifier(key, {
-    name: 'global',
-}));
-
-const hasRspack = (specifiers) => specifiers.some(({imported}) => isIdentifier(imported, {
-    name: 'rspack',
-}));
-
 const isNodeTarget = createTypeChecker([
     ['+: node.value', includesNode],
     ['+: node.value.elements', hasNode],
@@ -118,3 +124,4 @@ function hasWrongPlugins(path) {
     
     return pluginsProp && !isArrayExpression(pluginsProp.get('value'));
 }
+
