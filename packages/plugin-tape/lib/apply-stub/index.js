@@ -1,32 +1,35 @@
-import {template, types} from 'putout';
+import {
+    template,
+    types,
+    operator,
+} from 'putout';
 
 const {
-    isAwaitExpression,
     isUnaryExpression,
     isThrowStatement,
     isBlockStatement,
-    isCallExpression,
+    isVariableDeclarator,
 } = types;
 
+const {createTypeChecker} = operator;
+
 const REJECTS = template('stub().rejects(A)');
+
+const isMatch = createTypeChecker([
+    ['-: -> CallExpression'],
+    ['-: -> AwaitExpression'],
+    ['-', isUsedBeforeDeclaration],
+    ['+: -> !BlockStatement'],
+    ['+: node.body.length -> -'],
+    ['+: node.body.0 -> ThrowStatement'],
+]);
 
 export const report = () => `Use 'stub()' instead of creating a function`;
 
 export const match = () => ({
-    'async () => __a': ({__a}) => {
-        if (isCallExpression(__a))
-            return false;
-        
-        if (isAwaitExpression(__a))
-            return false;
-        
-        if (!isBlockStatement(__a))
-            return true;
-        
-        if (!__a.body.length)
-            return true;
-        
-        return isThrowStatement(__a.body[0]);
+    'async () => __a': (vars, path) => {
+        const bodyPath = path.get('body');
+        return isMatch(bodyPath);
     },
 });
 
@@ -48,3 +51,23 @@ export const replace = () => ({
         return 'stub().resolves(__a)';
     },
 });
+
+function isUsedBeforeDeclaration(path) {
+    const declaratorPath = path.findParent(isVariableDeclarator);
+    
+    if (!declaratorPath)
+        return false;
+    
+    let used = false;
+    
+    path.traverse({
+        ReferencedIdentifier(identifierPath) {
+            const binding = identifierPath.scope.getBinding(identifierPath.node.name);
+            
+            if (binding && binding.path.node === declaratorPath.node)
+                used = true;
+        },
+    });
+    
+    return used;
+}

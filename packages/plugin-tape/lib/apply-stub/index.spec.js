@@ -42,3 +42,8 @@ test('plugin-tape: apply-stub: no report: await', (t) => {
     t.noReport('await');
     t.end();
 });
+
+test('plugin-tape: apply-stub: no report: array-await', (t) => {
+    t.noReport('array-await');
+    t.end();
+});
