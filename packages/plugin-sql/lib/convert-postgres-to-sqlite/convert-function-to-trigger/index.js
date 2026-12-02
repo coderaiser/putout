@@ -1,5 +1,8 @@
 import {types} from 'putout';
 
+const not = (fn) => (...a) => !fn(...a);
+const partial = (fn, a) => (b) => fn(a, b);
+
 const {
     identifier,
     callExpression,
@@ -7,25 +10,31 @@ const {
     arrayExpression,
     isArrayExpression,
     isCallExpression,
+    isIdentifier,
 } = types;
 
-const isCall = (name) => (node) => isCallExpression(node) && node.callee.name === name;
 const isReturn = ({callee}) => /^return(Old|New|Null)$/.test(callee.name);
+const deepClone = (a) => cloneNode(a, true);
 
 const isFunction = (name) => (node) => {
-    if (!isCall('createFunction')(node))
+    if (!isCall('createFunction', node))
         return false;
     
     return node.arguments[0].name === name && isArrayExpression(node.arguments.at(-1));
 };
 
 const isExecute = (name) => (node) => {
-    if (!isCall('createTrigger')(node))
+    if (!isCall('createTrigger', node))
         return false;
     
     const last = node.arguments.at(-1);
     
-    return isCall('execute')(last) && last.arguments[0].name === name;
+    if (!isCall('execute', last))
+        return false;
+    
+    const [firstArg] = last.arguments;
+    
+    return firstArg.name === name;
 };
 
 const findFunction = (path) => {
@@ -34,7 +43,7 @@ const findFunction = (path) => {
     
     const execute = path.node.arguments.at(-1);
     
-    if (!isCall('execute')(execute))
+    if (!isCall('execute', execute))
         return null;
     
     const [name] = execute.arguments;
@@ -59,11 +68,11 @@ export const fix = (path) => {
     const body = createFunction.arguments
         .at(-1)
         .elements
-        .filter((node) => !isReturn(node))
-        .map((node) => cloneNode(node, true));
+        .filter(not(isReturn))
+        .map(deepClone);
     
     const {arguments: args} = node;
-    const orReplace = args.findIndex(isCall('orReplace'));
+    const orReplace = args.findIndex(partial(isCall, 'orReplace'));
     
     args.splice(-1, 1, arrayExpression(body));
     
@@ -74,4 +83,15 @@ export const fix = (path) => {
         return;
     
     elements.splice(elements.indexOf(createFunction), 1);
+};
+
+const isCall = (name, node) => {
+    if (!isCallExpression(node))
+        return false;
+    
+    const {callee} = node;
+    
+    return isIdentifier(callee, {
+        name,
+    });
 };
