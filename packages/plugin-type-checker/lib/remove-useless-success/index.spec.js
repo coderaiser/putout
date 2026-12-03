@@ -8,12 +8,17 @@ const test = createTest(import.meta.url, {
 });
 
 test('printer: remove-useless-success: report', (t) => {
-    t.report('remove-useless-success', `Merge useless success route with fail route: '-: node.properties.0 -> !ObjectMethod' -> '+: node.properties.0 -> ObjectMethod'`);
+    t.report('remove-useless-success', `'-: node.properties.0 -> !ObjectMethod' -> '+: node.properties.0 -> ObjectMethod'`);
     t.end();
 });
 
 test('printer: remove-useless-success: transform', (t) => {
     t.transform('remove-useless-success');
+    t.end();
+});
+
+test('printer: remove-useless-success: transform: remove-useless-success-not', (t) => {
+    t.transform('remove-useless-success-not');
     t.end();
 });
 

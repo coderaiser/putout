@@ -14,8 +14,7 @@ const isEmptyBlock = createTypeChecker([
     ['-: parentPath -> FunctionDeclaration'],
     ['-: parentPath -> ObjectMethod'],
     ['-: parentPath -> ClassMethod'],
-    ['-: parentPath -> CatchClause'],
-    ['+: -> +'],
+    ['+: parentPath -> !CatchClause'],
 ]);
 
 const {

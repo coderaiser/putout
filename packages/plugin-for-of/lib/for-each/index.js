@@ -40,8 +40,7 @@ const isSupportedParent = createTypeChecker([
     '-: parentPath -> ReturnStatement',
     '-: parentPath -> SequenceExpression',
     '-: parentPath -> ConditionalExpression',
-    '-: parentPath -> VariableDeclarator',
-    '+: -> +',
+    '+: parentPath -> !VariableDeclarator',
 ]);
 
 export const report = () => `Use 'for-of' instead of 'forEach()'`;

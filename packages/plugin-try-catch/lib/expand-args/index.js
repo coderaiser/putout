@@ -21,8 +21,7 @@ const removeLoc = (node) => {
 
 const isSupportedCallee = createTypeChecker([
     '-: node.object -> CallExpression',
-    '-: node.object.elements.0 -> SpreadElement',
-    '+: -> +',
+    '+: node.object.elements.0 -> !SpreadElement',
 ]);
 
 export const report = () => `Expand 'tryCatch()' arguments`;

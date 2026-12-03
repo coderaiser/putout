@@ -13,14 +13,14 @@ const {
 } = operator;
 
 const SUCCESS = /^\+\s*:?\s*->\s*\+$/;
-const FAIL_NOT = /^-(.*->\s*)!(\w+)$/;
+const FAIL = /^-(.*->\s*)(!?)(\w+)$/;
 
-const merge = (value) => value.replace(FAIL_NOT, '+$1$2');
+const merge = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
 
 export const report = ({path}) => {
     const {value} = path.node;
     
-    return `Merge useless success route with fail route: '${value}' -> '${merge(value)}'`;
+    return `'${value}' -> '${merge(value)}'`;
 };
 
 export const fix = ({path, success}) => {
@@ -54,7 +54,7 @@ export const traverse = ({push}) => ({
         if (!SUCCESS.test(successLiteral.node.value))
             return;
         
-        if (!FAIL_NOT.test(failLiteral.node.value))
+        if (!FAIL.test(failLiteral.node.value))
             return;
         
         push({

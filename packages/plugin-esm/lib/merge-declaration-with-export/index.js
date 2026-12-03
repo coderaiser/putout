@@ -17,8 +17,7 @@ const {
 const isInlinable = createTypeChecker([
     '-: parentPath.parentPath -> ExportNamedDeclaration',
     '-: -> ImportSpecifier',
-    '-: -> ImportDefaultSpecifier',
-    '+: -> +',
+    '+: -> !ImportDefaultSpecifier',
 ]);
 
 export const report = () => `Inline export`;
