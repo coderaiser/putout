@@ -417,7 +417,10 @@ test('putout: operator: match-files: save to other file', (t) => {
         __filesystem,
     ));
     
-    const expected = ['/', ['/hello.ts', 'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==']];
+    const expected = ['/', [
+        '/hello.ts',
+        'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==',
+    ]];
     
     t.deepEqual(result, expected);
     t.end();
@@ -457,7 +460,10 @@ test('putout: operator: match-files: search outputfile in current directory only
         '/',
         '/hello/',
         '/hello/hello.ts',
-        ['/hello.ts', 'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg=='],
+        [
+            '/hello.ts',
+            'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==',
+        ],
     ];
     
     t.deepEqual(result, expected);
@@ -499,7 +505,10 @@ test('putout: operator: match-files: search outputfile in current directory only
         '/',
         '/hello/',
         '/hello/hello.ts',
-        ['/hello.ts', 'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg=='],
+        [
+            '/hello.ts',
+            'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==',
+        ],
     ];
     
     t.deepEqual(result, expected);
@@ -535,7 +544,10 @@ test('putout: operator: match-files: save to other file: exists', (t) => {
         __filesystem,
     ));
     
-    const expected = ['/', ['/hello.ts', 'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==']];
+    const expected = ['/', [
+        '/hello.ts',
+        'bW9kdWxlLmV4cG9ydHMueCA9IDU7Cg==',
+    ]];
     
     t.deepEqual(result, expected);
     t.end();
@@ -648,7 +660,10 @@ test('putout: operator: match-files: __name: dot', (t) => {
         __filesystem,
     ));
     
-    const expected = ['/', ['/index.cjs', 'bW9kdWxlLmV4cG9ydHMgPSB7fTsK']];
+    const expected = ['/', [
+        '/index.cjs',
+        'bW9kdWxlLmV4cG9ydHMgPSB7fTsK',
+    ]];
     
     t.deepEqual(result, expected);
     t.end();
@@ -725,7 +740,10 @@ test('putout: operator: match-files: options', (t) => {
         __filesystem,
     ));
     
-    const expected = ['/', ['/index.cjs', 'bW9kdWxlLmV4cG9ydHMgPSB7fTsK']];
+    const expected = ['/', [
+        '/index.cjs',
+        'bW9kdWxlLmV4cG9ydHMgPSB7fTsK',
+    ]];
     
     t.deepEqual(result, expected);
     t.end();
