@@ -7,7 +7,10 @@ __putout_processor_filesystem([
         "aW1wb3J0IG1vZHVsZXMgZnJvbSAnLi4vLi4vbGliL2luZGV4LmpzJzsK"
     ],
     "/lib/",
-    ["/lib/index.js", "CiAgICAgICAgZXhwb3J0IGNvbnN0IGEgPSAzOwogICAg"],
+    [
+        "/lib/index.js",
+        "CiAgICAgICAgZXhwb3J0IGNvbnN0IGEgPSAzOwogICAg"
+    ],
     "/json/",
     [
         "/package.json",

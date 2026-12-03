@@ -1,4 +1,4 @@
-import pipe from 'pipe-io';
+import {pipe} from 'pipe-io';
 
 useEffect(() => {
     if (a)

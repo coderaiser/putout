@@ -3,7 +3,10 @@ __putout_processor_yaml({
     "permissions": {
         "contents": "write"
     },
-    "on": ["push", "pull_request"],
+    "on": [
+        "push",
+        "pull_request"
+    ],
     "jobs": {
         "build": {
             "runs-on": "ubuntu-latest",
@@ -33,7 +36,10 @@ __putout_processor_yaml({
     "permissions": {
         "contents": "write"
     },
-    "on": ["push", "pull_request"],
+    "on": [
+        "push",
+        "pull_request"
+    ],
     "jobs": {
         "build": {
             "runs-on": "ubuntu-latest",

@@ -15,6 +15,9 @@ __putout_processor_json({
         'plugin:n/recommended',
         'plugin:putout/recommended',
     ],
-    'plugins': ['n', 'putout'],
+    'plugins': [
+        'n',
+        'putout',
+    ],
     'ignorePatterns': ['**/fixture'],
 });

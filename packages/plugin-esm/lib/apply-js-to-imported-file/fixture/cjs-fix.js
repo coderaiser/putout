@@ -35,7 +35,10 @@ __putout_processor_filesystem([
 
 __putout_processor_filesystem([
     "/",
-    ["/package.json", "ewogICAgICAgICJ0eXBlIjogIm1vZHVsZSIKICAgIH0="],
+    [
+        "/package.json",
+        "ewogICAgICAgICJ0eXBlIjogIm1vZHVsZSIKICAgIH0="
+    ],
     "/lib/",
     "/lib/tokenize/",
     [
