@@ -102,7 +102,7 @@ export const rules = {
         asyncArrow: 'always',
         catch: 'never',
     }],
-    '@stylistic/implicit-arrow-linebreak': 'error',
+    '@stylistic/implicit-arrow-linebreak': 'off',
     '@stylistic/quotes': ['error', 'single', {
         allowTemplateLiterals: 'always',
     }],
