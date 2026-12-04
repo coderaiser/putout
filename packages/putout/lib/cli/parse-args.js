@@ -1,7 +1,7 @@
 import yargsParser from 'yargs-parser';
 
 const {isArray} = Array;
-const maybeFirst = (a) => isArray(a) ? a.pop() : a;
+const maybeLast = (a) => isArray(a) ? a.pop() : a;
 const maybeArray = (a) => isArray(a) ? a : a.split(',');
 
 export const argvConfig = {
@@ -10,7 +10,7 @@ export const argvConfig = {
         'strip-dashed': true,
     },
     coerce: {
-        format: maybeFirst,
+        format: maybeLast,
         plugins: maybeArray,
     },
     boolean: [
