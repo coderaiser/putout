@@ -38,6 +38,11 @@ test('putout: plugin-variables: remove-useless: remove: no transform: if', (t) =
     t.end();
 });
 
+test('putout: plugin-variables: remove-useless: no report: noop', (t) => {
+    t.noReport('noop');
+    t.end();
+});
+
 test('putout: plugin-variables: remove-useless: remove: no transform: vice-versa', (t) => {
     t.noTransform('vice-versa');
     t.end();

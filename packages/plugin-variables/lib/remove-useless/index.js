@@ -80,6 +80,9 @@ function check({mainPath, leftPath, rightPath, push}) {
     if (binding.path.get('init').isMemberExpression())
         return;
     
+    if (compare(binding.path.node.init, '() => {}'))
+        return;
+    
     const idName = binding.path.node.id.name;
     
     push({
