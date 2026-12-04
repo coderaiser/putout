@@ -1,3 +1,18 @@
+2026.12.04, v42.27.1
+
+fix:
+- fe5701f38 maybeFirst -> maybeLast
+
+feature:
+- d5290f317 @putout/eslint-config: implicit-arrow-linebreak: turn off (overlap with @putout/printer + jsx braces)
+- f0a7b98bf @putout/plugin-type-checker: remove-useless-success: positive
+- 734ea4cc8 @putout/plugin-rspack: apply-global-define: simplify
+- 02efd6fc7 @putout/compare: fingerprint: simplify
+- 3229e3f5c @putout/plugin-sql: convert-postgres-with-to-sequential: simplify
+- f17e3a239 @putout/plugin-sql: convert-postgres-to-sqlite: simplify
+- 57b96ac78 @putout/engine-runner: time: simplify
+- 13cbf9471 @putout/plugin-sql: convert-postgres-to-sqlite: simplify
+
 2026.12.02, v42.27.0
 
 feature:
