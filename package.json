@@ -45,7 +45,7 @@
     "check-dts": "^2.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-putout": "^31.0.0",
+    "eslint-plugin-putout": "^32.0.0",
     "husky": "^9.0.11",
     "madrun": "^13.0.0",
     "oxlint": "^1.35.0",
