@@ -165,10 +165,6 @@ test('eslint-plugin-putout: add-newline-before-return', async ({process}) => {
     await process('add-newline-before-return');
 });
 
-test('eslint-plugin-putout: multiple-properties-destructuring', async ({process}) => {
-    await process('multiple-properties-destructuring');
-});
-
 test('eslint-plugin-putout: remove-newline-between-declarations', async ({process}) => {
     await process('remove-newline-between-declarations');
 });

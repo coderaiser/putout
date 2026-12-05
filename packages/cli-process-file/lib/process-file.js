@@ -23,7 +23,6 @@ export const initProcessFile = ({fix, fixCount, logError, raw}) => async functio
     const {
         name = '<input>',
         source,
-        
         startLine,
         options = {},
         again,
