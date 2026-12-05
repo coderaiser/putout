@@ -1,0 +1,5 @@
+createTypeChecker([
+    '+: -> BlockStatement',
+], {
+    instrumentName: 'hello',
+});

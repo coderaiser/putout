@@ -61,3 +61,8 @@ test('printer: check-type-passed: no transform: not-type-checker', (t) => {
     t.noTransform('not-type-checker');
     t.end();
 });
+
+test('printer: check-type-passed: no report: options', (t) => {
+    t.noReport('options');
+    t.end();
+});

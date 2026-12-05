@@ -1,7 +1,10 @@
 import {types, operator} from 'putout';
 import {isTypeExists} from '#types';
 
-const {createTypeChecker} = operator;
+const {
+    compare,
+    createTypeChecker,
+} = operator;
 const addQuotes = (a) => `'${a}'`;
 
 const {
@@ -48,6 +51,11 @@ export const traverse = ({push}) => ({
             return;
         
         if (!isIdentifier(call.node.callee, {name: 'createTypeChecker'}))
+            return;
+        
+        const [, options] = call.node.arguments;
+        
+        if (compare(path.parentPath.parentPath, options))
             return;
         
         const {value} = path.node;
