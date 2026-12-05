@@ -79,7 +79,6 @@ Then configure the rules you want to use under the rules section.
         "putout/putout": "error",
         "putout/array-element-newline": "error",
         "putout/single-property-destructuring": "error",
-        "putout/multiple-properties-destructuring": "error",
         "putout/long-properties-destructuring": "error",
         "putout/destructuring-as-function-argument": "error",
         "putout/align-spaces": "error",
@@ -133,7 +132,6 @@ Then configure the rules you want to use under the rules section.
 - ✅ [Align spaces](/packages/eslint-plugin-putout/lib/align-spaces#readme);
 - ✅ [Array element newline](/packages/eslint-plugin-putout/lib/array-element-newline#readme);
 - ✅ [Single property destructuring](/packages/eslint-plugin-putout/lib/single-property-destructuring#readme);
-- ✅ [Multiple properties destructuring](/packages/eslint-plugin-putout/lib/multiple-properties-destructuring#readme);
 - ✅ [For-of multiple properties destructuring](/packages/eslint-plugin-putout/lib/for-of-multiple-properties-destructuring#readme);
 - ✅ [Long properties destructuring](/packages/eslint-plugin-putout/lib/long-properties-destructuring#readme);
 - ✅ [Destructuring as function argument](/packages/eslint-plugin-putout/lib/destructuring-as-function-argument#readme);

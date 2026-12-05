@@ -1,7 +1,6 @@
 import {createPlugin} from '@putout/eslint/create-plugin';
 import * as arrayElementNewline from './array-element-newline/index.js';
 import * as singlePropertyDestructuring from './single-property-destructuring/index.js';
-import * as multiplePropertiesDestructuring from './multiple-properties-destructuring/index.js';
 import * as forOfMultiplePropertiesDestructuring from './for-of-multiple-properties-destructuring/index.js';
 import * as longPropertiesDestructuring from './long-properties-destructuring/index.js';
 import * as destructuringAsFunctionArgument from './destructuring-as-function-argument/index.js';
@@ -39,7 +38,6 @@ export const rules = {
     'function-declaration-paren-newline': createPlugin(functionDeclarationParenNewline),
     'array-element-newline': createPlugin(arrayElementNewline),
     'single-property-destructuring': createPlugin(singlePropertyDestructuring),
-    'multiple-properties-destructuring': createPlugin(multiplePropertiesDestructuring),
     'for-of-multiple-properties-destructuring': createPlugin(forOfMultiplePropertiesDestructuring),
     'long-properties-destructuring': createPlugin(longPropertiesDestructuring),
     'destructuring-as-function-argument': createPlugin(destructuringAsFunctionArgument),

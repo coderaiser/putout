@@ -18,7 +18,6 @@ const putoutConfig = [{
         ...config.rules,
         'putout/array-element-newline': 'error',
         'putout/single-property-destructuring': 'error',
-        'putout/multiple-properties-destructuring': 'error',
         'putout/for-of-multiple-properties-destructuring': 'error',
         'putout/long-properties-destructuring': 'error',
         'putout/destructuring-as-function-argument': 'error',
