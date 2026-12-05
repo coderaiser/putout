@@ -80,6 +80,20 @@ test('operate: properties: getProperty: not found', (t) => {
     t.end();
 });
 
+test('operate: properties: getProperty: spread', (t) => {
+    let result;
+    const ast = parse(`({...a})`);
+    
+    traverse(ast, {
+        ObjectExpression: (path) => {
+            result = getProperty(path, 'world');
+        },
+    });
+    
+    t.notOk(result);
+    t.end();
+});
+
 test('operate: properties: traverse-properties', (t) => {
     const object = template.ast('x({"a": "b"})');
     const [propertyPath] = traverseProperties(object, 'a');

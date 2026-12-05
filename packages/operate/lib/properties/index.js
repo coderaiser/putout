@@ -3,18 +3,19 @@ import {extract} from '../extract.js';
 
 export {traverseProperties} from './traverse-properties.js';
 
+const not = (fn) => (...a) => !fn(...a);
+
 const {
     isObjectExpression,
     isObjectPattern,
+    isSpreadElement,
 } = types;
 
 export const getProperties = (path, names) => {
     const result = {};
+    const properties = path.get('properties').filter(not(isSpreadElement));
     
-    for (const propertyPath of path.get('properties')) {
-        if (propertyPath.isSpreadElement())
-            continue;
-        
+    for (const propertyPath of properties) {
         const keyPath = propertyPath.get('key');
         const currentName = extract(keyPath);
         
@@ -33,7 +34,7 @@ export const getProperty = (path, name) => {
     if (!isObjectExpression(path) && !isObjectPattern(path))
         throw Error(`☝️Looks like path is not 'ObjectExpression | ObjectPattern', but: '${path.type}' for path: ${path}`);
     
-    const propertyPaths = path.get(`properties`);
+    const propertyPaths = path.get('properties').filter(not(isSpreadElement));
     
     for (const propertyPath of propertyPaths) {
         const keyPath = propertyPath.get('key');
