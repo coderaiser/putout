@@ -5,6 +5,7 @@ const {
     compare,
     createTypeChecker,
 } = operator;
+
 const addQuotes = (a) => `'${a}'`;
 
 const {
