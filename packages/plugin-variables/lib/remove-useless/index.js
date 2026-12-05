@@ -1,6 +1,7 @@
-import {operator} from 'putout';
+import {types, operator} from 'putout';
 
 const {remove, compare} = operator;
+const {isArrowFunctionExpression} = types;
 
 const isNestedMemberExpression = (path) => {
     return path.isMemberExpression() && path.get('object').isMemberExpression();
@@ -80,8 +81,12 @@ function check({mainPath, leftPath, rightPath, push}) {
     if (binding.path.get('init').isMemberExpression())
         return;
     
-    if (mainPath.isAssignmentExpression() && compare(binding.path.node.init, '() => {}'))
-        return;
+    if (mainPath.isAssignmentExpression()) {
+        const {init} = binding.path.node;
+        
+        if (isArrowFunctionExpression(init) && !init.params.length && !init.body.body.length)
+            return;
+    }
     
     const idName = binding.path.node.id.name;
     
