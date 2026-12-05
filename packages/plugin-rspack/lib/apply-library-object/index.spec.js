@@ -46,3 +46,8 @@ test('putout: plugin-rspack: apply-library-object: no transform: library-export-
     t.noTransform('library-export-not-string');
     t.end();
 });
+
+test('putout: plugin-rspack: apply-library-object: no report: spread', (t) => {
+    t.noReport('spread');
+    t.end();
+});
