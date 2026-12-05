@@ -25,7 +25,7 @@ npm i @putout/plugin-variables -D
 - ✅ [remove-useless-declaration](#remove-useless-declaration);
 - ✅ [remove-useless-duplicate](#remove-useless-duplicate);
 - ✅ [remove-useless-rename](#remove-useless-rename);
-- ✅ [remove-useless-variables](#remove-useless-variables);
+- ✅ [remove-useless](#remove-useless);
 - ✅ [reuse-duplicate-init](#reuse-duplicate-init);
 - ✅ [split-declarations](#split-declarations);
 
@@ -45,7 +45,7 @@ npm i @putout/plugin-variables -D
         }],
         "variables/remove-useless-duplicate": "on",
         
-        "variables/remove-useless-remove": "on",
+        "variables/remove-useless": "on",
         "variables/remove-useless-rename": "on",
         "variables/reuse-duplicate-init": "on",
         
@@ -169,6 +169,22 @@ const b = a;
 const c = 5;
 
 d = c;
+```
+
+### remove-useless
+
+### ❌ Example of incorrect code
+
+```js
+const child_process = require('node:child_process');
+
+const {exec, spawn} = child_process;
+```
+
+### ✅ Example of correct code
+
+```js
+const {exec, spawn} = require('node:child_process');
 ```
 
 ### ✅ Example of correct code
