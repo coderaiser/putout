@@ -48,6 +48,11 @@ test('putout: plugin-variables: remove-useless: remove: no transform: vice-versa
     t.end();
 });
 
+test('putout: plugin-variables: remove-useless: remove: no transform: assign-same', (t) => {
+    t.noTransform('assign-same');
+    t.end();
+});
+
 test('putout: plugin-variables: remove-useless: transform: reuse-duplicate-init', (t) => {
     t.transform('reuse-duplicate-init', {
         'reuse-duplicate-init': reuseDuplicateInit,

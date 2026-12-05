@@ -1,7 +1,26 @@
 import {types, operator} from 'putout';
 
-const {remove, compare} = operator;
+const {
+    remove,
+    compare,
+    createTypeChecker,
+} = operator;
+
 const {isArrowFunctionExpression} = types;
+
+const isSupportedRight = createTypeChecker([
+    ['-: -> !Identifier'],
+    ['-: node.name', '=', 'React'],
+    ['+: -> +'],
+]);
+
+const isSupportedBinding = createTypeChecker([
+    ['-: constantViolations.length', '>', 0],
+    ['-: references', '>', 1],
+    ['-: path -> !VariableDeclarator'],
+    ['-: path.node.id -> !Identifier'],
+    ['+: path.node.init -> !MemberExpression'],
+]);
 
 const isNestedMemberExpression = (path) => {
     return path.isMemberExpression() && path.get('object').isMemberExpression();
@@ -50,35 +69,19 @@ export const traverse = ({push}) => ({
 });
 
 function check({mainPath, leftPath, rightPath, push}) {
-    if (!rightPath.isIdentifier())
+    if (!isSupportedRight(rightPath))
         return;
     
     const {name} = rightPath.node;
-    
-    if (name === 'React')
-        return;
-    
     const binding = rightPath.scope.bindings[name];
     
     if (!binding)
         return;
     
-    if (binding.constantViolations.length)
-        return;
-    
-    if (binding.references > 1)
-        return;
-    
-    if (!binding.path.isVariableDeclarator())
-        return;
-    
-    if (!binding.path.get('id').isIdentifier())
+    if (!isSupportedBinding(binding))
         return;
     
     if (compare(leftPath, binding.path.node.init))
-        return;
-    
-    if (binding.path.get('init').isMemberExpression())
         return;
     
     if (mainPath.isAssignmentExpression()) {
