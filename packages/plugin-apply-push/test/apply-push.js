@@ -26,3 +26,8 @@ test('putout: apply-push: no report: declared', (t) => {
     t.noReport('declared');
     t.end();
 });
+
+test('putout: apply-push: no report: nested', (t) => {
+    t.noReport('nested');
+    t.end();
+});
