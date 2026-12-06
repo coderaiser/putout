@@ -2990,6 +2990,7 @@ import {OK} from 'putout/exit-codes';
 - [**tsre**](https://github.com/lafkpages/tsre) - a JavaScript and TypeScript reverse engineering tool.
 - [**aleman**](https://github.com/putoutjs/aleman) - 🐊Putout-based framework for web.
 - [**bindu**](https://github.com/putoutjs/bindu) - Pāṇini Aṣṭādhyāyī.
+- [**ningen**](https://github.com/coderaiser/ningen) - AI-powered reasoning linter.
 
 Are you also use 🐊**Putout** in your application? Please open a Pull Request to include it here. We would love to have it in our list.
 
