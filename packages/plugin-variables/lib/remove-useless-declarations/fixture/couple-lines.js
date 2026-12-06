@@ -1,5 +1,4 @@
-const code =
-    '\n' +
+const code = '\n' +
     currentSource
         .split('\n')
         .map(addSpaces(spacesCount))
