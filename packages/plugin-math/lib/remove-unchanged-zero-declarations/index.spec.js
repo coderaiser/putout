@@ -51,3 +51,8 @@ test('math: remove-unchanged-zero-declarations: no report: destructuring', (t) =
     t.noReport('destructuring');
     t.end();
 });
+
+test('math: remove-unchanged-zero-declarations: no report: for-var', (t) => {
+    t.noReport('for-var');
+    t.end();
+});
