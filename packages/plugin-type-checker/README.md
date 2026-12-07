@@ -393,6 +393,12 @@ const isSupportedReference = createTypeChecker([
     ['-: parent.operator -> !', isPlusOrMinus],
     ['+: -> +'],
 ]);
+
+const isSupportedBinding = createTypeChecker([
+    ['-: constantViolations.length', '>', 0],
+    ['-: referencePaths.length', '=', 0],
+    ['+: -> +'],
+]);
 ```
 
 ### ✅ Example of correct code
@@ -407,6 +413,11 @@ const isSingleMethod = createTypeChecker([
 const isSupportedReference = createTypeChecker([
     ['-: parent -> !BinaryExpression'],
     ['+: parent.operator ->', isPlusOrMinus],
+]);
+
+const isSupportedBinding = createTypeChecker([
+    ['-: constantViolations.length', '>', 0],
+    ['+: referencePaths.length', '!=', 0],
 ]);
 ```
 
