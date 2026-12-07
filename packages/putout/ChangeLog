@@ -1,3 +1,24 @@
+2026.12.07, v42.28.0
+
+fix:
+- 81efe0a41 @putout/plugin-conditions: remove-boolean: assignment: wrap the compared value, not the target (#252)
+- 53868c4a6 @putout/plugin-math: remove-unchanged-zero-declarations: var in for loop (#251)
+- db8dac689 @putout/plugin-variables: remove-useless: keep empty arrow declarations (#249)
+- b2cf5d4df @putout/plugin-type-checker: check-type-passed: options: exclude
+
+feature:
+- 52e60b3f4 @putout/plugin-nodejs: declare-timers: apply type checkers
+- c5e73ff4a @putout/plugin-nodejs: declare-timers: add (#253)
+- adee0bf80 @putout/plugin-math: remove-unchanged-zero-declarations: apply type checker
+- 79cc55201 @putout/plugin-type-checker: remove-useless-success: comparators
+- c942b64c4 @putout/plugin-type-checker: remove-useless-success: checker as function
+- 59fd15cbd @putout/plugin-apply-push: nested: exclude
+- 4aa4df33a @putout/plugin-variables: remove-useless: apply type checker
+- 24b69f7b2 @putout/operate: properties: SpreadElement: exclude
+- eec0ca14e root: eslint-plugin-putout v32.0.0
+- f06a1768d eslint-plugin-putout: multiple-properties-destructuring: remove
+- 58915e22e @putout/plugin-putout: remove-useless-method-call-declaration: add
+
 2026.12.04, v42.27.1
 
 fix:
