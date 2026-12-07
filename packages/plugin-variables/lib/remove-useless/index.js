@@ -10,8 +10,7 @@ const {isArrowFunctionExpression} = types;
 
 const isSupportedRight = createTypeChecker([
     ['-: -> !Identifier'],
-    ['-: node.name', '=', 'React'],
-    ['+: -> +'],
+    ['+: node.name', '!=', 'React'],
 ]);
 
 const isSupportedBinding = createTypeChecker([
