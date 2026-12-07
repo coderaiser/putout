@@ -27,12 +27,19 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+      - name: Cache Lint AI
+        uses: actions/cache@v6
+        with:
+          path: ~/.node-llama-cpp/models
+          key: ningen-model
       - name: Install Redrun
         run: bun install redrun madrun -g --no-save
       - name: Install
         run: bun i -f --no-save
       - name: Init Madrun
         run: madrun --init
+      - name: Lint AI
+        run: redrun fix:lint:ai
       - name: Lint
         run: redrun fix:lint
       - name: Oxlint

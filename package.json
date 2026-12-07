@@ -48,6 +48,7 @@
     "eslint-plugin-putout": "^32.0.0",
     "husky": "^9.0.11",
     "madrun": "^13.0.0",
+    "ningen": "^1.0.16",
     "oxlint": "^1.35.0",
     "redlint": "^6.0.0",
     "superc8": "^12.0.0",
