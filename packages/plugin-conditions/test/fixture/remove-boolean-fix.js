@@ -26,5 +26,5 @@ if (!a)
 const b = a;
 const c = a;
 
-d = a === Boolean(d);
-e = a === Boolean(e);
+d = Boolean(a);
+e = Boolean(a);
