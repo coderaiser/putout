@@ -37,6 +37,9 @@ const {
     STAGE,
 } = require('./exit-codes');
 
+const isLogTime = ([type, message]) => type === 'log' && String(message).startsWith('time:');
+const isLog = ([type]) => type === 'log';
+const isPutoutTimeStart = ([a]) => a.startsWith('.putout-time');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const noop = () => {};
@@ -2079,7 +2082,7 @@ test('putout: cli: time: off: not printed', async (t) => {
         getOptions: stub().returns(options),
     });
     
-    const result = order.filter(([type]) => type === 'log');
+    const result = order.filter(isLog);
     const expected = [];
     
     t.deepEqual(result, expected);
@@ -2141,7 +2144,7 @@ test('putout: cli: time: not printed when there are no files', async (t) => {
         getFiles,
     });
     
-    const result = order.filter(([type, message]) => type === 'log' && String(message).startsWith('time:'));
+    const result = order.filter(isLogTime);
     const expected = [];
     
     t.deepEqual(result, expected);
@@ -2180,7 +2183,7 @@ test('putout: cli: time: 0: not printed', async (t) => {
         getOptions: stub().returns(options),
     });
     
-    const result = order.filter(([type]) => type === 'log');
+    const result = order.filter(isLog);
     const expected = [];
     
     t.deepEqual(result, expected);
@@ -2206,7 +2209,7 @@ test('putout: cli: time: file: writeFile called', async (t) => {
         pid: 7,
     });
     
-    const [[file]] = writeFile.args.filter(([a]) => a.startsWith('.putout-time'));
+    const [[file]] = writeFile.args.filter(isPutoutTimeStart);
     
     t.equal(file, '.putout-time-2026-11-08-12-38-40-7.json');
     t.end();

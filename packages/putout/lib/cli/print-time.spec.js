@@ -2,6 +2,10 @@ import {test, stub} from 'supertape';
 import {montag} from 'montag';
 import {formatTime, printTime} from './print-time.js';
 
+const extractId = (line) => line
+    .trim()
+    .split(':')[0];
+
 const replacer = {
     rule: 'destructuring/apply-array',
     type: 'replacer',
@@ -200,9 +204,7 @@ test('putout: cli: print-time: formatTime: default: line order', (t) => {
         .split('passes:')[0]
         .split('\n')
         .filter(Boolean)
-        .map((line) => line
-            .trim()
-            .split(':')[0]);
+        .map(extractId);
     
     const expected = [
         'total',

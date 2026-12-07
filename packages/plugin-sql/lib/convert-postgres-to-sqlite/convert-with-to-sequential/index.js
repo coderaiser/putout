@@ -1,5 +1,7 @@
 import {types} from 'putout';
 
+const mapToAlias = (node) => [node.left.name, `${node.left.name}_id`];
+
 const {
     stringLiteral,
     identifier,
@@ -25,7 +27,7 @@ export const fix = (path) => {
     const namedQueries = args.slice(0, -1);
     const finalStatement = args.at(-1);
     
-    const aliases = new Map(namedQueries.map((node) => [node.left.name, `${node.left.name}_id`]));
+    const aliases = new Map(namedQueries.map(mapToAlias));
     
     rewriteReferences(finalStatement, aliases);
     
