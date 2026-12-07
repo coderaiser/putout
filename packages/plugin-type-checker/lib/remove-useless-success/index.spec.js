@@ -51,3 +51,18 @@ test('printer: remove-useless-success: transform: remove-useless-success-fn', (t
     t.transform('remove-useless-success-fn');
     t.end();
 });
+
+test('printer: remove-useless-success: report: remove-useless-success-comparison', (t) => {
+    t.report('remove-useless-success-comparison', `'-: referencePaths.length', '=' -> '+: referencePaths.length', '!='`);
+    t.end();
+});
+
+test('printer: remove-useless-success: transform: remove-useless-success-comparison', (t) => {
+    t.transform('remove-useless-success-comparison');
+    t.end();
+});
+
+test('printer: remove-useless-success: no report: not-comparison', (t) => {
+    t.noReport('not-comparison');
+    t.end();
+});

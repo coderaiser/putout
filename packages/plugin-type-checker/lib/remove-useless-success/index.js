@@ -1,44 +1,89 @@
 import {operator, types} from 'putout';
 
-const {
-    isArrayExpression,
-    isStringLiteral,
-    isIdentifier,
-    isCallExpression,
-} = types;
+const {isStringLiteral} = types;
 
 const {
     remove,
     setLiteralValue,
+    createTypeChecker,
 } = operator;
 
 const SUCCESS = /^\+\s*:?\s*->\s*\+$/;
 const FAIL = /^-(.*->\s*)(!?)(\w+)$/;
 const FAIL_FN = /^-(.*->)\s*(!?)$/;
 
+const INVERT = {
+    '=': '!=',
+    '!=': '=',
+    '>': '<=',
+    '<': '>=',
+    '>=': '<',
+    '<=': '>',
+};
+
+const isComparisonOperator = (a) => a in INVERT;
+const isFail = (a) => a.startsWith('-');
+
+const isTypeChecker = createTypeChecker([
+    ['-: parentPath -> !CallExpression'],
+    ['-: parentPath.node.callee -> !Identifier'],
+    ['+: parentPath.node.callee.name', '=', 'createTypeChecker'],
+]);
+
+const isOneElement = createTypeChecker([
+    ['-: -> !ArrayExpression'],
+    ['-: node.elements.length', '!=', 1],
+    ['+: node.elements.0 -> StringLiteral'],
+]);
+
+const isFnTuple = createTypeChecker([
+    ['-: -> !ArrayExpression'],
+    ['-: node.elements.length', '!=', 2],
+    ['-: node.elements.1 -> StringLiteral'],
+    ['+: node.elements.0 -> StringLiteral'],
+]);
+
+const isComparison = createTypeChecker([
+    ['-: -> !ArrayExpression'],
+    ['-: node.elements.length', '!=', 3],
+    ['-: node.elements.0 -> !StringLiteral'],
+    ['-: node.elements.1 -> !StringLiteral'],
+    ['-: node.elements.0.value -> !', isFail],
+    ['+: node.elements.1.value ->', isComparisonOperator],
+]);
+
 const mergeType = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
 const mergeFn = (value) => value.replace(FAIL_FN, (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`);
 const merge = (value) => FAIL_FN.test(value) ? mergeFn(value) : mergeType(value);
 
-export const report = ({path}) => {
+export const report = ({path, operatorPath}) => {
     const {value} = path.node;
+    
+    if (operatorPath) {
+        const {value: operatorValue} = operatorPath.node;
+        
+        return `'${value}', '${operatorValue}' -> '${mergeComparison(value)}', '${INVERT[operatorValue]}'`;
+    }
     
     return `'${value}' -> '${merge(value)}'`;
 };
 
-export const fix = ({path, success}) => {
+export const fix = ({path, operatorPath, success}) => {
+    if (operatorPath) {
+        setLiteralValue(path, mergeComparison(path.node.value));
+        setLiteralValue(operatorPath, INVERT[operatorPath.node.value]);
+        remove(success);
+        
+        return;
+    }
+    
     setLiteralValue(path, merge(path.node.value));
     remove(success);
 };
 
 export const traverse = ({push}) => ({
     ArrayExpression(path) {
-        const {parentPath} = path;
-        
-        if (!isCallExpression(parentPath))
-            return;
-        
-        if (!isIdentifier(parentPath.node.callee, {name: 'createTypeChecker'}))
+        if (!isTypeChecker(path))
             return;
         
         const elements = path.get('elements');
@@ -49,12 +94,28 @@ export const traverse = ({push}) => ({
             return;
         
         const successLiteral = getLiteral(success);
-        const failLiteral = getLiteral(fail) || getFnLiteral(fail);
         
-        if (!successLiteral || !failLiteral)
+        if (!successLiteral)
             return;
         
         if (!SUCCESS.test(successLiteral.node.value))
+            return;
+        
+        if (isComparison(fail)) {
+            const [path, operatorPath] = fail.get('elements');
+            
+            push({
+                path,
+                operatorPath,
+                success,
+            });
+            
+            return;
+        }
+        
+        const failLiteral = getLiteral(fail) || getFnLiteral(fail);
+        
+        if (!failLiteral)
             return;
         
         const {value} = failLiteral.node;
@@ -69,42 +130,21 @@ export const traverse = ({push}) => ({
     },
 });
 
+const mergeComparison = (value) => value.replace(/^-/, '+');
+
 function getLiteral(path) {
     if (isStringLiteral(path))
         return path;
     
-    if (!isArrayExpression(path))
+    if (!isOneElement(path))
         return null;
     
-    const elements = path.get('elements');
-    
-    if (elements.length !== 1)
-        return null;
-    
-    const [element] = elements;
-    
-    if (isStringLiteral(element))
-        return element;
-    
-    return null;
+    return path.get('elements.0');
 }
 
 function getFnLiteral(path) {
-    if (!isArrayExpression(path))
+    if (!isFnTuple(path))
         return null;
     
-    const elements = path.get('elements');
-    
-    if (elements.length !== 2)
-        return null;
-    
-    const [element, fn] = elements;
-    
-    if (isStringLiteral(fn))
-        return null;
-    
-    if (!isStringLiteral(element))
-        return null;
-    
-    return element;
+    return path.get('elements.0');
 }
