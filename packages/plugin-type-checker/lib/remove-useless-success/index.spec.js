@@ -46,3 +46,8 @@ test('printer: remove-useless-success: no report: not-type-checker', (t) => {
     t.noReport('not-type-checker');
     t.end();
 });
+
+test('printer: remove-useless-success: transform: remove-useless-success-fn', (t) => {
+    t.transform('remove-useless-success-fn');
+    t.end();
+});

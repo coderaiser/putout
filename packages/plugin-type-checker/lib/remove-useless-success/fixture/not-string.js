@@ -17,3 +17,8 @@ const isNumber = createTypeChecker([
     ['-: -> !A'],
     [5],
 ]);
+
+const isBoth = createTypeChecker([
+    [isObjectExpression, isArrayExpression],
+    ['+ -> +'],
+]);

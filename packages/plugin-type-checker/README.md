@@ -387,6 +387,12 @@ const isSingleMethod = createTypeChecker([
     ['-: node.properties.0 -> !ObjectMethod'],
     ['+ -> +'],
 ]);
+
+const isSupportedReference = createTypeChecker([
+    ['-: parent -> !BinaryExpression'],
+    ['-: parent.operator -> !', isPlusOrMinus],
+    ['+: -> +'],
+]);
 ```
 
 ### ✅ Example of correct code
@@ -396,6 +402,11 @@ const isSingleMethod = createTypeChecker([
     ['-: -> !ObjectExpression'],
     ['-: node.properties.length', '!=', 1],
     ['+: node.properties.0 -> ObjectMethod'],
+]);
+
+const isSupportedReference = createTypeChecker([
+    ['-: parent -> !BinaryExpression'],
+    ['+: parent.operator ->', isPlusOrMinus],
 ]);
 ```
 
