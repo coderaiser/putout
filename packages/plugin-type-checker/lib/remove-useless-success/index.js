@@ -14,8 +14,11 @@ const {
 
 const SUCCESS = /^\+\s*:?\s*->\s*\+$/;
 const FAIL = /^-(.*->\s*)(!?)(\w+)$/;
+const FAIL_FN = /^-(.*->)\s*(!?)$/;
 
-const merge = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
+const mergeType = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
+const mergeFn = (value) => value.replace(FAIL_FN, (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`);
+const merge = (value) => FAIL_FN.test(value) ? mergeFn(value) : mergeType(value);
 
 export const report = ({path}) => {
     const {value} = path.node;
@@ -46,7 +49,7 @@ export const traverse = ({push}) => ({
             return;
         
         const successLiteral = getLiteral(success);
-        const failLiteral = getLiteral(fail);
+        const failLiteral = getLiteral(fail) || getFnLiteral(fail);
         
         if (!successLiteral || !failLiteral)
             return;
@@ -54,7 +57,9 @@ export const traverse = ({push}) => ({
         if (!SUCCESS.test(successLiteral.node.value))
             return;
         
-        if (!FAIL.test(failLiteral.node.value))
+        const {value} = failLiteral.node;
+        
+        if (!FAIL.test(value) && !FAIL_FN.test(value))
             return;
         
         push({
@@ -82,4 +87,24 @@ function getLiteral(path) {
         return element;
     
     return null;
+}
+
+function getFnLiteral(path) {
+    if (!isArrayExpression(path))
+        return null;
+    
+    const elements = path.get('elements');
+    
+    if (elements.length !== 2)
+        return null;
+    
+    const [element, fn] = elements;
+    
+    if (isStringLiteral(fn))
+        return null;
+    
+    if (!isStringLiteral(element))
+        return null;
+    
+    return element;
 }
