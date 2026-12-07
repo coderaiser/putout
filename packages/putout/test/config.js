@@ -119,6 +119,7 @@ test('putout: config: markdown', (t) => {
         'remove-unreachable-code': 'off',
         'declare': 'off',
         'nodejs/declare': 'off',
+        'nodejs/declare-timers': 'off',
         'typescript/remove-unused-types': 'off',
         'esm/remove-useless-export-specifiers': 'off',
         'destructuring/remove-useless-variables': 'off',

@@ -34,6 +34,7 @@ npm i putout @putout/plugin-nodejs -D
 - ✅ [convert-url-to-dirname](#convert-url-to-dirname);
 - ✅ [declare](#declare);
 - ✅ [declare-after-require](#declare-after-require);
+- ✅ [declare-timers](#declare-timers);
 - ✅ [group-require-by-id](#group-require-by-id);
 - ✅ [remove-illegal-strict-mode](#remove-illegal-strict-mode);
 - ✅ [remove-process-exit](#remove-process-exit);
@@ -81,6 +82,7 @@ npm i putout @putout/plugin-nodejs -D
         
         "nodejs/declare": "on",
         "nodejs/declare-after-require": "on",
+        "nodejs/declare-timers": "on",
         "nodejs/group-require-by-id": "on",
         "nodejs/mjs-file": "off",
         
@@ -532,7 +534,7 @@ Add declarations to built-in node.js modules:
 - [url](https://nodejs.org/dist/latest-v24.x/docs/api/url.html);
 - [util](https://nodejs.org/dist/latest-v24.x/docs/api/util.html);
 - [zlib](https://nodejs.org/dist/latest-v24.x/docs/api/zlib.html);
-- [timers](https://nodejs.org/dist/latest-v24.x/docs/api/timers.html);
+- [timers](https://nodejs.org/dist/latest-v24.x/docs/api/timers.html), `scheduler` only: `setTimeout`, `setInterval` and `setImmediate` are declared by [`declare-timers`](#declare-timers);
 
 Based on [`@putout/operator-declare`](https://github.com/coderaiser/putout/tree/master/packages/operator-declare#putoutoperator-declare-).
 
@@ -582,6 +584,40 @@ const {readFile} = require('fs/promises');
 ```js
 const {readFile} = require('fs/promises');
 const name = 'hello.txt';
+```
+
+## declare-timers
+
+Declare `setTimeout`, `setInterval` and `setImmediate`. **Node.js** has two functions with each name: the callback one in [`node:timers`](https://nodejs.org/dist/latest-v24.x/docs/api/timers.html), the same as the global, and the one that returns a `Promise` in [`node:timers/promises`](https://nodejs.org/dist/latest-v24.x/docs/api/timers.html#timers-promises-api). Which one is declared depends on the call:
+
+- an awaited call (`await setTimeout(1000)`, `for await (const a of setInterval(1000))`) gets `node:timers/promises`;
+- a call with a function as first argument (`setTimeout(fn, 1000)`) gets `node:timers`;
+- anything else, or a file that uses both kinds, is left alone.
+
+`nodejs/declare` does not declare these names, so `dismiss` of `nodejs/declare` does not apply to them: turn off `nodejs/declare-timers` instead.
+
+### ❌ Example of incorrect code
+
+```js
+await setTimeout(1000);
+```
+
+```js
+setTimeout(() => done(), 1000);
+```
+
+### ✅ Example of correct code
+
+```js
+import {setTimeout} from 'node:timers/promises';
+
+await setTimeout(1000);
+```
+
+```js
+import {setTimeout} from 'node:timers';
+
+setTimeout(() => done(), 1000);
 ```
 
 ## group-require-by-id

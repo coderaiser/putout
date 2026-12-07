@@ -8,12 +8,17 @@ const test = createTest(import.meta.url, {
     ],
 });
 
-test('putout: plugin: nodejs: declare: timers: setTimeout', (t) => {
-    t.transformCode('await setTimeout(1000)', montag`
-        import {setTimeout} from 'node:timers/promises';
+test('putout: plugin: nodejs: declare: timers: scheduler', (t) => {
+    t.transformCode('await scheduler.wait(1000)', montag`
+        import {scheduler} from 'node:timers/promises';
         
-        await setTimeout(1000);
+        await scheduler.wait(1000);
     
     `);
+    t.end();
+});
+
+test('putout: plugin: nodejs: declare: timers: setTimeout', (t) => {
+    t.noTransformCode('setTimeout(() => {}, 1000);\n');
     t.end();
 });
