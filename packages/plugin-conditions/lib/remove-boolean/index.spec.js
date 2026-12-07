@@ -26,3 +26,8 @@ test('plugin-conditions: remove-boolean: no transform: not-equal-false', (t) => 
     t.noTransform('not-equal-false');
     t.end();
 });
+
+test('plugin-conditions: remove-boolean: transform: assignment', (t) => {
+    t.transform('assignment');
+    t.end();
+});
