@@ -1,7 +1,39 @@
-import {operator, types} from 'putout';
+import {
+    operator,
+    template,
+    types,
+} from 'putout';
 
-const {declare} = operator;
+const {
+    insertBefore,
+    getPathAfterImports,
+    createTypeChecker,
+} = operator;
+
 const {isFunction} = types;
+
+export const report = (path) => `Declare '${getCall(path).node.callee.name}', it referenced but not defined`;
+
+export const match = () => ({
+    '__a(__args)': (vars, path) => isDeclarable(path, isCallbacks) && isCallbacks(path),
+    'await __a(__args)': checkPromise,
+    'for await (__a of __b(__args)) __c': checkPromise,
+});
+
+export const replace = () => ({
+    '__a(__args)': (vars, path) => {
+        addImport(path, 'node:timers');
+        return path;
+    },
+    'await __a(__args)': (vars, path) => {
+        addImport(getCall(path), 'node:timers/promises');
+        return path;
+    },
+    'for await (__a of __b(__args)) __c': (vars, path) => {
+        addImport(getCall(path), 'node:timers/promises');
+        return path;
+    },
+});
 
 const NAMES = [
     'setTimeout',
@@ -9,97 +41,77 @@ const NAMES = [
     'setImmediate',
 ];
 
-const createDeclarations = (source) => {
-    const result = {};
+const isTimerName = (a) => NAMES.includes(a);
+
+const isTimerCall = createTypeChecker([
+    ['-: node.callee -> !Identifier'],
+    ['+: node.callee.name ->', isTimerName],
+]);
+
+const isAwaited = createTypeChecker([
+    ['+: parentPath -> AwaitExpression'],
+    ['-: parentPath -> !ForOfStatement'],
+    ['+: parentPath.node.await', '!=', false],
+]);
+
+const getCall = (path) => {
+    if (path.isAwaitExpression())
+        return path.get('argument');
     
-    for (const name of NAMES)
-        result[name] = `import {${name}} from '${source}'`;
+    if (path.isForOfStatement())
+        return path.get('right');
     
-    return result;
+    return path;
 };
 
-const promises = declare(createDeclarations('node:timers/promises'));
-const callbacks = declare(createDeclarations('node:timers'));
-
-const isCall = (path) => path.parentPath.isCallExpression() && path.parentPath.node.callee === path.node;
-
-const isAwaited = (path) => {
-    const callPath = path.parentPath;
-    const {parentPath} = callPath;
-    
-    if (parentPath.isAwaitExpression())
-        return true;
-    
-    return parentPath.isForOfStatement() && parentPath.node.await && parentPath.node.right === callPath.node;
-};
-
-const hasCallback = (path) => isFunction(path.parentPath.node.arguments[0]);
-
-const getKind = (path) => {
-    if (!isCall(path))
-        return null;
-    
-    if (isAwaited(path))
-        return 'promises';
-    
-    if (hasCallback(path))
-        return 'callbacks';
-    
-    return null;
-};
-
-const getPlugin = (path) => getKind(path) === 'promises' ? promises : callbacks;
-
-// both kinds in one file would need the same name from two modules
-const hasOtherKind = (path, kind) => {
-    const {name} = path.node;
-    const programPath = path.scope.getProgramParent().path;
+const hasOtherKind = (callPath, isKind) => {
+    const {name} = callPath.node.callee;
+    const programPath = callPath.scope.getProgramParent().path;
     let result = false;
     
     programPath.traverse({
-        ReferencedIdentifier(refPath) {
-            if (refPath.node.name !== name || refPath.scope.hasBinding(name))
+        ReferencedIdentifier(path) {
+            if (path.node.name !== name || path.scope.hasBinding(name))
                 return;
             
-            if (getKind(refPath) !== kind) {
-                result = true;
-                refPath.stop();
-            }
+            const {parentPath} = path;
+            
+            if (parentPath.isCallExpression({callee: path.node}) && isKind(parentPath))
+                return;
+            
+            result = true;
+            path.stop();
         },
     });
     
     return result;
 };
 
-export const report = (path) => promises.report(path);
-
-export const fix = (path, options) => getPlugin(path).fix(path, options);
-
-export const traverse = ({push, options}) => {
-    const promisesVisitor = promises.traverse({
-        push,
-        options,
-    }).ReferencedIdentifier;
+const isDeclarable = (callPath, isKind) => {
+    if (!isTimerCall(callPath))
+        return false;
     
-    const callbacksVisitor = callbacks.traverse({
-        push,
-        options,
-    }).ReferencedIdentifier;
+    const {name} = callPath.node.callee;
     
-    return {
-        ReferencedIdentifier(path) {
-            if (!NAMES.includes(path.node.name))
-                return;
-            
-            const kind = getKind(path);
-            
-            if (!kind || hasOtherKind(path, kind))
-                return;
-            
-            if (kind === 'promises')
-                return promisesVisitor(path);
-            
-            callbacksVisitor(path);
-        },
-    };
+    if (callPath.scope.hasBinding(name))
+        return false;
+    
+    return !hasOtherKind(callPath, isKind);
 };
+
+const addImport = (callPath, source) => {
+    const {name} = callPath.node.callee;
+    const programPath = callPath.scope.getProgramParent().path;
+    const node = template.ast.fresh(`import {${name}} from '${source}'`);
+    
+    insertBefore(getPathAfterImports(programPath.get('body')), node);
+    programPath.scope.crawl();
+};
+
+const hasCallback = createTypeChecker([
+    ['+: node.arguments.0 ->', isFunction],
+]);
+
+const isCallbacks = (path) => !isAwaited(path) && hasCallback(path);
+
+const checkPromise = (vars, path) => isDeclarable(getCall(path), isAwaited);

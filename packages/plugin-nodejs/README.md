@@ -596,6 +596,8 @@ Declare `setTimeout`, `setInterval` and `setImmediate`. **Node.js** has two func
 
 `nodejs/declare` does not declare these names, so `dismiss` of `nodejs/declare` does not apply to them: turn off `nodejs/declare-timers` instead.
 
+Checkout in 🐊[Putout Editor](https://putout.cloudcmd.io/#/gist/160d48ff4b9fbbeb9808d47bbb6c8413/73bd8b7355b55e268b09c6bc698c48faa8ff097d).
+
 ### ❌ Example of incorrect code
 
 ```js
