@@ -85,6 +85,7 @@
             "remove-unreachable-code": "off",
             "declare": "off",
             "nodejs/declare": "off",
+            "nodejs/declare-timers": "off",
             "typescript/remove-unused-types": "off",
             "putout/apply-namespace-specifier": "off"
         },

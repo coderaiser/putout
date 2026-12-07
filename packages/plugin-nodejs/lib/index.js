@@ -12,6 +12,7 @@ import * as convertDirnameToUrl from './convert-dirname-to-url/index.js';
 import * as convertUrlToDirname from './convert-url-to-dirname/index.js';
 import * as convertTopLevelReturn from './convert-top-level-return/index.js';
 import * as declare from './declare/index.js';
+import * as declareTimers from './declare-timers/index.js';
 import * as declareAfterRequire from './declare-after-require/index.js';
 import * as removeProcessExit from './remove-process-exit/index.js';
 import * as addNodePrefix from './add-node-prefix/index.js';
@@ -34,6 +35,7 @@ export const rules = {
     'convert-url-to-dirname': convertUrlToDirname,
     'convert-top-level-return': convertTopLevelReturn,
     declare,
+    'declare-timers': declareTimers,
     'declare-after-require': declareAfterRequire,
     'remove-process-exit': removeProcessExit,
     'add-node-prefix': addNodePrefix,
