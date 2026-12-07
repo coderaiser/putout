@@ -8,15 +8,12 @@ const test = createTest(import.meta.url, {
 });
 
 test('nodejs: declare-timers: report: promises', (t) => {
-    t.report('promises', [
-        `Declare 'setTimeout', it referenced but not defined`,
-        `Declare 'setInterval', it referenced but not defined`,
-    ]);
+    t.report('declare-timers', `Declare 'setTimeout', it referenced but not defined`);
     t.end();
 });
 
 test('nodejs: declare-timers: transform: promises', (t) => {
-    t.transform('promises');
+    t.transform('declare-timers');
     t.end();
 });
 
@@ -32,5 +29,20 @@ test('nodejs: declare-timers: no report: both', (t) => {
 
 test('nodejs: declare-timers: no report: unknown', (t) => {
     t.noReport('unknown');
+    t.end();
+});
+
+test('nodejs: declare-timers: transform: shadowed', (t) => {
+    t.transform('shadowed');
+    t.end();
+});
+
+test('nodejs: declare-timers: no report: passed', (t) => {
+    t.noReport('passed');
+    t.end();
+});
+
+test('nodejs: declare-timers: transform: twice', (t) => {
+    t.transform('twice');
     t.end();
 });

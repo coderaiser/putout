@@ -37,6 +37,11 @@ test('putout: plugin: nodejs: transform: declare', (t) => {
     t.end();
 });
 
+test('putout: plugin: nodejs: transform: declare-timers', (t) => {
+    t.transform('declare-timers');
+    t.end();
+});
+
 test('putout: plugin: nodejs: transform: declare-after-require', (t) => {
     t.transform('declare-after-require');
     t.end();
