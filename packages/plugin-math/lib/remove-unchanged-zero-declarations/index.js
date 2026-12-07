@@ -1,13 +1,29 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
 const {
-    isNumericLiteral,
-    isExportNamedDeclaration,
-    isBinaryExpression,
-    isIdentifier,
-} = types;
+    remove,
+    getBinding,
+    createTypeChecker,
+} = operator;
 
-const {remove, getBinding} = operator;
+const isPlusOrMinus = (a) => /^[+-]$/.test(a);
+
+const isZeroDeclarator = createTypeChecker([
+    ['-: node.init -> !NumericLiteral'],
+    ['-: node.init.value', '!=', 0],
+    ['-: parentPath.parentPath -> ExportNamedDeclaration'],
+    ['+: node.id -> Identifier'],
+]);
+
+const isSupportedBinding = createTypeChecker([
+    ['-: constantViolations.length', '>', 0],
+    ['+: referencePaths.length', '!=', 0],
+]);
+
+const isSupportedReference = createTypeChecker([
+    ['-: parent -> !BinaryExpression'],
+    ['+: parent.operator ->', isPlusOrMinus],
+]);
 
 export const report = () => 'Avoid unchanged zero declarations';
 export const fix = ({path, referencePaths}) => {
@@ -20,42 +36,19 @@ export const fix = ({path, referencePaths}) => {
 
 export const traverse = ({push}) => ({
     VariableDeclarator(path) {
-        const {init, id} = path.node;
-        
-        if (!isNumericLiteral(init))
+        if (!isZeroDeclarator(path))
             return;
         
-        if (init.value)
+        const {name} = path.node.id;
+        const binding = getBinding(path, name);
+        
+        if (!isSupportedBinding(binding))
             return;
         
-        if (isExportNamedDeclaration(path.parentPath.parentPath))
+        const {referencePaths} = binding;
+        
+        if (!referencePaths.every(isSupportedReference))
             return;
-        
-        if (!isIdentifier(id))
-            return;
-        
-        const {name} = id;
-        
-        const {
-            constantViolations,
-            referencePaths,
-        } = getBinding(path, name);
-        
-        if (constantViolations.length)
-            return;
-        
-        if (!referencePaths.length)
-            return;
-        
-        for (const {parent} of referencePaths) {
-            if (!isBinaryExpression(parent))
-                return;
-            
-            const {operator} = parent;
-            
-            if (!/^[+-]$/.test(operator))
-                return;
-        }
         
         push({
             path,
