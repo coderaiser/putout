@@ -7,7 +7,7 @@ const {
     isIdentifier,
 } = types;
 
-const {remove} = operator;
+const {remove, getBinding} = operator;
 
 export const report = () => 'Avoid unchanged zero declarations';
 export const fix = ({path, referencePaths}) => {
@@ -35,12 +35,11 @@ export const traverse = ({push}) => ({
             return;
         
         const {name} = id;
-        const binding = path.scope.bindings[name];
         
         const {
             constantViolations,
             referencePaths,
-        } = binding;
+        } = getBinding(path, name);
         
         if (constantViolations.length)
             return;
