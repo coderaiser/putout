@@ -87,7 +87,7 @@ export const rules = {
         },
     }],
     '@stylistic/key-spacing': 'error',
-    '@stylistic/newline-per-chained-call': 'error',
+    '@stylistic/newline-per-chained-call': 'off',
     '@stylistic/space-infix-ops': ['error', {
         int32Hint: false,
     }],

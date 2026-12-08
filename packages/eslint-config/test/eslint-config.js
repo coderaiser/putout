@@ -6,6 +6,10 @@ test('eslint-config: no-implicit-arrow-linebreak', async ({comparePlaces}) => {
     await comparePlaces('no-implicit-arrow-linebreak', []);
 });
 
+test('eslint-config: no-newline-per-chain-call', async ({comparePlaces}) => {
+    await comparePlaces('no-newline-per-chain-call', []);
+});
+
 test('eslint-config: operator-linebreak', async ({process}) => {
     await process('operator-linebreak');
 });

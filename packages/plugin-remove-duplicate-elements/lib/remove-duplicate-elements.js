@@ -13,8 +13,7 @@ export const fix = (path) => {
 export const traverse = ({push}) => ({
     ArrayExpression(path) {
         const values = new Set();
-        const elements = path.get('elements').filter(isStringLiteral)
-            .filter(hasValue);
+        const elements = path.get('elements').filter(isStringLiteral).filter(hasValue);
         
         for (const element of elements) {
             const {value} = element.node;

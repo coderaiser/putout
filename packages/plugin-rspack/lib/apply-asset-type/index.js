@@ -73,8 +73,7 @@ export const traverse = ({push}) => ({
                 
                 const propertyOptions = properties.find(isOptions);
                 
-                const propertyLimit = propertyOptions.get('value.properties').filter(isObjectProperty)
-                    .find(isLimit);
+                const propertyLimit = propertyOptions.get('value.properties').filter(isObjectProperty).find(isLimit);
                 
                 push({
                     path,
