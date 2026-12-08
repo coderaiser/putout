@@ -1,3 +1,7 @@
+import {operator} from 'putout';
+
+const {createTypeChecker} = operator;
+
 export const report = () => 'Avoid setter return type';
 
 export const fix = (path) => {
@@ -7,11 +11,8 @@ export const fix = (path) => {
 export const include = () => [
     'TSMethodSignature',
 ];
-export const filter = (path) => {
-    const {kind} = path.node;
-    
-    if (kind !== 'set')
-        return false;
-    
-    return path.node.returnType;
-};
+
+export const filter = createTypeChecker([
+    ['-: node.kind', '!=', 'set'],
+    ['+: node.returnType -> +'],
+]);
