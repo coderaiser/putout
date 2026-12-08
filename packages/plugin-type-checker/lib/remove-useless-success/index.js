@@ -1,5 +1,7 @@
 import {operator, types} from 'putout';
 
+const isMatch = (value) => ([re]) => re.test(value);
+
 const {isStringLiteral} = types;
 
 const {
@@ -11,8 +13,12 @@ const {
 const SUCCESS = /^\+\s*:?\s*->\s*\+$/;
 const FAIL = /^-(.*->\s*)(!?)(\w+)$/;
 const FAIL_FN = /^-(.*->)\s*(!?)$/;
-const FAIL_BOOLEAN = /^-(.*->\s*)\+$/;
-const FAIL_FALSY = /^-(:\s*\S+\s*->\s*)-$/;
+const FAIL_BOOLEAN = /^-(.*->\s*)([+-])$/;
+
+const FLIP = {
+    '+': '-',
+    '-': '+',
+};
 
 const INVERT = {
     '=': '!=',
@@ -56,17 +62,19 @@ const isComparison = createTypeChecker([
 
 const mergeType = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
 const mergeFn = (value) => value.replace(FAIL_FN, (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`);
-const mergeBoolean = (value) => value.replace(FAIL_BOOLEAN, (m, prefix) => `+${prefix}-`);
-const mergeFalsy = (value) => value.replace(FAIL_FALSY, (m, prefix) => `+${prefix}+`);
+const mergeBoolean = (value) => value.replace(FAIL_BOOLEAN, (m, prefix, sign) => `+${prefix}${FLIP[sign]}`);
+
+const RULES = [
+    [FAIL_BOOLEAN, mergeBoolean],
+    [FAIL_FN, mergeFn],
+    [FAIL, mergeType],
+];
+
+const isMergeable = (value) => RULES.some(isMatch(value));
 
 const merge = (value) => {
-    if (FAIL_BOOLEAN.test(value))
-        return mergeBoolean(value);
-    
-    if (FAIL_FALSY.test(value))
-        return mergeFalsy(value);
-    
-    return FAIL_FN.test(value) ? mergeFn(value) : mergeType(value);
+    const [, fn] = RULES.find(isMatch(value));
+    return fn(value);
 };
 
 export const report = ({path, operatorPath}) => {
@@ -133,7 +141,7 @@ export const traverse = ({push}) => ({
         
         const {value} = failLiteral.node;
         
-        if (!FAIL.test(value) && !FAIL_FN.test(value) && !FAIL_BOOLEAN.test(value) && !FAIL_FALSY.test(value))
+        if (!isMergeable(value))
             return;
         
         push({
