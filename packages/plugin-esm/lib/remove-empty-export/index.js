@@ -1,6 +1,9 @@
 import {operator} from 'putout';
 
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => 'Remove empty export';
 
@@ -12,8 +15,7 @@ export const include = () => [
     'ExportNamedDeclaration',
 ];
 
-export const filter = (path) => {
-    const {specifiers, declaration} = path.node;
-    
-    return !declaration && !specifiers.length;
-};
+export const filter = createTypeChecker([
+    '-: node.declaration -> +',
+    '+: node.specifiers.length -> -',
+]);
