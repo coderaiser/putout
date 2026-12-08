@@ -12,6 +12,7 @@ const SUCCESS = /^\+\s*:?\s*->\s*\+$/;
 const FAIL = /^-(.*->\s*)(!?)(\w+)$/;
 const FAIL_FN = /^-(.*->)\s*(!?)$/;
 const FAIL_BOOLEAN = /^-(.*->\s*)\+$/;
+const FAIL_FALSY = /^-(:\s*\S+\s*->\s*)-$/;
 
 const INVERT = {
     '=': '!=',
@@ -56,10 +57,14 @@ const isComparison = createTypeChecker([
 const mergeType = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
 const mergeFn = (value) => value.replace(FAIL_FN, (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`);
 const mergeBoolean = (value) => value.replace(FAIL_BOOLEAN, (m, prefix) => `+${prefix}-`);
+const mergeFalsy = (value) => value.replace(FAIL_FALSY, (m, prefix) => `+${prefix}+`);
 
 const merge = (value) => {
     if (FAIL_BOOLEAN.test(value))
         return mergeBoolean(value);
+    
+    if (FAIL_FALSY.test(value))
+        return mergeFalsy(value);
     
     return FAIL_FN.test(value) ? mergeFn(value) : mergeType(value);
 };
@@ -128,7 +133,7 @@ export const traverse = ({push}) => ({
         
         const {value} = failLiteral.node;
         
-        if (!FAIL.test(value) && !FAIL_FN.test(value) && !FAIL_BOOLEAN.test(value))
+        if (!FAIL.test(value) && !FAIL_FN.test(value) && !FAIL_BOOLEAN.test(value) && !FAIL_FALSY.test(value))
             return;
         
         push({

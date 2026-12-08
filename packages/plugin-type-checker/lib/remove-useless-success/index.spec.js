@@ -76,3 +76,13 @@ test('printer: remove-useless-success: transform: remove-useless-success-boolean
     t.transform('remove-useless-success-boolean');
     t.end();
 });
+
+test('printer: remove-useless-success: report: remove-useless-success-falsy', (t) => {
+    t.report('remove-useless-success-falsy', `'-: node.specifiers.length -> -' -> '+: node.specifiers.length -> +'`);
+    t.end();
+});
+
+test('printer: remove-useless-success: transform: remove-useless-success-falsy', (t) => {
+    t.transform('remove-useless-success-falsy');
+    t.end();
+});
