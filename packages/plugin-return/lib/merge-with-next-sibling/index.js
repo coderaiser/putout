@@ -11,8 +11,7 @@ const {
 } = operator;
 
 const isEmptyReturn = createTypeChecker([
-    '-: node.argument -> +',
-    '+: -> +',
+    '+: node.argument -> -',
 ]);
 
 const isMergeable = createTypeChecker([

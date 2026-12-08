@@ -6,8 +6,7 @@ const {
 } = operator;
 
 const isTopLevel = createTypeChecker([
-    '-: parentPath.parentPath.parentPath -> +',
-    '+: -> +',
+    '+: parentPath.parentPath.parentPath -> -',
 ]);
 
 const add = ({push, store}) => (path) => {

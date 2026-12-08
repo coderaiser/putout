@@ -20,8 +20,7 @@ const isSyncFunction = createTypeChecker([
     ['-', isNotFunction],
     ['-', looksLikePromise],
     ['-', isTypePromise],
-    ['-: node.async -> +'],
-    ['+: -> +'],
+    ['+: node.async -> -'],
 ]);
 
 const isSyncCallee = (path) => {

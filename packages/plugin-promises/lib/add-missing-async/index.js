@@ -4,8 +4,7 @@ const {createTypeChecker} = operator;
 
 const isNotMarked = createTypeChecker([
     '-: node.async -> +',
-    '-: __putout_promises_add_missing_async -> +',
-    '+: -> +',
+    '+: __putout_promises_add_missing_async -> -',
 ]);
 
 export const report = () => `Add missing 'async'`;
