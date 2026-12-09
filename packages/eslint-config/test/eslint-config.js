@@ -2,6 +2,10 @@ import {createTest} from '@putout/test/eslint';
 
 const test = createTest(import.meta.url);
 
+test('eslint-config: no-const-assign', async ({comparePlaces}) => {
+    await comparePlaces('no-const-assign', []);
+});
+
 test('eslint-config: no-implicit-arrow-linebreak', async ({comparePlaces}) => {
     await comparePlaces('no-implicit-arrow-linebreak', []);
 });

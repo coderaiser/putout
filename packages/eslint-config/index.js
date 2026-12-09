@@ -41,6 +41,7 @@ export const rules = {
     'no-implicit-coercion': ['error', {
         allow: ['~'],
     }],
+    'no-const-assign': 'off',
     'no-constant-binary-expression': 'off',
     'no-unused-private-class-members': 'off',
     'no-unsafe-negation': 'off',
