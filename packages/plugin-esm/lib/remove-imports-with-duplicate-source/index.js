@@ -78,7 +78,9 @@ const hasImportKindValue = ({node}) => {
 
 export const traverse = ({push}) => ({
     Program(path) {
-        const imports = path.get('body').filter(isImportDeclaration).filter(hasImportKindValue);
+        const imports = path.get('body')
+            .filter(isImportDeclaration)
+            .filter(hasImportKindValue);
         
         const sources = new Map();
         
