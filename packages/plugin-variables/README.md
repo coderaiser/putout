@@ -310,7 +310,7 @@ Check out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/61ffff64a
 ### ❌ Example of incorrect code
 
 ```js
-let a = 5;
+const a = 5;
 
 a = 3;
 ```
