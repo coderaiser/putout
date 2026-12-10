@@ -254,13 +254,13 @@ if (a <= b) {}
 >
 > (c) [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness)
 
-## ❌ Example of incorrect code
+### ❌ Example of incorrect code
 
 ```js
 const t = 2 < 3;
 ```
 
-## ✅ Example of correct code
+### ✅ Example of correct code
 
 ```js
 const t = false;
@@ -407,7 +407,7 @@ if (a)
 ### ❌ Example of incorrect code
 
 ```js
-function hi(a) {
+function hi() {
     if (2 < 3) {
         console.log('hello');
         console.log('world');
@@ -418,7 +418,7 @@ function hi(a) {
 ### ✅ Example of correct code
 
 ```js
-function hi(b) {
+function hi() {
     console.log('hello');
     console.log('world');
 }
