@@ -18,9 +18,12 @@ export const match = () => ({
 });
 
 export const replace = () => ({
-    'throw Error(__a)': () => {
+    'throw Error(__a)': (vars, path) => {
+        const catchNode = path.find(isCatchClause);
+        const {param} = catchNode.node;
+        
         return `throw Error(__a, {
-            cause: param
+            cause: ${param.name}
         });`;
     },
 });

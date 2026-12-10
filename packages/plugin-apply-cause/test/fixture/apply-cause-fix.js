@@ -1,7 +1,7 @@
 try {} catch(error) {
     if (controller.signal.aborted)
         throw Error('timeout', {
-            cause: param,
+            cause: error,
         });
     
     throw error;
