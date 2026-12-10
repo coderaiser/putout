@@ -128,7 +128,7 @@ const object = {};
 const allValues = values(object);
 ```
 
-## ✅ Example of correct code
+### ✅ Example of correct code
 
 ```js
 const {values} = Object;
