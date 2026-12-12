@@ -28,6 +28,7 @@ npm i @putout/plugin-for-of
 - ✅ [from-while](#from-while);
 - ✅ [map](#map);
 - ✅ [reduce](#reduce);
+- ✅ [some](#some);
 - ✅ [remove-unused-variables](#remove-unused-variables);
 - ✅ [remove-useless](#remove-useless);
 - ✅ [remove-useless-array-from](#remove-useless-array-from);
@@ -49,6 +50,7 @@ npm i @putout/plugin-for-of
         "for-of/map": "on",
         
         "for-of/reduce": "on",
+        "for-of/some": "on",
         "for-of/remove-unused-variables": "on",
         "for-of/remove-useless": "on",
         "for-of/remove-useless-array-from": "on",
@@ -199,6 +201,36 @@ let sum = 1;
 for (const a of list) {
     sum += a;
 }
+```
+
+## some
+
+> The `some()` method tests whether at least one element in the array passes the test implemented by the provided function. It returns `true` if, in the array, it finds an element for which the provided function returns `true`; otherwise it returns `false`.
+>
+> (c) [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some)
+
+Supports a `const`/`let` declaration, as well as an arrow function with an implicit return.
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/24a8b760bc648b088e2fb1c23f2b1bfd/5a745a866cf8ba357d28b11aa7b718066c02b660).
+
+### ❌ Example of incorrect code
+
+```js
+const isArchive = (name) => ARCHIVE_EXTENSIONS.some((extension) => name.endsWith(extension));
+```
+
+### ✅ Example of correct code
+
+```js
+const isArchive = (name) => {
+    for (const extension of ARCHIVE_EXTENSIONS) {
+        if (name.endsWith(extension)) {
+            return true;
+        }
+    }
+    
+    return false;
+};
 ```
 
 ## remove-unused-variables

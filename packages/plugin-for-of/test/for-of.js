@@ -66,3 +66,8 @@ test('plugin-for-of: transform: from-while', (t) => {
     t.transform('from-while');
     t.end();
 });
+
+test('plugin-for-of: transform: some', (t) => {
+    t.transform('some');
+    t.end();
+});

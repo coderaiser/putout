@@ -8,6 +8,7 @@ import * as forEntriesN from './for-entries-n/index.js';
 import * as forInNegative from './for-in-negative/index.js';
 import * as forInPositive from './for-in-positive/index.js';
 import * as reduce from './reduce/index.js';
+import * as some from './some/index.js';
 import * as removeUseless from './remove-useless/index.js';
 import * as removeUselessVariables from './remove-useless-variables/index.js';
 import * as removeUselessArrayFrom from './remove-useless-array-from/index.js';
@@ -25,6 +26,7 @@ export const rules = {
     'for-in-negative': forInNegative,
     'for-in-positive': forInPositive,
     reduce,
+    some,
     'remove-useless': removeUseless,
     'remove-useless-variables': removeUselessVariables,
     'remove-useless-array-from': removeUselessArrayFrom,
