@@ -26,7 +26,6 @@ export default {
             ImportDeclaration(node) {
                 const {sourceCode} = context;
                 const text = sourceCode.getText(node);
-                
                 const newline = sourceCode
                     .getText(node, 0, 2)
                     .replace(text, '');

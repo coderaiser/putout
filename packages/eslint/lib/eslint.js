@@ -95,7 +95,6 @@ export const eslint = async (overrides = {}) => {
     
     const [report] = results;
     const {output = code} = report;
-    
     const places = report.messages
         .map(convertToPlace)
         .filter(Boolean);

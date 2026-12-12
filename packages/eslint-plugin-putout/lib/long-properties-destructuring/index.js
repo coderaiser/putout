@@ -29,7 +29,6 @@ export const include = () => [
 
 export const fix = ({text}) => {
     const end = text.indexOf('}') + 1;
-    
     const startText = text
         .slice(0, end)
         .replace(/,/g, ',\n   ')

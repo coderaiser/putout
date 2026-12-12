@@ -38,7 +38,6 @@ export const parseSimpleFilesystem = (list) => {
     const files = createFlatFiles(list);
     const js = toJS(stringify(files));
     const ast = parse(js);
-    
     const filenames = list
         .map(parseFirst)
         .map(noTrailingSlash);

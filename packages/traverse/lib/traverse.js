@@ -35,7 +35,6 @@ export function traverse(basePath, visitor) {
     const traverse = createTraverse(basePath);
     const items = [];
     const parsedVisitors = entries(visitor);
-    
     const withTemplates = parsedVisitors
         .map(getTemplate)
         .find(isTemplate);

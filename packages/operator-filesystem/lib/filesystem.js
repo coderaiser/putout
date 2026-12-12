@@ -189,7 +189,6 @@ export const renameFile = (filePath, name) => {
     
     const oldName = getFilename(filePath);
     const valuePath = getFilenamePath(filePath);
-    
     const baseName = oldName
         .split('/')
         .pop();
@@ -246,7 +245,6 @@ export const moveFile = (filePath, dirPath) => {
     const filename = getFilename(filePath);
     const dirPathFiles = getFiles(dirPath);
     const filenamePath = getProperty(filePath, 'filename');
-    
     const basename = filename
         .split('/')
         .pop();
@@ -265,7 +263,6 @@ export const moveFile = (filePath, dirPath) => {
 export const copyFile = (filePath, dirPath) => {
     const dirname = getFilename(dirPath);
     const filename = getFilename(filePath);
-    
     const basename = filename
         .split('/')
         .pop();

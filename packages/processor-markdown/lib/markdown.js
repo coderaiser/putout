@@ -104,7 +104,6 @@ export const branch = (rawSource) => {
 export const merge = (rawSource, list) => {
     const [mdJs, ...newList] = list;
     const md = convertJsToMarkdown(fromJS(mdJs, __markdown));
-    
     const {value} = unified()
         .use(remarkParse)
         .use(apply, {

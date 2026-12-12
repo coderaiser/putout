@@ -64,7 +64,6 @@ export const fix = (path) => {
     const createFunction = findFunction(path);
     const [name] = createFunction.arguments;
     const {elements} = parent;
-    
     const body = createFunction.arguments
         .at(-1)
         .elements
