@@ -207,6 +207,7 @@ Checkout in 🐊[**Putout Editor**](https://putout.vercel.app/#/gist/6791411046a
 
 ```js
 const read = stub().returns('{"checkCoverage": true}');
+const readFile = stub().resolves('{"client_id": "abc"}');
 ```
 
 ### ✅ Example of correct code
@@ -214,6 +215,10 @@ const read = stub().returns('{"checkCoverage": true}');
 ```js
 const read = stub().returns(stringify({
     checkCoverage: true,
+}));
+
+const readFile = stub().resolves(stringify({
+    client_id: 'abc',
 }));
 ```
 

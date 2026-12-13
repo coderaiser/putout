@@ -16,3 +16,8 @@ test('tape: apply-stringify: transform', (t) => {
     t.transform('apply-stringify');
     t.end();
 });
+
+test('tape: apply-stringify: transform: resolves', (t) => {
+    t.transform('resolves');
+    t.end();
+});

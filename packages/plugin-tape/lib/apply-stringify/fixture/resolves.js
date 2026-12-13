@@ -1,0 +1,1 @@
+const readFile = stub().resolves('{"client_id": "abc", "refresh_token": "xyz"}');
