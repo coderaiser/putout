@@ -4,21 +4,17 @@ const {parse} = JSON;
 
 export const report = () => `Use 'stringify' instead of passing JSON string`;
 
-const isJSON = ({__b}) => {
-    const [error] = tryCatch(parse, __b.value);
+const isJSON = ({__c}) => {
+    const [error] = tryCatch(parse, __c.value);
     return !error;
 };
 
 export const match = () => ({
-    'const __a = stub().returns("__b");': isJSON,
-    'const __a = stub().resolves("__b");': isJSON,
+    'const __a = stub().__b("__c");': isJSON,
 });
 
 export const replace = () => ({
-    'const __a = stub().returns("__b");': ({__b}) => {
-        return `const __a = stub().returns(stringify(${__b.value}))`;
-    },
-    'const __a = stub().resolves("__b");': ({__b}) => {
-        return `const __a = stub().resolves(stringify(${__b.value}))`;
+    'const __a = stub().__b("__c");': ({__c}) => {
+        return `const __a = stub().__b(stringify(${__c.value}))`;
     },
 });
