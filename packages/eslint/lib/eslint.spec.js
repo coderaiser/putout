@@ -130,7 +130,7 @@ test('putout: eslint: parsing error', async (t) => {
     
     const expected = [{
         rule: 'parser (eslint)',
-        message: 'Parsing error: Unexpected token',
+        message: 'Parsing error: Missing initializer in const declaration',
         position: {
             line: 1,
             column: 8,
@@ -278,7 +278,7 @@ test('putout: eslint: parser', async (t) => {
     
     const {message} = places[0];
     
-    t.equal(message, 'Parsing error: Unexpected token');
+    t.equal(message, 'Parsing error: Missing initializer in const declaration');
     t.end();
 });
 
