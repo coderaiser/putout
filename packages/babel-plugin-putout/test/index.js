@@ -12,9 +12,11 @@ const trim = (str) => str.replace(/^\s+|\s+$/, '');
 const fixturesDir = new URL('fixture', import.meta.url).pathname;
 
 for (const caseName of readdirSync(fixturesDir)) {
-    test(`babel plugin for putout: should ${caseName
+    const splitResult = caseName
         .split('-')
-        .join(' ')}`, (t) => {
+        .join(' ');
+    
+    test(`babel plugin for putout: should ${splitResult}`, (t) => {
         const fixtureDir = join(fixturesDir, caseName);
         const actualPath = join(fixtureDir, 'actual.js');
         
