@@ -211,7 +211,7 @@ for (const a of list) {
 
 Supports a `const`/`let` declaration, as well as an arrow function with an implicit return.
 
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/24a8b760bc648b088e2fb1c23f2b1bfd/5a745a866cf8ba357d28b11aa7b718066c02b660).
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/24a8b760bc648b088e2fb1c23f2b1bfd/2896d33d1f79cb05f12ee54706631b793282dbf0).
 
 ### ❌ Example of incorrect code
 
