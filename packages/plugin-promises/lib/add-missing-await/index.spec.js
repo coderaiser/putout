@@ -56,3 +56,8 @@ test('plugin-add-missing-await: no transform: react', (t) => {
     t.noTransform('react');
     t.end();
 });
+
+test('plugin-add-missing-await: no transform: void', (t) => {
+    t.noTransform('void');
+    t.end();
+});

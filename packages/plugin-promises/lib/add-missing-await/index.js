@@ -34,6 +34,9 @@ export const match = () => ({
         if (path.find(isInsideUseEffect))
             return false;
         
+        if (isVoidExpression(path))
+            return false;
+        
         const {name} = __a;
         const binding = path.scope.getAllBindings()[name];
         
@@ -53,6 +56,12 @@ export const replace = () => ({
         return awaitExpression(path.node);
     },
 });
+
+function isVoidExpression(path) {
+    return path.parentPath.isUnaryExpression({
+        operator: 'void',
+    });
+}
 
 function isInsideUseEffect(path) {
     if (!path.isCallExpression())
