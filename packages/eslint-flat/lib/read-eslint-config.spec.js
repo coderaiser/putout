@@ -1,6 +1,8 @@
 import {test, stub} from 'supertape';
 import {readESLintConfig} from './read-eslint-config.js';
 
+const {stringify} = JSON;
+
 test('flat-eslint: importESLintConfig: found eslint.config.js', async (t) => {
     const read = stub().resolves({
         default: [],
@@ -17,7 +19,7 @@ test('flat-eslint: importESLintConfig: found eslint.config.js', async (t) => {
 });
 
 test('flat-eslint: importESLintConfig: not found eslint.config.js', async (t) => {
-    const readFile = stub().resolves('{}');
+    const readFile = stub().resolves(stringify({}));
     const result = await readESLintConfig('./hello', {
         readFile,
     });
