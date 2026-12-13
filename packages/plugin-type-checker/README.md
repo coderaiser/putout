@@ -19,6 +19,7 @@ npm i @putout/plugin-type-checker -D
 - ✅ [add-missing-tuples](#add-missing-tuples);
 - ✅ [check-if-success-possible](#check-if-success-possible);
 - ✅ [check-type-passed](#check-type-passed);
+- ✅ [convert-arrow-to-checker](#convert-arrow-to-checker);
 - ✅ [merge-tuples](#merge-tuples);
 - ✅ [remove-trailing-spaces](#remove-trailing-spaces);
 - ✅ [remove-useless-arrow](#remove-useless-arrow);
@@ -42,6 +43,7 @@ npm i @putout/plugin-type-checker -D
         "type-checker/add-missing-tuples": "on",
         "type-checker/check-if-success-possible": "on",
         "type-checker/check-type-passed": "on",
+        "type-checker/convert-arrow-to-checker": "on",
         "type-checker/merge-tuples": "on",
         "type-checker/remove-trailing-spaces": "on",
         "type-checker/remove-useless-arrow": "on",
@@ -219,6 +221,44 @@ Here is possible correct code:
 ```js
 export const beforeIf = createTypeChecker([
     ['- : -> Identifier'],
+]);
+```
+
+## convert-arrow-to-checker
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e2a444cb961dd695602053a4beb3fb31/9dab363d0166f7cbbeef6043a4f3721fc841c928).
+
+Use the `selector -> !` syntax of a type checker instead of an arrow function that checks a part of the node.
+
+Works for a `'+'` or `'-'` tuple with an arrow that has an expression body: a call of a function with a plain name and one argument, optionally negated with `!`. The argument is a chain of properties and non-negative indexes that starts from the parameter of the arrow, a name or a destructured object. Anything else (a block body, several arguments, `.at(-1)`, a string key) stays an arrow.
+
+☝️ *The checker calls the function with the node found by the selector. When the selector finds nothing, `-: selector -> !` fails the check without calling the function, while the arrow would have called it with `undefined`.*
+
+### ❌ Example of incorrect code
+
+```js
+const isSingleChain = createTypeChecker([
+    ['-: node.expressions.length', '!=', 1],
+    ['-', ({node}) => !isChainExpression(node.expressions[0])],
+]);
+
+const isReady = createTypeChecker([
+    ['-', ({node}) => !isIdentifier(node.callee)],
+    ['+', (path) => isCall(path.parentPath)],
+]);
+```
+
+### ✅ Example of correct code
+
+```js
+const isSingleChain = createTypeChecker([
+    ['-: node.expressions.length', '!=', 1],
+    ['-: node.expressions.0 -> !', isChainExpression],
+]);
+
+const isReady = createTypeChecker([
+    ['-: node.callee -> !Identifier'],
+    ['+: parentPath', isCall],
 ]);
 ```
 

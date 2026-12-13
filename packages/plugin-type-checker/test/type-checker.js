@@ -86,3 +86,8 @@ test('type-checker: transform: remove-useless-success', (t) => {
     t.transform('remove-useless-success');
     t.end();
 });
+
+test('type-checker: transform: convert-arrow-to-checker', (t) => {
+    t.transform('convert-arrow-to-checker');
+    t.end();
+});
