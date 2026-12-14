@@ -1,5 +1,3 @@
-import {fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
 import {test} from 'supertape';
 import {
     matchToFlat,
@@ -7,8 +5,7 @@ import {
     createESLintConfig,
 } from './flat.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 
 test('eslint-flat: matchToFlat', (t) => {
     const result = matchToFlat({

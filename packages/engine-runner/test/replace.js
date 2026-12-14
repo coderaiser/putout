@@ -1,14 +1,12 @@
 import {readFileSync} from 'node:fs';
-import {join, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
 import test from 'supertape';
 import {montag} from 'montag';
 import putout, {template} from 'putout';
 import {tryCatch} from 'try-catch';
 import {runPlugins} from '#runner';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const noop = () => {};
 const {print, types} = putout;
 

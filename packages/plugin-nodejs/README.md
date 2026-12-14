@@ -20,11 +20,11 @@ npm i putout @putout/plugin-nodejs -D
 - ✅ [add-missing-strict-mode](#add-missing-strict-mode);
 - ✅ [add-node-prefix](#add-node-prefix);
 - ✅ [apply-inherit](#apply-inherit);
+- ✅ [apply-import-meta](#apply-import-meta);
 - ✅ [apply-style-text](#apply-style-text);
 - ✅ [convert-buffer-to-buffer-alloc](#convert-buffer-to-buffer-alloc);
 - ✅ [convert-commonjs-to-esm](#convert-commonjs-to-esm);
 - ✅ [convert-default-export-to-default](#convert-default-export-to-default);
-- ✅ [convert-dirname-to-url](#convert-dirname-to-url);
 - ✅ [convert-esm-to-commonjs](#convert-esm-to-commonjs);
 - ✅ [convert-exports-to-module-exports](#convert-exports-to-module-exports);
 - ✅ [convert-fs-promises](#convert-fs-promises);
@@ -60,6 +60,7 @@ npm i putout @putout/plugin-nodejs -D
         "nodejs/add-node-prefix": "on",
         
         "nodejs/apply-inherit": "on",
+        "nodejs/apply-import-meta": "off",
         "nodejs/apply-privately-required-file": "off",
         "nodejs/apply-style-text": "on",
         
@@ -69,7 +70,6 @@ npm i putout @putout/plugin-nodejs -D
         "nodejs/convert-commonjs-to-esm": "off",
         
         "nodejs/convert-default-export-to-default": "on",
-        "nodejs/convert-dirname-to-url": "on",
         "nodejs/convert-esm-to-commonjs": "off",
         
         "nodejs/convert-exportst-to-module-exports": "on",
@@ -181,6 +181,25 @@ spawn('ls', [], {
 spawn('ls', [], {
     stdio: 'inherit',
 });
+```
+
+## apply-import-meta
+
+### ❌ Example of incorrect code
+
+```js
+import {dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+```
+
+### ✅ Example of correct code
+
+```js
+const __filename = import.meta.filename;
+const __dirname = import.meta.dirname;
 ```
 
 ## apply-privately-required-file
@@ -309,27 +328,6 @@ mock.module('fs', {
     hello,
     abc,
 });
-```
-
-## convert-dirname-to-url
-
-Only for **ESM**.
-
-### ❌ Example of incorrect code
-
-```js
-const {join} = require('path');
-const path = require('path');
-
-const file1 = join(__dirname, '../../package.json');
-const file2 = path.join(__dirname, '../../package.json');
-```
-
-### ✅ Example of correct code
-
-```js
-const file1 = new URL('../../package.json', import.meta.url);
-const file2 = new URL('../../package.json', import.meta.url);
 ```
 
 ## convert-esm-to-commonjs

@@ -912,7 +912,6 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
                 'nodejs/convert-commonjs-to-esm': 'on',
                 'nodejs/add-missing-strict-mode': 'off',
                 'nodejs/remove-useless-strict-mode': 'on',
-                'nodejs/apply-__dirname': 'on',
                 'nodejs/convert-dirname-to-meta-dirname': 'on',
             },
             '.eslintrc.json': {
@@ -924,7 +923,6 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
             'nodejs/convert-commonjs-to-esm': 'on',
             'nodejs/add-missing-strict-mode': 'off',
             'nodejs/remove-useless-strict-mode': 'on',
-            'nodejs/apply-__dirname': 'on',
             'nodejs/convert-dirname-to-meta-dirname': 'on',
         },
     };

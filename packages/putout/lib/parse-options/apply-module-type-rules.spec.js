@@ -16,7 +16,6 @@ test('putout: parse-options: apply module type rules: module', (t) => {
                 'nodejs/convert-commonjs-to-esm': 'on',
                 'nodejs/add-missing-strict-mode': 'off',
                 'nodejs/remove-useless-strict-mode': 'on',
-                'nodejs/apply-import-meta-dirname': 'on',
                 'nodejs/convert-dirname-to-meta-dirname': 'on',
             },
             '.eslintrc.json': {

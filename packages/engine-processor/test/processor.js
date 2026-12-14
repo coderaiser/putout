@@ -1,6 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {join, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
 import {tryToCatch} from 'try-to-catch';
 import {test, stub} from 'supertape';
 import {initProcessFile} from '@putout/cli-process-file';
@@ -10,8 +9,7 @@ import {
     _addGlobs,
 } from '../lib/processor.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 
 test('putout: engine-processor: no processor', async (t) => {
     const name = 'hello.xxx';

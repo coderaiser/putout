@@ -1,5 +1,3 @@
-import {fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {test, stub} from 'supertape';
 import putout from 'putout';
@@ -7,8 +5,7 @@ import {montag} from 'montag';
 import {readFixtures} from './fixture.js';
 import * as operate from '../lib/operate.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const require = createRequire(import.meta.url);
 
 const {

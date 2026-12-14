@@ -1,14 +1,12 @@
-import {join, dirname} from 'node:path';
+import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
 import {RuleTester} from 'eslint';
 import {montag} from 'montag';
 import babel from '@babel/eslint-parser';
 import typescript from '@typescript-eslint/parser';
 import rule from './index.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const readFixture = (a) => readFileSync(join(__dirname, 'fixture', `${a}.ts`), 'utf8');
 
 const ruleTester = new RuleTester({

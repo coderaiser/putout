@@ -1,13 +1,10 @@
-import {fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
 import putout from 'putout';
 import {test} from 'supertape';
 import * as esm from '@putout/plugin-esm';
 import {replaceWithMultiple} from './replace-with-multiple.js';
 import {readFixtures} from '../../test/fixture.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const {types} = putout;
 const {callExpression} = types;
 const fixture = readFixtures(__dirname);

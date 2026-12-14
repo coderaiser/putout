@@ -29,7 +29,6 @@ const esm = () => ({
             'nodejs/convert-commonjs-to-esm': 'on',
             'nodejs/add-missing-strict-mode': 'off',
             'nodejs/remove-useless-strict-mode': 'on',
-            'nodejs/apply-import-meta-dirname': 'on',
             'nodejs/convert-dirname-to-meta-dirname': 'on',
         },
         '.eslintrc.json': {

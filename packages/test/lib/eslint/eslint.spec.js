@@ -1,11 +1,9 @@
-import {dirname, join} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
 import {stub} from 'supertape';
 import {createTest} from './eslint.js';
 import {createUpdate} from '../../test/update.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const test = createTest(import.meta.url);
 
 const NOT_CHECK_ASSERTIONS_COUNT = {

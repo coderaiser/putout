@@ -1,10 +1,9 @@
-import {pathToFileURL, fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {test, stub} from 'supertape';
 import {matchToFlatDir} from './match-to-flat-dir.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __filename = import.meta.filename;
+const __dirname = import.meta.dirname;
 const noop = () => {};
 
 test('eslint-flat: matchToFlatDir: no files', async (t) => {

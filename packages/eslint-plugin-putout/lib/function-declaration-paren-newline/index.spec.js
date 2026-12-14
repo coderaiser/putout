@@ -1,13 +1,11 @@
 import {readFileSync} from 'node:fs';
-import {join, dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
 import {RuleTester} from 'eslint';
 import {createPlugin} from '@putout/eslint/create-plugin';
 import tsParser from '@typescript-eslint/parser';
 import * as _rule from './index.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const readFixture = (a) => readFileSync(join(__dirname, 'fixture', `${a}.js`), 'utf8');
 const rule = createPlugin(_rule);
 

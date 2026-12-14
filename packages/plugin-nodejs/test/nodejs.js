@@ -142,10 +142,7 @@ test('plugin-nodejs: transform: remove-useless-exports-assign', (t) => {
     t.end();
 });
 
-test('putout: plugin: nodejs: apply-import-meta-dirname: disabled by default', (t) => {
-    const [result] = nodejs.rules['apply-import-meta-dirname'];
-    
-    t.equal(result, 'off');
+test('putout: plugin: nodejs: apply-import-meta: disabled by default', (t) => {
+    t.transform('apply-import-meta');
     t.end();
 });
-

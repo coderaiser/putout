@@ -8,8 +8,6 @@ import * as applyPrivatelyRequiredFile from './apply-privately-required-file/ind
 import * as convertBufferToBufferAlloc from './convert-buffer-to-buffer-alloc/index.js';
 import * as convertFsPromises from './convert-fs-promises/index.js';
 import * as convertPromisifyToFsPromises from './convert-promisify-to-fs-promises/index.js';
-import * as convertDirnameToUrl from './convert-dirname-to-url/index.js';
-import * as convertUrlToDirname from './convert-url-to-dirname/index.js';
 import * as convertTopLevelReturn from './convert-top-level-return/index.js';
 import * as declare from './declare/index.js';
 import * as declareTimers from './declare-timers/index.js';
@@ -26,6 +24,7 @@ import * as renameFileMjsToJs from './rename-file-mjs-to-js/index.js';
 import * as strictMode from './strict-mode/index.js';
 import * as removeUselessPromisify from './remove-useless-promisify/index.js';
 import * as groupRequireById from './group-require-by-id/index.js';
+import * as applyImportMeta from './apply-import-meta/index.js';
 
 export const rules = {
     'convert-buffer-to-buffer-alloc': convertBufferToBufferAlloc,
@@ -39,6 +38,7 @@ export const rules = {
     'add-node-prefix': addNodePrefix,
     'convert-exports-to-module-exports': convertExportsToModuleExports,
     
+    'apply-import-meta': applyImportMeta,
     'apply-privately-required-file': ['off', applyPrivatelyRequiredFile],
     'convert-esm-to-commonjs': ['off', convertEsmToCommonjs],
     'convert-commonjs-to-esm/exports': ['off', convertCommonjsToEsm.rules.exports],

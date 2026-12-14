@@ -1,7 +1,6 @@
 import {run, cutEnv} from 'madrun';
 
 const env = {
-    SUPERC8_RESPONSIVE: 1,
     PUTOUT_INSTRUMENT: 1,
 };
 

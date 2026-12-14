@@ -1,10 +1,9 @@
-import {fileURLToPath} from 'node:url';
 import {montag} from 'montag';
 import {test, stub} from 'supertape';
 import {parseOptions} from 'putout/parse-options';
 import {initProcessFile} from './process-file.js';
 
-const __filename = fileURLToPath(import.meta.url);
+const __filename = import.meta.filename;
 const {assign} = Object;
 const noop = () => {};
 const {stringify} = JSON;
