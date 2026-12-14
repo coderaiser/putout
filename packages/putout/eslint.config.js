@@ -15,9 +15,5 @@ export default defineConfig([
     safeAlign,
     matchToFlat(match), {
         ignores: ['**/fixture'],
-    }, {
-        rules: {
-            'n/no-unsupported-features/node-builtins': 'off',
-        },
     },
 ]);

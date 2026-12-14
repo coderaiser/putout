@@ -4,6 +4,8 @@ import test from 'supertape';
 import {montag} from 'montag';
 import {codeframe} from './codeframe.js';
 
+const __dirname = import.meta.dirname;
+
 test('putout: codeframe: undefined', (t) => {
     const result = codeframe({
         source: '',
@@ -61,7 +63,7 @@ test('putout: codeframe: not highlighted', async (t) => {
         highlightCode: false,
     });
     
-    const expected = await readFile(join(import.meta.dirname, 'fixture', 'codeframe'), 'utf8');
+    const expected = await readFile(join(__dirname, 'fixture', 'codeframe'), 'utf8');
     
     t.equal(result, expected);
     t.end();

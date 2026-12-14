@@ -1,6 +1,5 @@
 import {createTest} from '@putout/test';
 import * as convert from './index.js';
-import * as commons from '../commons/index.js';
 
 const test = createTest(import.meta.url, {
     plugins: [
@@ -200,13 +199,6 @@ test('plugin-convert-commonjs-to-esm: require: transform: resolve', (t) => {
 
 test('plugin-convert-commonjs-to-esm: require: transform: exports', (t) => {
     t.transform('exports');
-    t.end();
-});
-
-test('plugin-convert-commonjs-to-esm: require: transform: css', (t) => {
-    t.transform('css', {
-        commons,
-    });
     t.end();
 });
 

@@ -1,1 +1,0 @@
-convertCommonjsToEsm.rules.require

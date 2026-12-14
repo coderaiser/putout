@@ -2,6 +2,8 @@ import {join} from 'node:path';
 import {test, stub} from 'supertape';
 import {getFiles} from './get-files.js';
 
+const __dirname = import.meta.dirname;
+
 const rmStart = (a) => a.replace('lib/', '');
 
 test('putout: getFiles: error', async (t) => {
@@ -127,7 +129,7 @@ test('putout: getFiles: dir', async (t) => {
 });
 
 test('putout: getFiles: glob', async (t) => {
-    const dir = join(import.meta.dirname, '..', '..');
+    const dir = join(__dirname, '..', '..');
     const [, files] = await getFiles([`${dir}/.madrun.js`]);
     const result = files.map(rmStart);
     

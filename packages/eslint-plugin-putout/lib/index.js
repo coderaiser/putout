@@ -47,6 +47,7 @@ const putoutConfig = [{
         'putout/nonblock-statement-body-newline': 'error',
         'putout/putout': 'error',
         'n/no-unsupported-features/es-syntax': 'off',
+        'n/no-unsupported-features/node-builtins': 'off',
         'n/no-missing-import': 'off',
         'n/no-missing-require': 'off',
         'n/no-process-exit': 'off',
