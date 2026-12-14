@@ -8,9 +8,6 @@ export const match = () => ({
     'dirname(__filename)': (vars, path) => {
         const bindingPath = getBindingPath(path, '__filename');
         
-        if (!bindingPath)
-            return false;
-        
         return compareAny(bindingPath, [
             'const __filename = fileURLToPath(import.meta.url)',
             'const __filename = import.meta.filename',

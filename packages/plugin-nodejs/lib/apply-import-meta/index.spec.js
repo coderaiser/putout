@@ -21,3 +21,8 @@ test('nodejs: apply-import-meta: no report: no-import-meta-url', (t) => {
     t.noReport('no-import-meta-url');
     t.end();
 });
+
+test('nodejs: apply-import-meta: no report: no-filename', (t) => {
+    t.noReport('no-filename');
+    t.end();
+});
