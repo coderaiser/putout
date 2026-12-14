@@ -183,6 +183,8 @@ test('putout: config: cjs', (t) => {
     
     const expected = {
         'nodejs/convert-esm-to-commonjs': 'on',
+        'nodejs/convert-meta-dirname-to-dirname': 'on',
+        'nodejs/convert-url-to-dirname': 'on',
     };
     
     t.deepEqual(result, expected);
@@ -207,6 +209,8 @@ test('putout: config: mjs', (t) => {
     
     const expected = {
         'nodejs/convert-commonjs-to-esm': 'on',
+        'nodejs/apply-import-meta-dirname': 'on',
+        'nodejs/convert-dirname-to-meta-dirname': 'on',
     };
     
     t.deepEqual(result, expected);

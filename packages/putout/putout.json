@@ -152,7 +152,9 @@
             "tape": "on"
         },
         "*.mjs": {
-            "nodejs/convert-commonjs-to-esm": "on"
+            "nodejs/convert-commonjs-to-esm": "on",
+            "nodejs/apply-import-meta-dirname": "on",
+            "nodejs/convert-dirname-to-meta-dirname": "on"
         },
         "*.mts": {
             "typescript/convert-commonjs-to-esm": "on"
@@ -161,7 +163,9 @@
             "typescript/convert-esm-to-commonjs": "on"
         },
         "*.cjs": {
-            "nodejs/convert-esm-to-commonjs": "on"
+            "nodejs/convert-esm-to-commonjs": "on",
+            "nodejs/convert-meta-dirname-to-dirname": "on",
+            "nodejs/convert-url-to-dirname": "on"
         },
         "*.{ts,tsx,mts,cts,md{ts},md{tsx}}": {
             "typescript": "on"

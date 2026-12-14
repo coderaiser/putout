@@ -1,12 +1,8 @@
-import {join, dirname} from 'node:path';
+import {join} from 'node:path';
 import {readFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
 import test from 'supertape';
 import {montag} from 'montag';
 import {codeframe} from './codeframe.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 test('putout: codeframe: undefined', (t) => {
     const result = codeframe({
@@ -65,7 +61,7 @@ test('putout: codeframe: not highlighted', async (t) => {
         highlightCode: false,
     });
     
-    const expected = await readFile(join(__dirname, 'fixture', 'codeframe'), 'utf8');
+    const expected = await readFile(join(import.meta.dirname, 'fixture', 'codeframe'), 'utf8');
     
     t.equal(result, expected);
     t.end();

@@ -1,13 +1,8 @@
 import {stripVTControlCharacters} from 'node:util';
 import process from 'node:process';
-import {
-    join,
-    basename,
-    dirname,
-} from 'node:path';
+import {join, basename} from 'node:path';
 import {readFile} from 'node:fs/promises';
 import {EventEmitter} from 'node:events';
-import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {test, stub} from 'supertape';
 import {tryCatch} from 'try-catch';
@@ -40,8 +35,7 @@ const {
 const isLogTime = ([type, message]) => type === 'log' && String(message).startsWith('time:');
 const isLog = ([type]) => type === 'log';
 const isPutoutTimeStart = ([a]) => a.startsWith('.putout-time');
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+
 const noop = () => {};
 const {env} = process;
 const {assign} = Object;
@@ -122,7 +116,7 @@ test('putout: cli: --raw: parse error', async (t) => {
 });
 
 test('putout: cli: --format: ci', async (t) => {
-    const argv = [__filename, '--no-config', '--ci'];
+    const argv = [import.meta.filename, '--no-config', '--ci'];
     
     const process = stub().returns({
         places: [{
@@ -234,7 +228,7 @@ test('putout: cli: -i: cancel', async (t) => {
 
 test('putout: cli: --format: specified twice', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--format',
         'dump',
@@ -268,7 +262,7 @@ test('putout: cli: --format: specified twice', async (t) => {
 });
 
 test('putout: cli: no ide', async (t) => {
-    const name = basename(__filename);
+    const name = basename(import.meta.filename);
     const argv = [name, '--fresh'];
     
     const processFile = stub().returns({
@@ -338,7 +332,7 @@ test('putout: cli: no ide', async (t) => {
 });
 
 test('putout: cli: ide: web storm', async (t) => {
-    const name = basename(__filename);
+    const name = basename(import.meta.filename);
     const argv = [name, '--fresh'];
     const {TERMINAL_EMULATOR} = process.env;
     
@@ -402,7 +396,7 @@ test('putout: cli: ide: web storm', async (t) => {
 });
 
 test('putout: cli: ide: vs code', async (t) => {
-    const name = basename(__filename);
+    const name = basename(import.meta.filename);
     const argv = [name, '--fresh'];
     const {TERM_PROGRAM} = process.env;
     
@@ -467,7 +461,7 @@ test('putout: cli: ide: vs code', async (t) => {
 });
 
 test('putout: cli: ide: vs code: cache', async (t) => {
-    const name = basename(__filename);
+    const name = basename(import.meta.filename);
     const argv = [name, '--cache'];
     
     const {TERM_PROGRAM} = process.env;
@@ -533,7 +527,7 @@ test('putout: cli: ide: vs code: cache', async (t) => {
 });
 
 test('putout: cli: no ide: cache', async (t) => {
-    const name = basename(__filename);
+    const name = basename(import.meta.filename);
     const argv = [name, '--cache'];
     const {TERMINAL_EMULATOR} = process.env;
     
@@ -922,7 +916,7 @@ test('putout: cli: ruler: --enable-all', async (t) => {
     const logError = stub();
     const ruler = stub();
     
-    const argv = ['--enable-all', __filename];
+    const argv = ['--enable-all', import.meta.filename];
     
     const simpleImport = async (url) => {
         if (url.includes('ruler'))
@@ -1122,7 +1116,7 @@ test('putout: cli: tsx', async (t) => {
     const argv = [
         '--no-config',
         '--no-cache',
-        join(__dirname, 'fixture', 'view.tsx'),
+        join(import.meta.dirname, 'fixture', 'view.tsx'),
     ];
     
     const processFiles = stub().returns({
@@ -1150,7 +1144,7 @@ test('putout: cli: tsx', async (t) => {
 });
 
 test('putout: cli: d.ts', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const halt = stub();
     
     const argv = [name];
@@ -1281,7 +1275,7 @@ test('putout: cli: --plugins', async (t) => {
 
 test('putout: cli: fix', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
@@ -1297,7 +1291,7 @@ test('putout: cli: fix', async (t) => {
     const writeFile = stub();
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         processors: ['javascript'],
     });
@@ -1309,13 +1303,13 @@ test('putout: cli: fix', async (t) => {
         initProcessFile,
     });
     
-    t.calledWith(writeFile, [__filename, 'hello']);
+    t.calledWith(writeFile, [import.meta.filename, 'hello']);
     t.end();
 });
 
 test('putout: cli: no processors', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
@@ -1330,7 +1324,7 @@ test('putout: cli: no processors', async (t) => {
     const initProcessFile = stub().returns(process);
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         processors: [],
     });
@@ -1348,14 +1342,14 @@ test('putout: cli: no processors', async (t) => {
 
 test('putout: cli: not fixable', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
     ];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         processors: [],
     });
@@ -1396,14 +1390,14 @@ test('putout: cli: not fixable', async (t) => {
 
 test('putout: cli: setInfo: crash', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
     ];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         processors: [],
     });
@@ -1444,14 +1438,14 @@ test('putout: cli: setInfo: crash', async (t) => {
 
 test('putout: cli: fileCache: canUseCache', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
     ];
     
     const options = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
     };
     
@@ -1482,7 +1476,7 @@ test('putout: cli: fileCache: canUseCache', async (t) => {
         simpleImport,
     });
     
-    const expected = [__filename, options];
+    const expected = [import.meta.filename, options];
     
     t.calledWith(canUseCache, expected);
     t.end();
@@ -1490,7 +1484,7 @@ test('putout: cli: fileCache: canUseCache', async (t) => {
 
 test('putout: cli: exit code: PLACE', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
@@ -1499,7 +1493,7 @@ test('putout: cli: exit code: PLACE', async (t) => {
     const halt = stub();
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
     });
     
@@ -1521,7 +1515,7 @@ test('putout: cli: exit code: PLACE', async (t) => {
 
 test('putout: cli: readFile: ENOENT', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
@@ -1530,7 +1524,7 @@ test('putout: cli: readFile: ENOENT', async (t) => {
     const halt = stub();
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
     });
     
@@ -1552,7 +1546,7 @@ test('putout: cli: readFile: ENOENT', async (t) => {
 
 test('putout: cli: readFile: EACCESS', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
@@ -1563,7 +1557,7 @@ test('putout: cli: readFile: EACCESS', async (t) => {
     const halt = stub();
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
     });
     
@@ -1582,7 +1576,7 @@ test('putout: cli: readFile: EACCESS', async (t) => {
     });
     
     const expected = {
-        name: __filename,
+        name: import.meta.filename,
         places: [{
             rule: 'system',
             message: 'Access Denied',
@@ -1605,11 +1599,11 @@ test('putout: cli: readFile: EACCESS', async (t) => {
 });
 
 test('putout: cli: get files: called with ignore option', async (t) => {
-    const argv = [__filename, '--no-ci', '--no-cache'];
+    const argv = [import.meta.filename, '--no-ci', '--no-cache'];
     const ignore = ['xxx'];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         ignore,
     });
@@ -1626,7 +1620,7 @@ test('putout: cli: get files: called with ignore option', async (t) => {
     });
     
     const expected = [
-        [__filename], {
+        [import.meta.filename], {
             ignore,
         },
     ];
@@ -1644,14 +1638,14 @@ test('putout: cli: get files: was stop', async (t) => {
     const ignore = ['xxx'];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         ignore,
     });
     
     const getFiles = stub().returns([
         null,
-        [__filename, __filename],
+        [import.meta.filename, import.meta.filename],
     ]);
     
     const halt = stub();
@@ -1674,18 +1668,18 @@ test('putout: cli: get files: was stop', async (t) => {
 });
 
 test('putout: cli: get files: was stop: no', async (t) => {
-    const argv = [__filename, '--no-cache', '--no-config'];
+    const argv = [import.meta.filename, '--no-cache', '--no-config'];
     const ignore = ['xxx'];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         ignore,
     });
     
     const getFiles = stub().returns([
         null,
-        [__filename],
+        [import.meta.filename],
     ]);
     
     const halt = stub();
@@ -1702,19 +1696,19 @@ test('putout: cli: get files: was stop: no', async (t) => {
 });
 
 test('putout: cli: get files: was stop: isStop passed', async (t) => {
-    const argv = [__filename, '--no-cache', '--no-config'];
+    const argv = [import.meta.filename, '--no-cache', '--no-config'];
     
     const ignore = ['xxx'];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
         ignore,
     });
     
     const getFiles = stub().returns([
         null,
-        [__filename],
+        [import.meta.filename],
     ]);
     
     const halt = stub();
@@ -1968,7 +1962,7 @@ test('putout: processor throw: raw', async (t) => {
 });
 
 test('putout: processor: invalid config', async (t) => {
-    const argv = [__filename];
+    const argv = [import.meta.filename];
     const halt = stub();
     
     const getOptions = stub().throws(Error('invalid config'));
@@ -1987,7 +1981,7 @@ test('putout: processor: invalid config', async (t) => {
 });
 
 test('putout: processor: invalid config: message', async (t) => {
-    const argv = [__filename, '-f', 'dump'];
+    const argv = [import.meta.filename, '-f', 'dump'];
     const logError = stub();
     
     const getOptions = stub().throws(Error('invalid config'));
@@ -2031,7 +2025,7 @@ const runWithTime = async ({enabled = true, ...options}) => {
 };
 
 test('putout: cli: time: printed before halt', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });
@@ -2067,7 +2061,7 @@ test('putout: cli: time: printed before halt', async (t) => {
 });
 
 test('putout: cli: time: off: not printed', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });
@@ -2091,14 +2085,14 @@ test('putout: cli: time: off: not printed', async (t) => {
 
 test('putout: cli: time: printed when places found', async (t) => {
     const argv = [
-        __filename,
+        import.meta.filename,
         '--no-config',
         '--no-ci',
         '--no-cache',
     ];
     
     const getOptions = stub().returns({
-        dir: __dirname,
+        dir: import.meta.dirname,
         formatter: 'dump',
     });
     
@@ -2152,7 +2146,7 @@ test('putout: cli: time: not printed when there are no files', async (t) => {
 });
 
 test('putout: cli: time: all: no anomalies line', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });
@@ -2170,7 +2164,7 @@ test('putout: cli: time: all: no anomalies line', async (t) => {
 });
 
 test('putout: cli: time: 0: not printed', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });
@@ -2191,7 +2185,7 @@ test('putout: cli: time: 0: not printed', async (t) => {
 });
 
 test('putout: cli: time: file: writeFile called', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });
@@ -2216,7 +2210,7 @@ test('putout: cli: time: file: writeFile called', async (t) => {
 });
 
 test('putout: cli: time: file: log has file name', async (t) => {
-    const name = join(__dirname, 'fixture', 'types.d.ts');
+    const name = join(import.meta.dirname, 'fixture', 'types.d.ts');
     const options = parseOptions({
         name,
     });

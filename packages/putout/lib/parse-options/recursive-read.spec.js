@@ -1,12 +1,9 @@
-import {fileURLToPath} from 'node:url';
 import {stub, test} from 'supertape';
 import {tryCatch} from 'try-catch';
 import read from './recursive-read.js';
 
-const __filename = fileURLToPath(import.meta.url);
-
 test('putout: parse-options: recursive read: dir', (t) => {
-    const [result] = read(__filename, '.putout.json');
+    const [result] = read(import.meta.filename, '.putout.json');
     const expected = new URL('../..', import.meta.url).pathname.slice(0, -1);
     
     t.equal(result, expected);
@@ -24,7 +21,7 @@ test('putout: parse-options: recursive read: error', (t) => {
     const error = Error('hello');
     const require = stub().throws(error);
     
-    const [resultError] = tryCatch(read, __filename, '.putout.json', {
+    const [resultError] = tryCatch(read, import.meta.filename, '.putout.json', {
         require,
     });
     
@@ -37,7 +34,7 @@ test('putout: parse-options: recursive read: error: no error', (t) => {
         hello: 'world',
     });
     
-    const [, options] = read(__filename, '.putout.json', {
+    const [, options] = read(import.meta.filename, '.putout.json', {
         require,
     });
     
@@ -68,7 +65,7 @@ test('putout: parse-options: recursive read: read options only once', (t) => {
         return {};
     });
     
-    const [, options] = read(__filename, '.putout.json', {
+    const [, options] = read(import.meta.filename, '.putout.json', {
         require,
     });
     

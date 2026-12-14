@@ -13,6 +13,8 @@ const commonjs = () => ({
             'nodejs/convert-esm-to-commonjs': 'on',
             'nodejs/add-missing-strict-mode': 'on',
             'nodejs/remove-useless-strict-mode': 'off',
+            'nodejs/convert-meta-dirname-to-dirname': 'on',
+            'nodejs/convert-url-to-dirname': 'on',
         },
         '.eslintrc.json': {
             'eslint': 'on',
@@ -27,6 +29,8 @@ const esm = () => ({
             'nodejs/convert-commonjs-to-esm': 'on',
             'nodejs/add-missing-strict-mode': 'off',
             'nodejs/remove-useless-strict-mode': 'on',
+            'nodejs/apply-import-meta-dirname': 'on',
+            'nodejs/convert-dirname-to-meta-dirname': 'on',
         },
         '.eslintrc.json': {
             'eslint': 'on',

@@ -1,13 +1,9 @@
 import process from 'node:process';
 import fs from 'node:fs';
-import {fileURLToPath} from 'node:url';
-import {dirname} from 'node:path';
 import {test, stub} from 'supertape';
 import {tryCatch} from 'try-catch';
 import {parseOptions} from '#parse-options';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 const CWD = process.cwd();
 const empty = {};
 
@@ -63,14 +59,12 @@ test('putout: parse-options: options rules overrides default match', (t) => {
 });
 
 test('putout: parseOptions: readHomeOptions: __dirname', (t) => {
-    const readCodeMods = stub().returns([__dirname, {}]);
-    const readOptions = stub().returns([
-        __dirname, {
-            rules: {
-                'remove-console': 'off',
-            },
+    const readCodeMods = stub().returns([import.meta.dirname, {}]);
+    const readOptions = stub().returns([import.meta.dirname, {
+        rules: {
+            'remove-console': 'off',
         },
-    ]);
+    }]);
     
     const readHomeOptions = stub().returns({
         rules: {
@@ -91,7 +85,7 @@ test('putout: parseOptions: readHomeOptions: __dirname', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         rules: {
             'remove-console': 'off',
             'remove-unused-variables': 'off',
@@ -103,8 +97,8 @@ test('putout: parseOptions: readHomeOptions: __dirname', (t) => {
 });
 
 test('putout: parseOptions: custom options more important then default match', (t) => {
-    const readCodeMods = stub().returns([__dirname, empty]);
-    const readOptions = stub().returns([__dirname, empty]);
+    const readCodeMods = stub().returns([import.meta.dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     
     const defaultOptions = {
@@ -134,7 +128,7 @@ test('putout: parseOptions: custom options more important then default match', (
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -150,8 +144,8 @@ test('putout: parseOptions: custom options more important then default match', (
 });
 
 test('putout: parseOptions: custom match more important then custom options', (t) => {
-    const readCodeMods = stub().returns([__dirname, empty]);
-    const readOptions = stub().returns([__dirname, empty]);
+    const readCodeMods = stub().returns([import.meta.dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     
     const defaultOptions = empty;
@@ -180,7 +174,7 @@ test('putout: parseOptions: custom match more important then custom options', (t
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -196,7 +190,7 @@ test('putout: parseOptions: custom match more important then custom options', (t
 });
 
 test('putout: parseOptions: no code mods directory: .putout', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     
     const readdirSync = () => {
@@ -227,7 +221,7 @@ test('putout: parseOptions: no code mods directory: .putout', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -243,7 +237,7 @@ test('putout: parseOptions: no code mods directory: .putout', (t) => {
 });
 
 test('putout: parseOptions: code mods directory: .putout: exclude node_modules', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     
     const defaultOptions = empty;
@@ -273,7 +267,7 @@ test('putout: parseOptions: code mods directory: .putout: exclude node_modules',
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -290,7 +284,7 @@ test('putout: parseOptions: code mods directory: .putout: exclude node_modules',
 });
 
 test('putout: parseOptions: read rules: putout-plugin', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -326,7 +320,7 @@ test('putout: parseOptions: read rules: putout-plugin', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -343,7 +337,7 @@ test('putout: parseOptions: read rules: putout-plugin', (t) => {
 });
 
 test('putout: parseOptions: read rules', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -375,7 +369,7 @@ test('putout: parseOptions: read rules', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -392,7 +386,7 @@ test('putout: parseOptions: read rules', (t) => {
 });
 
 test('putout: parseOptions: read rules: not-rule-', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -425,7 +419,7 @@ test('putout: parseOptions: read rules: not-rule-', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -442,7 +436,7 @@ test('putout: parseOptions: read rules: not-rule-', (t) => {
 });
 
 test('putout: parseOptions: read rules: *.md', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -475,7 +469,7 @@ test('putout: parseOptions: read rules: *.md', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -492,7 +486,7 @@ test('putout: parseOptions: read rules: *.md', (t) => {
 });
 
 test('putout: parseOptions: read rules: .', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -524,7 +518,7 @@ test('putout: parseOptions: read rules: .', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -541,7 +535,7 @@ test('putout: parseOptions: read rules: .', (t) => {
 });
 
 test('putout: parseOptions: read rules: error', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     
@@ -572,7 +566,7 @@ test('putout: parseOptions: read rules: error', (t) => {
     }, overrides);
     
     const expected = {
-        dir: __dirname,
+        dir: import.meta.dirname,
         match: {
             '*.spec.js': {
                 'remove-only': 'on',
@@ -844,7 +838,7 @@ test('putout: parseOptions: readOptions: package.json', (t) => {
     };
     
     const result = parseOptions({
-        name: __filename,
+        name: import.meta.filename,
         options,
         readHomeOptions,
         readCodeMods,
@@ -858,6 +852,8 @@ test('putout: parseOptions: readOptions: package.json', (t) => {
                 'nodejs/convert-esm-to-commonjs': 'on',
                 'nodejs/add-missing-strict-mode': 'on',
                 'nodejs/remove-useless-strict-mode': 'off',
+                'nodejs/convert-meta-dirname-to-dirname': 'on',
+                'nodejs/convert-url-to-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
@@ -872,6 +868,8 @@ test('putout: parseOptions: readOptions: package.json', (t) => {
             'nodejs/convert-esm-to-commonjs': 'on',
             'nodejs/add-missing-strict-mode': 'on',
             'nodejs/remove-useless-strict-mode': 'off',
+            'nodejs/convert-meta-dirname-to-dirname': 'on',
+            'nodejs/convert-url-to-dirname': 'on',
         },
     };
     
@@ -897,7 +895,7 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
     const options = {};
     
     const result = parseOptions({
-        name: __filename,
+        name: import.meta.filename,
         options,
         readHomeOptions,
         readCodeMods,
@@ -911,6 +909,8 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
                 'nodejs/convert-commonjs-to-esm': 'on',
                 'nodejs/add-missing-strict-mode': 'off',
                 'nodejs/remove-useless-strict-mode': 'on',
+                'nodejs/apply-import-meta-dirname': 'on',
+                'nodejs/convert-dirname-to-meta-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
@@ -921,6 +921,8 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
             'nodejs/convert-commonjs-to-esm': 'on',
             'nodejs/add-missing-strict-mode': 'off',
             'nodejs/remove-useless-strict-mode': 'on',
+            'nodejs/apply-import-meta-dirname': 'on',
+            'nodejs/convert-dirname-to-meta-dirname': 'on',
         },
     };
     
@@ -929,7 +931,7 @@ test('putout: parseOptions: readOptions: no options but package.json', (t) => {
 });
 
 test('putout: parseOptions: rules dir: no once', (t) => {
-    const readOptions = stub().returns([__dirname, empty]);
+    const readOptions = stub().returns([import.meta.dirname, empty]);
     const readHomeOptions = stub().returns(empty);
     const readCodeMods = stub().returns(empty);
     

@@ -16,6 +16,8 @@ test('putout: parse-options: apply module type rules: module', (t) => {
                 'nodejs/convert-commonjs-to-esm': 'on',
                 'nodejs/add-missing-strict-mode': 'off',
                 'nodejs/remove-useless-strict-mode': 'on',
+                'nodejs/apply-import-meta-dirname': 'on',
+                'nodejs/convert-dirname-to-meta-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
@@ -43,6 +45,8 @@ test('putout: parse-options: apply module type rules: commonjs', (t) => {
                 'nodejs/convert-esm-to-commonjs': 'on',
                 'nodejs/add-missing-strict-mode': 'on',
                 'nodejs/remove-useless-strict-mode': 'off',
+                'nodejs/convert-meta-dirname-to-dirname': 'on',
+                'nodejs/convert-url-to-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
@@ -67,6 +71,8 @@ test('putout: parse-options: apply module type rules: no type', (t) => {
                 'nodejs/convert-esm-to-commonjs': 'on',
                 'nodejs/add-missing-strict-mode': 'on',
                 'nodejs/remove-useless-strict-mode': 'off',
+                'nodejs/convert-meta-dirname-to-dirname': 'on',
+                'nodejs/convert-url-to-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
@@ -101,6 +107,8 @@ test('putout: parse-options: apply module type rules: match exists', (t) => {
                 'nodejs/convert-esm-to-commonjs': 'on',
                 'nodejs/add-missing-strict-mode': 'on',
                 'nodejs/remove-useless-strict-mode': 'off',
+                'nodejs/convert-meta-dirname-to-dirname': 'on',
+                'nodejs/convert-url-to-dirname': 'on',
             },
             '.eslintrc.json': {
                 'eslint': 'on',
