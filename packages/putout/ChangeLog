@@ -1,3 +1,40 @@
+2026.12.14, v42.28.1
+
+fix:
+- 0982a0f62 @putout/plugin-nodejs: apply-import-meta: simplify
+- 0a5d2f151 @putout/plugin-conditions: remove-boolean: assignment: wrap the compared value, not the target (#252)
+- e6a085635 @putout/plugin-math: remove-unchanged-zero-declarations: var in for loop (#251)
+- a959a3a00 @putout/plugin-variables: remove-useless: keep empty arrow declarations (#249)
+
+feature:
+- c03c729a7 putout: @putout/plugin-nodejs v22.0.0
+- d62f1402d @putout/plugin-nodjes: apply-import-meta: add
+- 5cd20c173 @putout/plugin-nodejs: convert-commonjs-to-esm: commons -> declare
+- 9ffa8db8b putout: parse-options: apply-module-type-rules
+- 0891255f2 @putout/plugin-nodejs: disable ESM and CommonJS only rules by default
+- ec233e720 @putout/plugin-promises: add-missing-await: VoidExpression: exclude
+- d868f4643 @putout/plugin-tape: apply-stringify: simplify
+- 2b959800d @putout/plugin-tape: apply-stringify: resolves
+- b84e1f0a6 @putout/plugin-type-checker: convert-arrow-to-checker: add
+- fa273f856 @putout/plugin-for-of: some: add
+- 4a9bf9d78 @putout/plugin-apply-cause: param -> error
+- 507939f3c @putout/eslint-config: no-const-assign: off
+- 118261d19 @putout/plugin-typescript: apply type checker
+- cb3975ad4 @putout/plugin-esm: remove-empty-export: apply type checker
+- 085ca83be @putout/eslint-config: @stylistic/newline-per-chained-call: turn off
+- 989288419 @putout/plugin-type-checker: remove-useless-success: add support of boolean success
+- 7dc6a1739 @putout/plugin-type-checker: remove-useless-success: add support of boolean fail
+- 3c4fee7d2 @putout/plugin-nodejs: declare-timers: apply type checkers
+- 4a28a63cf @putout/plugin-nodejs: declare-timers: add (#253)
+- a80dca18e @putout/plugin-math: remove-unchanged-zero-declarations: apply type checker
+- 9ab57d8f0 @putout/plugin-type-checker: remove-useless-success: comparators
+- 0846f2de2 @putout/plugin-type-checker: remove-useless-success: checker as function
+- 71dd88fe1 @putout/plugin-apply-push: nested: exclude
+- c0b67c50e @putout/plugin-variables: remove-useless: apply type checker
+- 83e1338bb @putout/operate: properties: SpreadElement: exclude
+- e1474b9c9 root: eslint-plugin-putout v32.0.0
+- 519bdfbf5 eslint-plugin-putout: multiple-properties-destructuring: remove
+
 2026.12.07, v42.28.0
 
 fix:
