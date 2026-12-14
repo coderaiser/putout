@@ -17,16 +17,6 @@ test('putout: plugin: nodejs: convert-promisify-to-fs-promises: transform: promi
     t.end();
 });
 
-test('putout: plugin: nodejs: transform: convert-dirname-to-url', (t) => {
-    t.transform('convert-dirname-to-url');
-    t.end();
-});
-
-test('putout: plugin: nodejs: transform: convert-url-to-dirname', (t) => {
-    t.transform('convert-url-to-dirname');
-    t.end();
-});
-
 test('putout: plugin: nodejs: transform: remove-process-exit', (t) => {
     t.transform('remove-process-exit');
     t.end();
@@ -151,3 +141,11 @@ test('plugin-nodejs: transform: remove-useless-exports-assign', (t) => {
     t.transform('remove-useless-exports-assign');
     t.end();
 });
+
+test('putout: plugin: nodejs: apply-import-meta-dirname: disabled by default', (t) => {
+    const [result] = nodejs.rules['apply-import-meta-dirname'];
+    
+    t.equal(result, 'off');
+    t.end();
+});
+

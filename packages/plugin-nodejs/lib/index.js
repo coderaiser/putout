@@ -31,8 +31,6 @@ export const rules = {
     'convert-buffer-to-buffer-alloc': convertBufferToBufferAlloc,
     'convert-fs-promises': convertFsPromises,
     'convert-promisify-to-fs-promises': convertPromisifyToFsPromises,
-    'convert-dirname-to-url': convertDirnameToUrl,
-    'convert-url-to-dirname': convertUrlToDirname,
     'convert-top-level-return': convertTopLevelReturn,
     declare,
     'declare-timers': declareTimers,

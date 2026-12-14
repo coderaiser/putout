@@ -1,4 +1,4 @@
-import {join} from 'node:path';
+'use strict';
 
 const {readFile} = require('node:fs/promises');
 

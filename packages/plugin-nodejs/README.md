@@ -78,7 +78,7 @@ npm i putout @putout/plugin-nodejs -D
         
         "nodejs/convert-top-level-return": "on",
         "nodejs/convert-url-parse-to-new-url": "on",
-        "nodejs/convert-url-to-dirname": "on",
+        "nodejs/convert-url-to-dirname": "off",
         
         "nodejs/declare": "on",
         "nodejs/declare-after-require": "on",
@@ -437,6 +437,8 @@ const parsed = new URL(req.url);
 ## convert-url-to-dirname
 
 Only for **CommonJS**.
+
+Disabled by default. 🐊**Putout** enables it for `*.cjs` files, and for `*.{js,ts}` files when `type` in `package.json` is `commonjs` or not set.
 
 ### ❌ Example of incorrect code
 
