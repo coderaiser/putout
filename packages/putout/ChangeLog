@@ -1,3 +1,8 @@
+2026.12.16, v42.28.2
+
+fix:
+- ff774bd86 putout: help: dump -> stream
+
 2026.12.14, v42.28.1
 
 fix:
