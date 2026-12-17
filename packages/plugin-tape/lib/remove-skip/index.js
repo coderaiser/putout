@@ -4,7 +4,7 @@ const {isArray} = Array;
 const maybeArray = (a) => isArray(a) ? a : [a];
 const {isIdentifier} = types;
 
-export const report = () => 'Remove "test.skip"';
+export const report = () => `Avoid 'test.skip'`;
 
 export const match = ({options}) => ({
     '__a.skip(__b, __c)': check(options),

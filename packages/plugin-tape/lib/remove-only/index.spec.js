@@ -8,7 +8,7 @@ const test = createTest(import.meta.url, {
 });
 
 test('plugin-remove-only: report: only', (t) => {
-    t.report('only', `Remove 'test.only'`);
+    t.report('only', `Avoid 'test.only'`);
     t.end();
 });
 

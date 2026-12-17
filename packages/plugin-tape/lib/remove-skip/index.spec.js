@@ -8,7 +8,7 @@ const test = createTest(import.meta.url, {
 });
 
 test('plugin-remove-skip: report: skip', (t) => {
-    t.report('skip', 'Remove "test.skip"');
+    t.report('skip', `Avoid 'test.skip'`);
     t.end();
 });
 
