@@ -9,7 +9,7 @@ const test = createTest(import.meta.url, {
 });
 
 test('plugin-tape: add-t-end: report: t-end', (t) => {
-    t.report('t-end', `'t.end()' is missing at the end of the test`);
+    t.report('t-end', `Add missing 't.end()' the end of the test`);
     t.end();
 });
 

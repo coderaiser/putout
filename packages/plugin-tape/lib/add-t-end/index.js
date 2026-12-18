@@ -12,7 +12,7 @@ const {
     isFunction,
 } = types;
 
-export const report = () => `'t.end()' is missing at the end of the test`;
+export const report = () => `Add missing 't.end()' the end of the test`;
 
 export const match = () => ({
     'test(__a, (t) => __body)': check,
