@@ -4,6 +4,7 @@ import {
     readFile,
 } from 'node:fs/promises';
 import {tryToCatch} from 'try-to-catch';
+import {operator} from 'putout';
 import {stub} from 'supertape';
 import {
     createTest,
@@ -20,7 +21,24 @@ const test = createTest(import.meta.url, {
     plugins: ['eslint'],
 });
 
+const {setLiteralValue} = operator;
 const update = createUpdate();
+
+const rename = {
+    report: () => 'rename',
+    fix: ({path, name}) => {
+        setLiteralValue(path, name);
+    },
+    traverse: ({push, options}) => ({
+        StringLiteral(path) {
+            if (path.node.value === 'hello')
+                push({
+                    path,
+                    name: options.name,
+                });
+        },
+    }),
+};
 
 const CHECK_ASSERTIONS_COUNT = {
     checkAssertionsCount: false,
@@ -31,7 +49,9 @@ test('putout: test: processor: process', async ({process}) => {
 });
 
 test('putout: test: processor: no process', async ({noProcess}) => {
-    await noProcess('empty-script.html', null, ['svelte']);
+    await noProcess('empty-script.html', {
+        processors: ['svelte'],
+    });
 });
 
 test('putout: test: processor: no process: UPDATE', async ({noProcess, calledWith}) => {
@@ -39,7 +59,9 @@ test('putout: test: processor: no process: UPDATE', async ({noProcess, calledWit
     
     update(1);
     globalThis.unlink = unlink;
-    await noProcess('empty-script.html', null, ['svelte']);
+    await noProcess('empty-script.html', {
+        processors: ['svelte'],
+    });
     delete globalThis.unlink;
     update(0);
     
@@ -49,7 +71,9 @@ test('putout: test: processor: no process: UPDATE', async ({noProcess, calledWit
 
 test('putout: test: processor: no process: UPDATE: not clean', async ({noProcess, ok}) => {
     update(1);
-    await noProcess('empty-script.html', null, ['svelte']);
+    await noProcess('empty-script.html', {
+        processors: ['svelte'],
+    });
     update(0);
     
     const name = new URL('fixture/empty-script-fix.html', import.meta.url).pathname;
@@ -172,4 +196,25 @@ test('putout: test: processor: addDot', (t) => {
     
     t.equal(result, expected);
     t.end();
+});
+
+test('putout: test: processor: process: options', async ({process}) => {
+    await process('with-options', {
+        plugins: [
+            ['rename', rename],
+        ],
+        rules: {
+            rename: ['on', {
+                name: 'world',
+            }],
+        },
+    });
+});
+
+test('putout: test: processor: process: plugins', async ({process}) => {
+    await process('eslintrc', ['eslint']);
+});
+
+test('putout: test: processor: no process: plugins', async ({noProcess}) => {
+    await noProcess('with-options', ['eslint']);
 });

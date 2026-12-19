@@ -527,7 +527,7 @@ const test = createTest(import.meta.url, {
 });
 ```
 
-### `process(filename [, plugins, ])`
+### `process(filename [, plugins | options])`
 
 Example:
 
@@ -539,9 +539,22 @@ test('putout: processor: json', async ({process}) => {
 test('putout: processor: json', async ({process}) => {
     await process('package', ['package-json']);
 });
+
+test('putout: processor: toml: set-version', async ({process}) => {
+    await process('pyproject', {
+        plugins: ['pyproject'],
+        rules: {
+            'pyproject/set-version': ['on', {
+                version: '1.0.0',
+            }],
+        },
+    });
+});
 ```
 
-### `noProcess(filename [, plugins, processors])`
+If the second argument is an array, it is a list of `plugins`. If it is an object, it is a list of options: `plugins`, `rules` or any other.
+
+### `noProcess(filename [, plugins | options])`
 
 Check that filename would not be processed.
 
@@ -549,7 +562,9 @@ Example:
 
 ```js
 test('putout: process: json: no process', async ({noProcess}) => {
-    await noProcess('eslintrc', [], ['json']);
+    await noProcess('eslintrc', {
+        processors: ['json'],
+    });
 });
 ```
 

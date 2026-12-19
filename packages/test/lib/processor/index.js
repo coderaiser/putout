@@ -14,6 +14,8 @@ import {initProcessFile} from '@putout/cli-process-file';
 import {runProcessors} from '@putout/engine-processor';
 import {maybeDirectory} from '../maybe-directory.js';
 
+const isUndefined = (a) => typeof a === 'undefined';
+
 const isStr = (a) => typeof a === 'string';
 const isUpdate = () => Number(globalThis.process.env.UPDATE);
 
@@ -32,11 +34,20 @@ const read = async (a, b) => {
     return await read(a, b);
 };
 
-const buildOptions = ({options, plugins, processors}) => ({
+const isNotNullish = ([, value]) => value !== null && !isUndefined(value);
+
+const buildOptions = ({options, ...overrides}) => ({
     ...options,
-    plugins: plugins || options.plugins,
-    processors: processors || options.processors,
+    ...Object.fromEntries(
+        Object
+            .entries(overrides)
+            .filter(isNotNullish),
+    ),
 });
+
+const parseOverrides = (overrides) => Array.isArray(overrides) ? {
+    plugins: overrides,
+} : overrides;
 
 const addDot = (a) => a ? `.${a}` : '';
 
@@ -60,7 +71,7 @@ export const createTest = (url, options) => {
     });
 };
 
-const createProcess = (dir, options) => (operator) => async (filename, plugins, processors) => {
+const createProcess = (dir, options) => (operator) => async (filename, overrides) => {
     if (!isStr(filename))
         return fail(operator, `Expected filename to be string!`);
     
@@ -73,8 +84,7 @@ const createProcess = (dir, options) => (operator) => async (filename, plugins, 
         dir,
         buildOptions({
             options,
-            plugins,
-            processors,
+            ...parseOverrides(overrides),
         }),
     );
     
@@ -89,7 +99,7 @@ const createProcess = (dir, options) => (operator) => async (filename, plugins, 
 
 export const _createProcess = createProcess;
 
-const createNoProcess = (dir, options) => (operator) => async (filename, plugins, processors) => {
+const createNoProcess = (dir, options) => (operator) => async (filename, overrides) => {
     if (!isStr(filename))
         return operator.fail(`Expected filename to be string!`);
     
@@ -100,8 +110,7 @@ const createNoProcess = (dir, options) => (operator) => async (filename, plugins
         noChange: true,
         ...buildOptions({
             options,
-            plugins,
-            processors,
+            ...parseOverrides(overrides),
         }),
     });
     
@@ -130,6 +139,7 @@ async function process(filename, dir, config) {
         printer,
         processors,
         plugins,
+        rules,
         fix = true,
         noChange = false,
         processorRunners,
@@ -146,6 +156,7 @@ async function process(filename, dir, config) {
         dir,
         processors,
         plugins,
+        rules,
     };
     
     const {
