@@ -5,6 +5,9 @@ import {
     isSameName,
 } from '../requirement/index.js';
 
+const isMatchName = (name) => (current) => isSameName(current.node.value, name);
+const isKeyValueMatch = (key) => (property) => property.key.value === key;
+
 const {
     arrayExpression,
     objectExpression,
@@ -27,7 +30,7 @@ const getKeys = ({group, dev}) => {
     return ['project', 'dependencies'];
 };
 
-const findProperty = (object, key) => object.properties.find((property) => property.key.value === key);
+const findProperty = (object, key) => object.properties.find(isKeyValueMatch(key));
 
 const ensureList = (root, keys) => {
     let current = root.node;
@@ -71,7 +74,7 @@ export const traverse = ({push, options}) => ({
             return;
         
         const root = path.get('arguments.0');
-        const exists = getRequirements(root).some((current) => isSameName(current.node.value, name));
+        const exists = getRequirements(root).some(isMatchName(name));
         
         if (exists)
             return;

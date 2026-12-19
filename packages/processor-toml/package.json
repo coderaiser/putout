@@ -35,6 +35,7 @@
     "toml"
   ],
   "devDependencies": {
+    "@putout/plugin-pyproject": "*",
     "@putout/test": "^15.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-putout": "^32.0.0",

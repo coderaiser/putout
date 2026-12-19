@@ -1,0 +1,5 @@
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "pytest>=8",
+]

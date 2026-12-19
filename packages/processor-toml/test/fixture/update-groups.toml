@@ -1,0 +1,8 @@
+[project]
+dependencies = ["textual>=8"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "textual>=8.2.8",
+]

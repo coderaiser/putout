@@ -1,0 +1,4 @@
+[project]
+dependencies = [
+    "libcst>=1.10",
+]

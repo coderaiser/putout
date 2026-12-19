@@ -1,3 +1,4 @@
+import {isDeepStrictEqual} from 'node:util';
 import {tryCatch} from 'try-catch';
 import * as toml from '@decimalturn/toml-patch';
 import {
@@ -7,6 +8,7 @@ import {
     isTOML,
 } from '@putout/operator-json';
 
+const isDetectBracketSpacing = (a) => /^\{\s/.test(a);
 const {stringify, parse} = JSON;
 
 export const files = ['*.toml'];
@@ -38,13 +40,26 @@ export const find = (rawSource) => {
     return places;
 };
 
+const normalize = (a) => parse(stringify(a));
+const sameData = (a, b) => isDeepStrictEqual(normalize(a), normalize(b));
+
+export const detectBracketSpacing = (rawSource) => {
+    const matches = rawSource.match(/\{[^{}]*\}/g) || [];
+    const spaced = matches.filter(isDetectBracketSpacing);
+    
+    return spaced.length > matches.length - spaced.length;
+};
+
 export const merge = (rawSource, list) => {
     const [first] = list.filter(isTOML);
-    const source = fromJS(first, __toml);
-    const ast = parse(source);
+    const fixed = parse(fromJS(first, __toml));
+    const original = toml.parse(rawSource);
     
-    return toml.stringify(ast, {
-        bracketSpacing: false,
+    if (sameData(fixed, original))
+        return rawSource;
+    
+    return toml.patch(rawSource, fixed, {
+        bracketSpacing: detectBracketSpacing(rawSource),
     });
 };
 
