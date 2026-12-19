@@ -34,7 +34,7 @@
   ],
   "devDependencies": {
     "@putout/plugin-variables": "*",
-    "@putout/test": "^15.0.0",
+    "@putout/test": "^16.0.0",
     "eslint": "^10.0.0",
     "eslint-formatter-compassion": "^1.1.2",
     "eslint-plugin-putout": "^32.0.0",

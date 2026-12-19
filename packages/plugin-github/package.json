@@ -31,7 +31,7 @@
     "github"
   ],
   "devDependencies": {
-    "@putout/test": "^15.0.0",
+    "@putout/test": "^16.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-putout": "^32.0.0",
     "madrun": "^13.0.0",
