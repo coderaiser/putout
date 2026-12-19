@@ -1,5 +1,8 @@
 import {operator, types} from 'putout';
 
+const getElements = (list) => list.get('elements');
+const getValue = (property) => property.get('value');
+
 const {
     isArrayExpression,
     isObjectExpression,
@@ -25,7 +28,7 @@ const getValues = (path) => {
     if (!isObjectExpression(path))
         return [];
     
-    return path.get('properties').map((property) => property.get('value'));
+    return path.get('properties').map(getValue);
 };
 
 export const getRequirements = (root) => {
@@ -36,6 +39,6 @@ export const getRequirements = (root) => {
     
     return lists
         .filter(isArrayExpression)
-        .flatMap((list) => list.get('elements'))
+        .flatMap(getElements)
         .filter(isStringLiteral);
 };

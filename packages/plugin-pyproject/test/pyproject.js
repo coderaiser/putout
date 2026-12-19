@@ -1,6 +1,8 @@
 import {createTest} from '@putout/test';
 import * as pyproject from '../lib/index.js';
 
+const transformState = ([state]) => state;
+
 const test = createTest(import.meta.url, {
     plugins: [
         ['pyproject', pyproject],
@@ -10,7 +12,7 @@ const test = createTest(import.meta.url, {
 test('plugin-pyproject: rules are off by default', (t) => {
     const result = Object
         .values(pyproject.rules)
-        .map(([state]) => state);
+        .map(transformState);
     
     const expected = [
         'off',

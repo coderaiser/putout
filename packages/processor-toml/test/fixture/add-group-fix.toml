@@ -1,0 +1,5 @@
+[project]
+name = "x"
+
+[dependency-groups]
+lint = ["ruff>=0.17"]

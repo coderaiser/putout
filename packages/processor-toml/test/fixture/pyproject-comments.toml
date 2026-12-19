@@ -1,0 +1,5 @@
+# a top-of-file comment
+[project]
+name = "splin" # an end-of-line comment
+# a comment between keys
+version = "0.5.4"

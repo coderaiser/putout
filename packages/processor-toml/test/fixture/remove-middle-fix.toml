@@ -1,0 +1,5 @@
+[project]
+dependencies = [
+    "deepdiff>=7.0",
+    "typing-extensions>=4.4",
+]
