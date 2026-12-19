@@ -68,5 +68,10 @@
     "rules/*",
     "scripts/*"
   ],
-  "dependencies": {}
+  "dependencies": {},
+  "overrides": {
+    "check-dts": {
+      "typescript": "7.0.2"
+    }
+  }
 }
