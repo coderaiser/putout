@@ -19,6 +19,7 @@ test('plugin-pyproject: rules are off by default', (t) => {
         'off',
         'off',
         'off',
+        'off',
     ];
     
     t.deepEqual(result, expected);

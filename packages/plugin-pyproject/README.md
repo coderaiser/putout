@@ -19,6 +19,7 @@ All rules are disabled by default, because they need options.
 - ✅ [add-dependency](#add-dependency);
 - ✅ [update-dependency](#update-dependency);
 - ✅ [remove-dependency](#remove-dependency);
+- ✅ [get-value](#get-value);
 
 ## Config
 
@@ -121,6 +122,36 @@ Options:
     "name": "libcst"
 }
 ```
+
+## get-value
+
+Does not change the file. Reports a value found by the path as a JSON string, so it can be read from `places`.
+
+```js
+const {places} = putout(source, {
+    fix: false,
+    rules: {
+        'pyproject/get-value': ['on', {
+            path: ['project', 'name'],
+        }],
+    },
+});
+
+JSON.parse(places[0].message);
+
+// returns
+'splin';
+```
+
+Options:
+
+```json
+{
+    "path": ["project", "name"]
+}
+```
+
+Nothing is reported when the path is absent.
 
 ## License
 
