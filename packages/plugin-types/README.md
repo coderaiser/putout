@@ -138,24 +138,16 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/05ad2a403e
 ### ❌ Example of incorrect code
 
 ```js
-const a = {
-    BooleanLiteral(node) {
-        return {
-            value: node.value ? 1 : 0,
-        };
-    },
+const onError = (error) => {
+    return error ? 1 : 0;
 };
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const a = {
-    BooleanLiteral(node) {
-        return {
-            value: Number(node.value),
-        };
-    },
+const onError = (error) => {
+    return Number(Boolean(error));
 };
 ```
 

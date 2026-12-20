@@ -1,7 +1,3 @@
-const a = {
-    BooleanLiteral(node) {
-        return {
-            value: node.value ? 1 : 0,
-        };
-    },
-}
+const onError = (error) => {
+    return error ? 1 : 0;
+};
