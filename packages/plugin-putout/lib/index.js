@@ -5,6 +5,7 @@ import * as removeUselessMatch from './remove-useless-match/index.js';
 import * as convertReplacerToIncluder from './convert-replacer-to-includer/index.js';
 import * as applyTypeCheck from './apply-type-check/index.js';
 import * as sortReadmeFile from './sort-readme-file/index.js';
+import * as applyNumberToBooleanLiteral from './apply-number-to-boolean-literal/index.js';
 import * as applyStringToPropertyKey from './apply-string-to-property-key/index.js';
 import * as convertTraverseToSuperTraverse from './convert-traverse-to-super-traverse/index.js';
 import * as applyDestructuringToOptions from './apply-destructuring-to-options/index.js';
@@ -183,6 +184,7 @@ export const rules = {
     'apply-destructuring-to-options': applyDestructuringToOptions,
     'convert-traverse-to-super-traverse': convertTraverseToSuperTraverse,
     'apply-string-to-property-key': applyStringToPropertyKey,
+    'apply-number-to-boolean-literal': applyNumberToBooleanLiteral,
     'sort-readme-file': sortReadmeFile,
     'apply-type-check': applyTypeCheck,
     'convert-replacer-to-includer': convertReplacerToIncluder,

@@ -43,6 +43,7 @@ npm i @putout/plugin-putout -D
 - ✅ [apply-lowercase-to-node-builders](#apply-lowercase-to-node-builders);
 - ✅ [apply-name-to-is-identifier](#apply-name-to-is-identifier);
 - ✅ [apply-namespace-specifier](#apply-namespace-specifier);
+- ✅ [apply-number-to-boolean-literal](#apply-number-to-boolean-literal);
 - ✅ [apply-parens](#apply-parens);
 - ✅ [apply-processors-destructuring](#apply-processors-destructuring);
 - ✅ [apply-remove](#apply-remove);
@@ -147,6 +148,7 @@ npm i @putout/plugin-putout -D
         "putout/apply-lowercase-to-node-builders": "on",
         "putout/apply-name-to-is-identifier": "on",
         "putout/apply-namespace-specifier": "on",
+        "putout/apply-number-to-boolean-literal": "on",
         "putout/apply-parens": "on",
         "putout/apply-processors-destructuring": "on",
         "putout/apply-remove": "on",
@@ -845,6 +847,37 @@ import rmUnused from '@putout/plugin-remove-unused-variables';
 
 ```js
 import * as rmUnused from '@putout/plugin-remove-unused-variables';
+```
+
+## apply-number-to-boolean-literal
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/5670cb05336d335f3b5022d1ddf65a8f/694094d7d356c1e21be6013280f848357e9192a6).
+
+Inside `BooleanLiteral` visitor `node.value` is always boolean, so `Boolean()` is not needed.
+Works together with `types/apply-number`, which converts `a ? 1 : 0` to `Number(Boolean(a))`.
+
+### ❌ Example of incorrect code
+
+```js
+const a = {
+    BooleanLiteral(node) {
+        return {
+            value: Number(Boolean(node.value)),
+        };
+    },
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const a = {
+    BooleanLiteral(node) {
+        return {
+            value: Number(node.value),
+        };
+    },
+};
 ```
 
 ## apply-parens

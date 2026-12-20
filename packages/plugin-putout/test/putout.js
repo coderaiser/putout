@@ -435,6 +435,11 @@ test('plugin-putout: transform: apply-string-to-property-key', (t) => {
     t.end();
 });
 
+test('plugin-putout: transform: apply-number-to-boolean-literal', (t) => {
+    t.transform('apply-number-to-boolean-literal');
+    t.end();
+});
+
 test('plugin-putout: transform: sort-readme-file', (t) => {
     t.transform('sort-readme-file');
     t.end();
