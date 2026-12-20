@@ -25,6 +25,7 @@ npm i @putout/plugin-putout -D
 - ✅ [add-track-file](#add-track-file);
 - ✅ [add-traverse-args](#add-traverse-args);
 - ✅ [apply-async-formatter](#apply-async-formatter);
+- ✅ [apply-compare-any](#apply-compare-any);
 - ✅ [apply-create-nested-directory](#apply-create-nested-directory);
 - ✅ [apply-create-test](#apply-create-test);
 - ✅ [apply-declare](#apply-declare);
@@ -130,6 +131,7 @@ npm i @putout/plugin-putout -D
         "putout/add-track-file": "on",
         "putout/add-traverse-args": "on",
         "putout/apply-async-formatter": "on",
+        "putout/apply-compare-any": "on",
         "putout/apply-create-nested-directory": "on",
         "putout/apply-create-test": "on",
         "putout/apply-declare": "on",
@@ -474,6 +476,27 @@ test('formatter: codeframea', (t) => {
 test('formatter: codeframea', async ({format}) => {
     await format(codeframe, 1);
 });
+```
+
+## apply-compare-any
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/a7d9662810153212f2da45b60623c1a6/dd9cf81f4bb65ea88db4e6b4f8643ebf821d112b).
+
+Use `compareAny()` when the same node is compared with several templates.
+
+### ❌ Example of incorrect code
+
+```js
+const isValue = (path) => compare(path, 'const __a = __b') || compare(path, 'let __a = __b');
+```
+
+### ✅ Example of correct code
+
+```js
+const isValue = (path) => compareAny(path, [
+    'const __a = __b',
+    'let __a = __b',
+]);
 ```
 
 ## apply-create-nested-directory

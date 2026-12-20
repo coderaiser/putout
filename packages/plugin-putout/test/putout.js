@@ -440,6 +440,11 @@ test('plugin-putout: transform: apply-number-to-boolean-literal', (t) => {
     t.end();
 });
 
+test('plugin-putout: transform: apply-compare-any', (t) => {
+    t.transform('apply-compare-any');
+    t.end();
+});
+
 test('plugin-putout: transform: sort-readme-file', (t) => {
     t.transform('sort-readme-file');
     t.end();
