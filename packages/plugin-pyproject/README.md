@@ -78,11 +78,11 @@ Options:
 
 Where the requirement goes:
 
-| Option  | Place                                |
-|---------|--------------------------------------|
-| none    | `project.dependencies`               |
-| `dev`   | `dependency-groups.dev`              |
-| `group` | `dependency-groups.<group>`          |
+| Option  | Place                       |
+|---------|-----------------------------|
+| none    | `project.dependencies`      |
+| `dev`   | `dependency-groups.dev`     |
+| `group` | `dependency-groups.<group>` |
 
 With `exact` the requirement is `==`, otherwise `>=`.
 
@@ -138,7 +138,6 @@ const {places} = putout(source, {
 });
 
 JSON.parse(places[0].message);
-
 // returns
 'splin';
 ```
