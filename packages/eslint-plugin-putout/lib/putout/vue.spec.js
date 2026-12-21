@@ -8,6 +8,12 @@ import {
     wrapCode,
 } from './vue.js';
 
+const transformScriptBlock = ({text, line, isTS}) => ({
+    text,
+    line,
+    isTS,
+});
+
 const parse = (text) => {
     const {services} = parseForESLint(text, {
         sourceType: 'module',
@@ -73,11 +79,7 @@ test('eslint-plugin-putout: putout: vue: getScriptBlocks: script and script setu
         </script>
     `);
     
-    const result = getScriptBlocks(source).map(({text, line, isTS}) => ({
-        text,
-        line,
-        isTS,
-    }));
+    const result = getScriptBlocks(source).map(transformScriptBlock);
     
     const expected = [{
         text: '\nexport const a = 1;\n',

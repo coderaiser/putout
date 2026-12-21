@@ -1,3 +1,4 @@
+const createBlockElementText = (text) => (element) => createBlock(element, text);
 const TS_LANGS = new Set([
     'ts',
     'tsx',
@@ -21,7 +22,7 @@ export const getScriptBlocks = ({text, parserServices}) => {
     return fragment.children
         .filter(isScript)
         .filter(hasContent)
-        .map((element) => createBlock(element, text));
+        .map(createBlockElementText(text));
 };
 
 function hasContent({startTag, endTag, range}) {
@@ -37,6 +38,7 @@ function createBlock(element, text) {
         endTag,
         range,
     } = element;
+    
     const [, start] = startTag.range;
     const end = endTag ? endTag.range[0] : range[1];
     const {line, column} = startTag.loc.end;
