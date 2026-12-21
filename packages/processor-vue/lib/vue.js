@@ -1,5 +1,11 @@
 import {lint} from '@putout/processor-css';
 
+const transformBlock = ({source, startLine, extension}) => ({
+    source,
+    startLine,
+    extension,
+});
+
 const SCRIPT_LANGS = new Set([
     'js',
     'jsx',
@@ -18,11 +24,7 @@ export const files = ['*.vue'];
 export const branch = async (rawSource) => {
     const blocks = await getScripts(rawSource);
     
-    return blocks.map(({source, startLine, extension}) => ({
-        source,
-        startLine,
-        extension,
-    }));
+    return blocks.map(transformBlock);
 };
 
 export const merge = async (rawSource, list) => {
