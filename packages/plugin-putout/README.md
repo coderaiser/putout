@@ -1623,17 +1623,25 @@ const {__a, __b} = getTemplateValues(path, 'const __a = __b');
 ### ❌ Example of incorrect code
 
 ```js
-export const fix = () => {
-    path.remove();
+module.exports.process = (rawSource, {fix}) => {
+    const places = [];
+    return [rawSource, places];
 };
+
+module.exports.preProcess = () => {};
+module.exports.postProcess = () => {};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const fix = (path) => {
-    path.remove();
+module.exports.find = (rawSource) => {
+    const places = [];
+    return places;
 };
+
+module.exports.branch = () => {};
+module.exports.merge = () => {};
 ```
 
 ## convert-push-object-to-push-path
