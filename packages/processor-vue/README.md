@@ -1,0 +1,33 @@
+# @putout/processor-vue [![NPM version][NPMIMGURL]][NPMURL]
+
+[NPMIMGURL]: https://img.shields.io/npm/v/@putout/processor-vue.svg?style=flat&longCache=true
+[NPMURL]: https://npmjs.org/package/@putout/processor-vue "npm"
+
+🐊[**Putout**](https://github.com/coderaiser/putout) processor adds ability to lint `js`, `ts` and `css` code of `*.vue` files.
+
+- ✅ `<script>` and `<script setup>` are linted as `js`, `jsx`, `ts` or `tsx`, according to `lang`;
+- ✅ `<style>` is linted with [`@putout/processor-css`](https://github.com/coderaiser/putout/tree/master/packages/processor-css), `lang="scss"`, `less` and others are skipped;
+- ✅ blocks with `src` and empty blocks are skipped;
+- ✅ `<template>` is never changed.
+
+## Install
+
+```
+npm i @putout/processor-vue -D
+```
+
+## Usage
+
+Add to `.putout.json`:
+
+```json
+{
+    "processors": ["vue"]
+}
+```
+
+Rule `variables/remove-unused` is turned off for `*.vue` by default: `putout` does not see the `<template>`, so variables used only there look unused.
+
+## License
+
+MIT

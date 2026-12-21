@@ -489,6 +489,7 @@ Not bundled processors:
 | [`@putout/processor-docker`](/packages/processor-typescript#readme) | [![npm](https://img.shields.io/npm/v/@putout/processor-typescript.svg?maxAge=86400)](https://www.npmjs.com/package/@putout/processor-typescript) |
 | [`@putout/processor-typescript`](/packages/processor-typescript#readme) | [![npm](https://img.shields.io/npm/v/@putout/processor-typescript.svg?maxAge=86400)](https://www.npmjs.com/package/@putout/processor-typescript) |
 | [`@putout/processor-svelte`](/packages/processor-svelte#readme) | [![npm](https://img.shields.io/npm/v/@putout/processor-svelte.svg?maxAge=86400)](https://www.npmjs.com/package/@putout/processor-svelte) |
+| [`@putout/processor-vue`](/packages/processor-vue#readme) | [![npm](https://img.shields.io/npm/v/@putout/processor-vue.svg?maxAge=86400)](https://www.npmjs.com/package/@putout/processor-vue) |
 | [`@putout/processor-wasm`](/packages/processor-wasm#readme) | [![npm](https://img.shields.io/npm/v/@putout/processor-wasm.svg?maxAge=86400)](https://www.npmjs.com/package/@putout/processor-wasm) |
 | External processors: |
 
