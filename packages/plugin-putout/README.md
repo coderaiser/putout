@@ -99,10 +99,10 @@ npm i @putout/plugin-putout -D
 - ✅ [remove-message-from-no-report-after-transform](#remove-message-from-no-report-after-transform);
 - ✅ [remove-unused-get-properties-argument](#remove-unused-get-properties-argument);
 - ✅ [remove-useless-match](#remove-useless-match);
+- ✅ [remove-useless-method-call-declaration](#remove-useless-method-call-declaration);
 - ✅ [remove-useless-printer-option](#remove-useless-printer-option);
 - ✅ [remove-useless-source-argument](#remove-useless-source-argument);
 - ✅ [remove-useless-type-check-declaration](#remove-useless-type-check-declaration);
-- ✅ [remove-useless-method-call-declaration](#remove-useless-method-call-declaration);
 - ✅ [rename-operate-to-operator](#rename-operate-to-operator);
 - ✅ [replace-operate-with-operator](#replace-operate-with-operator);
 - ✅ [replace-test-message](#replace-test-message);
@@ -208,11 +208,13 @@ npm i @putout/plugin-putout -D
         "putout/remove-unused-get-properties-argument": "on",
         
         "putout/remove-useless-match": "on",
+        
+        "putout/remove-useless-method-call-declaration": "on",
         "putout/remove-useless-printer-option": "on",
         "putout/remove-useless-source-argument": "on",
         
         "putout/remove-useless-type-check-declaration": "on",
-        "putout/remove-useless-method-call-declaration": "on",
+        
         "putout/replace-test-message": "on",
         "putout/shorten-imports": "on",
         
@@ -2261,6 +2263,21 @@ export const match = () => ({
 ```js
 ```
 
+## remove-useless-method-call-declaration
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/20308cf3d7abe4caff6297966e4f8192/2f323c6cd0776b19a951a3a0d6c3c06011639e8e).
+
+### ❌ Example of incorrect code
+
+```js
+const isVariableDeclaration = (stmt) => stmt.isVariableDeclaration();
+```
+
+### ✅ Example of correct code
+
+```js
+```
+
 ## remove-useless-printer-option
 
 Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/f176313cf67fd6d7138470385511319f/5b26aa45db21f250016d228b7bbabbb3c10b582b).
@@ -2322,21 +2339,6 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/443f742c8c
 
 ```js
 const isStringLiteral = (arg) => arg.type === 'StringLiteral';
-```
-
-### ✅ Example of correct code
-
-```js
-```
-
-## remove-useless-method-call-declaration
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/20308cf3d7abe4caff6297966e4f8192/2f323c6cd0776b19a951a3a0d6c3c06011639e8e).
-
-### ❌ Example of incorrect code
-
-```js
-const isVariableDeclaration = (stmt) => stmt.isVariableDeclaration();
 ```
 
 ### ✅ Example of correct code

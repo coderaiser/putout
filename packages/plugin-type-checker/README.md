@@ -17,6 +17,7 @@ npm i @putout/plugin-type-checker -D
 - ✅ [add-missing-colon](#add-missing-colon);
 - ✅ [add-missing-spaces](#add-missing-spaces);
 - ✅ [add-missing-tuples](#add-missing-tuples);
+- ✅ [apply-boolean-operator](#apply-boolean-operator);
 - ✅ [check-if-success-possible](#check-if-success-possible);
 - ✅ [check-type-passed](#check-type-passed);
 - ✅ [convert-arrow-to-checker](#convert-arrow-to-checker);
@@ -30,7 +31,6 @@ npm i @putout/plugin-type-checker -D
 - ✅ [remove-useless-success](#remove-useless-success);
 - ✅ [remove-useless-tuples](#remove-useless-tuples);
 - ✅ [reverse-comparison](#reverse-comparison);
-- ✅ [apply-boolean-operator](#apply-boolean-operator);
 
 ## Config
 
@@ -41,6 +41,8 @@ npm i @putout/plugin-type-checker -D
         "type-checker/add-missing-colon": "on",
         "type-checker/add-missing-spaces": "on",
         "type-checker/add-missing-tuples": "on",
+        
+        "type-checker/apply-boolean-operator": "on",
         "type-checker/check-if-success-possible": "on",
         "type-checker/check-type-passed": "on",
         "type-checker/convert-arrow-to-checker": "on",
@@ -53,8 +55,7 @@ npm i @putout/plugin-type-checker -D
         "type-checker/remove-useless-spaces": "on",
         "type-checker/remove-useless-success": "on",
         "type-checker/remove-useless-tuples": "on",
-        "type-checker/reverse-comparison": "on",
-        "type-checker/apply-boolean-operator": "on"
+        "type-checker/reverse-comparison": "on"
     }
 }
 ```
@@ -150,6 +151,30 @@ export const beforeIf = createTypeChecker([
     ['- : -> WrongType'],
     ['- : ->', isBlockStatement],
     ['-', isBlockStatement],
+]);
+```
+
+## apply-boolean-operator
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/053946bd010f04ad87e148c648d3af32/a69e0182048d692747b34df94ac4ce0b47d49f33).
+
+### ❌ Example of incorrect code
+
+```js
+const isNotMarked = createTypeChecker([
+    ['-: node.async', not(Boolean)],
+    ['-: __putout_promises_add_missing_async', Boolean],
+    ['+', Boolean],
+]);
+```
+
+### ✅ Example of correct code
+
+```js
+const isNotMarked = createTypeChecker([
+    ['-: node.async -> -'],
+    ['-: __putout_promises_add_missing_async -> +'],
+    ['+ -> +'],
 ]);
 ```
 
@@ -506,29 +531,5 @@ const isMoreThenMaxElementLengthInOneLine = createTypeChecker([
     ['-: node.elements.length', '<=', 2],
     ['-: node.elements.length', '<', 2],
     ['-: node.elements.length', '>', 2],
-]);
-```
-
-## apply-boolean-operator
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/053946bd010f04ad87e148c648d3af32/a69e0182048d692747b34df94ac4ce0b47d49f33).
-
-### ❌ Example of incorrect code
-
-```js
-const isNotMarked = createTypeChecker([
-    ['-: node.async', not(Boolean)],
-    ['-: __putout_promises_add_missing_async', Boolean],
-    ['+', Boolean],
-]);
-```
-
-### ✅ Example of correct code
-
-```js
-const isNotMarked = createTypeChecker([
-    ['-: node.async -> -'],
-    ['-: __putout_promises_add_missing_async -> +'],
-    ['+ -> +'],
 ]);
 ```

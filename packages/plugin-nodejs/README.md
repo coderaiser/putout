@@ -19,8 +19,8 @@ npm i putout @putout/plugin-nodejs -D
 
 - ✅ [add-missing-strict-mode](#add-missing-strict-mode);
 - ✅ [add-node-prefix](#add-node-prefix);
-- ✅ [apply-inherit](#apply-inherit);
 - ✅ [apply-import-meta](#apply-import-meta);
+- ✅ [apply-inherit](#apply-inherit);
 - ✅ [apply-style-text](#apply-style-text);
 - ✅ [convert-buffer-to-buffer-alloc](#convert-buffer-to-buffer-alloc);
 - ✅ [convert-commonjs-to-esm](#convert-commonjs-to-esm);
@@ -59,8 +59,9 @@ npm i putout @putout/plugin-nodejs -D
         "nodejs/add-missing-strict-mode": "on",
         "nodejs/add-node-prefix": "on",
         
-        "nodejs/apply-inherit": "on",
         "nodejs/apply-import-meta": "off",
+        "nodejs/apply-inherit": "on",
+        
         "nodejs/apply-privately-required-file": "off",
         "nodejs/apply-style-text": "on",
         
@@ -159,6 +160,25 @@ await import('node:path');
 | 🐊 **Putout** | [`add-node-prefix`](https://github.com/coderaiser/putout/tree/master/packages/plugin-nodejs/add-node-prefix#readme) | ✅   |
 | ⏣ **ESLint**  | [`prefer-node-protocol`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/prefer-node-protocol.md#readme) | ✅   |
 
+## apply-import-meta
+
+### ❌ Example of incorrect code
+
+```js
+import {dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+```
+
+### ✅ Example of correct code
+
+```js
+const __filename = import.meta.filename;
+const __dirname = import.meta.dirname;
+```
+
 ## apply-inherit
 
 > `'inherit'` equivalent to `['inherit', 'inherit', 'inherit']` or `[0, 1, 2]`
@@ -181,25 +201,6 @@ spawn('ls', [], {
 spawn('ls', [], {
     stdio: 'inherit',
 });
-```
-
-## apply-import-meta
-
-### ❌ Example of incorrect code
-
-```js
-import {dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-```
-
-### ✅ Example of correct code
-
-```js
-const __filename = import.meta.filename;
-const __dirname = import.meta.dirname;
 ```
 
 ## apply-privately-required-file

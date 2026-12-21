@@ -34,24 +34,6 @@ All rules are disabled by default, because they need options.
 }
 ```
 
-## set-version
-
-Sets `project.version`. Does nothing when `version` is dynamic.
-
-```diff
- [project]
--version = "0.5.4"
-+version = "0.5.5"
-```
-
-Options:
-
-```json
-{
-    "version": "0.5.5"
-}
-```
-
 ## add-dependency
 
 Adds a requirement when no array of the file has a dependency with the same name.
@@ -86,43 +68,6 @@ Where the requirement goes:
 
 With `exact` the requirement is `==`, otherwise `>=`.
 
-## update-dependency
-
-Updates the version of a requirement in `project.dependencies` and `dependency-groups`.
-Keeps the operator (`>=`, `~=`, `==`), extras and markers.
-
-```diff
--dependencies = ["libcst>=1.9", "colorama>=0.4; sys_platform == 'win32'"]
-+dependencies = ["libcst>=1.10", "colorama>=0.4; sys_platform == 'win32'"]
-```
-
-Options:
-
-```json
-{
-    "name": "libcst",
-    "version": "1.10",
-    "exact": false
-}
-```
-
-## remove-dependency
-
-Removes a requirement from all arrays.
-
-```diff
--dependencies = ["libcst>=1.9", "ruff>=0.6"]
-+dependencies = ["ruff>=0.6"]
-```
-
-Options:
-
-```json
-{
-    "name": "libcst"
-}
-```
-
 ## get-value
 
 Does not change the file. Reports a value found by the path as a JSON string, so it can be read from `places`.
@@ -151,6 +96,61 @@ Options:
 ```
 
 Nothing is reported when the path is absent.
+
+## remove-dependency
+
+Removes a requirement from all arrays.
+
+```diff
+-dependencies = ["libcst>=1.9", "ruff>=0.6"]
++dependencies = ["ruff>=0.6"]
+```
+
+Options:
+
+```json
+{
+    "name": "libcst"
+}
+```
+
+## set-version
+
+Sets `project.version`. Does nothing when `version` is dynamic.
+
+```diff
+ [project]
+-version = "0.5.4"
++version = "0.5.5"
+```
+
+Options:
+
+```json
+{
+    "version": "0.5.5"
+}
+```
+
+## update-dependency
+
+Updates the version of a requirement in `project.dependencies` and `dependency-groups`.
+Keeps the operator (`>=`, `~=`, `==`), extras and markers.
+
+```diff
+-dependencies = ["libcst>=1.9", "colorama>=0.4; sys_platform == 'win32'"]
++dependencies = ["libcst>=1.10", "colorama>=0.4; sys_platform == 'win32'"]
+```
+
+Options:
+
+```json
+{
+    "name": "libcst",
+    "version": "1.10",
+    "exact": false
+}
+```
 
 ## License
 

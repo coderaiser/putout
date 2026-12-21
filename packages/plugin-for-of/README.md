@@ -28,11 +28,11 @@ npm i @putout/plugin-for-of
 - ✅ [from-while](#from-while);
 - ✅ [map](#map);
 - ✅ [reduce](#reduce);
-- ✅ [some](#some);
 - ✅ [remove-unused-variables](#remove-unused-variables);
 - ✅ [remove-useless](#remove-useless);
 - ✅ [remove-useless-array-from](#remove-useless-array-from);
 - ✅ [remove-useless-variables](#remove-useless-variables);
+- ✅ [some](#some);
 - ✅ [to-for-n](#to-for-n);
 
 ## Config
@@ -50,13 +50,14 @@ npm i @putout/plugin-for-of
         "for-of/map": "on",
         
         "for-of/reduce": "on",
-        "for-of/some": "on",
+        
         "for-of/remove-unused-variables": "on",
         "for-of/remove-useless": "on",
         "for-of/remove-useless-array-from": "on",
         "for-of/remove-useless-variables": ["on", {
             "maxProperties": 4
         }],
+        "for-of/some": "on",
         
         "for-of/to-for-n": "on"
     }

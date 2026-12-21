@@ -21,11 +21,11 @@ npm i @putout/plugin-variables -D
 - ✅ [convert-const-to-let](#convert-const-to-let');
 - ✅ [extract-keywords](#extract-keywords');
 - ✅ [remove-unused](#remove-unused);
+- ✅ [remove-useless](#remove-useless);
 - ✅ [remove-useless-assignment](#remove-useless-assignmenn);
 - ✅ [remove-useless-declaration](#remove-useless-declaration);
 - ✅ [remove-useless-duplicate](#remove-useless-duplicate);
 - ✅ [remove-useless-rename](#remove-useless-rename);
-- ✅ [remove-useless](#remove-useless);
 - ✅ [reuse-duplicate-init](#reuse-duplicate-init);
 - ✅ [split-declarations](#split-declarations);
 
@@ -39,13 +39,14 @@ npm i @putout/plugin-variables -D
         "variables/extract-keywords": "on",
         
         "variables/remove-unused": "on",
+        
+        "variables/remove-useless": "on",
         "variables/remove-useless-assignment": "on",
         "variables/remove-useless-declaration": ["on", {
             "maxLength": 20
         }],
         "variables/remove-useless-duplicate": "on",
         
-        "variables/remove-useless": "on",
         "variables/remove-useless-rename": "on",
         "variables/reuse-duplicate-init": "on",
         
