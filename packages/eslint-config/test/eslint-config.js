@@ -168,3 +168,18 @@ test('eslint-config: no-preserve-caught-error', async ({comparePlaces}) => {
 test('eslint-config: quote-props: consistent-as-needed', async ({process}) => {
     await process('quote-props');
 });
+
+test('eslint-config: global-return: js: parser still rejects return in module', async ({comparePlaces}) => {
+    await comparePlaces('global-return', [{
+        position: {
+            column: 1,
+            line: 1,
+        },
+        message: `Parsing error: 'return' outside of function`,
+        rule: 'parser (eslint)',
+    }]);
+});
+
+test('eslint-config: global-return: global-return-ts', async ({comparePlaces}) => {
+    await comparePlaces('global-return-ts', []);
+});

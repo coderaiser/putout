@@ -175,6 +175,15 @@ export default [{
         parserOptions: {
             ecmaFeatures: {
                 jsx: true,
+            },
+        },
+    },
+}, {
+    name: '@putout/eslint-config: global-return',
+    files: ['**/*.{js,cjs,ts}'],
+    languageOptions: {
+        parserOptions: {
+            ecmaFeatures: {
                 globalReturn: true,
             },
         },
