@@ -232,21 +232,17 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/978d70945e
 ### ❌ Example of incorrect code
 
 ```js
-const {replaceWith} = require('putout').operator;
-
-module.exports.fix = (path) => {
-    replaceWith(path, identifier('hello'));
-};
+test('', ({progress}) => {
+    progress();
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.fix = (path) => {
-    path.replaceWithMultiple([
-        identifier('hello'),
-    ]);
-};
+test('', async ({progress}) => {
+    await progress();
+});
 ```
 
 ## add-crawl-file
@@ -256,20 +252,16 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/4faf27234e
 ### ❌ Example of incorrect code
 
 ```js
-const {replaceWithMultiple} = require('putout').operator;
-
-module.exports.fix = (path) => {
-    replaceWithMultiple(path, [
-        identifier('hello'),
-    ]);
+export const scan = (rootPath) => {
+    crawlFile();
 };
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.replace = {
-    'let __a = __b': 'const __b = __a',
+export const scan = (rootPath, {crawlFile}) => {
+    crawlFile();
 };
 ```
 
@@ -280,19 +272,17 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/00a5e23e6a
 ### ❌ Example of incorrect code
 
 ```js
-createTest(__dirname, {
-    printer: 'putout',
-    plugins: [
-        ['putout/create-test', plugin],
-    ],
-});
+export const filter = () => {
+    return path.isStringLiteral();
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const {isNumberLiteral} = types;
-isNumberLiteral(node);
+export const filter = (path) => {
+    return path.isStringLiteral();
+};
 ```
 
 ## add-path-arg-to-fix
@@ -302,23 +292,17 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/3d3fb6b8f5
 ### ❌ Example of incorrect code
 
 ```js
-__putout_processor_json({
-    rules: {
-        'putout/create-test': ['on', {
-            add: [
-                ['printer', 'putout'],
-            ],
-        }],
-    },
-});
+export const fix = () => {
+    path.remove();
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-createTest(__dirname, {
-    'putout/create-test': plugin,
-});
+export const fix = (path) => {
+    path.remove();
+};
 ```
 
 ## add-path-arg-to-match
@@ -328,17 +312,20 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/35189d0e47
 ### ❌ Example of incorrect code
 
 ```js
-const {isNumericLiteral} = types;
-isNumericLiteral(node);
+export const match = () => ({
+    'getChar()': ({__a}) => {
+        return path.parentPath.isExpressionStatement();
+    },
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-import putoutTest from '@putout/test';
-
-const test = putoutTest(__dirname, {
-    'remove-unused-variables': rmVars,
+export const match = () => ({
+    'getChar()': ({__a}, path) => {
+        return path.parentPath.isExpressionStatement();
+    },
 });
 ```
 
@@ -349,20 +336,21 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e20eb16668
 ### ❌ Example of incorrect code
 
 ```js
-import {createTest} from '@putout/test';
-
-const test = createTest(__dirname, {
-    'remove-unused-variables': rmVars,
+export const traverse = () => ({
+    TSUnionType() {
+        console.log(path);
+    },
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-t.transform('nested-not-block', [
-    ['convert-if-to-jmp', convertIfToJmp],
-    convertDoWhileToJnz,
-]);
+export const traverse = () => ({
+    TSUnionType(path) {
+        console.log(path);
+    },
+});
 ```
 
 ## add-push-arg
@@ -372,21 +360,21 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/cae7b14fa6
 ### ❌ Example of incorrect code
 
 ```js
-t.transform('nested-not-block', [
-    ['convert-if-to-jmp', convertIfToJmp],
-    ['convert-do-while-to-jnz', convertDoWhileToJnz],
-]);
+export const scan = (root, {trackFile}) => {
+    for (const file of trackFile(root, names)) {
+        push(file);
+    }
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const fix = ({path}) => {
-    removeClassName(path, SELECTED);
+export const scan = (root, {trackFile, push}) => {
+    for (const file of trackFile(root, names)) {
+        push(file);
+    }
 };
-push({
-    path: child,
-});
 ```
 
 ## add-test-args
@@ -394,20 +382,16 @@ push({
 ### ❌ Example of incorrect code
 
 ```js
-export const fix = (path) => {
-    removeClassName(path, SELECTED);
-};
-push(child);
+test('', async () => {
+    await comparePlaces();
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-test('plugin-apply-destructuring: transform: array: destructuring', (t) => {
-    const code = 'const {name} = array[0]';
-    
-    t.transform(code, '');
-    t.end();
+test('', async ({comparePlaces}) => {
+    await comparePlaces();
 });
 ```
 
@@ -418,21 +402,17 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/faaba1ce41
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.replace = () => ({
-    'let __a = __b': 'const __b = __a',
-});
+export const scan = (root, {push, progress}) => {
+    trackFile();
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const fix = () => {};
-export const replace = () => ({
-    [__json]: (path) => {
-        const __aPath = path.get('arguments.0');
-        const {importsPath} = getProperties(__aPath, ['imports']);
-    },
-});
+export const scan = (root, {push, progress, trackFile}) => {
+    trackFile();
+};
 ```
 
 ## add-traverse-args
@@ -445,20 +425,17 @@ Supported args:
 ### ❌ Example of incorrect code
 
 ```js
-test('plugin-apply-destructuring: transform: array: destructuring', (t) => {
-    const code = 'const {name} = array[0]';
-    
-    t.noTransformCode(code);
-    t.end();
+export const traverse = ({push}) => ({
+    ImportDeclaration: pathStore,
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.fix = (path) => {
-    path.replaceWith(identifier('hello'));
-};
+export const traverse = ({push, pathStore}) => ({
+    ImportDeclaration: pathStore,
+});
 ```
 
 ## apply-async-formatter
@@ -524,7 +501,7 @@ const dirPath2 = createDirectory(path, 'world');
 ### ❌ Example of incorrect code
 
 ```js
-const test = require('@putout/test')({
+const test = require('@putout/test')(__dirname, {
     'remove-debugger': plugin,
 });
 ```
@@ -532,8 +509,7 @@ const test = require('@putout/test')({
 ### ✅ Example of correct code
 
 ```js
-const {createTest} = require('@putout/test');
-const test = createTest({
+const test = createTest(__dirname, {
     'remove-debugger': plugin,
 });
 ```
@@ -623,7 +599,7 @@ Possible configuration:
 {
     "rules": {
         "putout/apply-exports": ["on", {
-            "addArgs": [
+            "createRenameProperty": [
                 "report",
                 "fix",
                 "scan"
@@ -831,12 +807,16 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/fe78f6e489
 ### ❌ Example of incorrect code
 
 ```js
+const {Identifier} = types;
+
 path.node = Identifier('x');
 ```
 
 ### ✅ Example of correct code
 
 ```js
+const {identifier} = types;
+
 path.node = identifier('x');
 ```
 
@@ -1027,24 +1007,12 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e9debc0b25
 ### ❌ Example of incorrect code
 
 ```js
-t.noReport('rename-files-full', {
-    from: ['/'],
-    to: [],
-});
-t.noReportWithOptions('rename-files-full');
 t.noReport('a', 'Use b');
-t.report('a');
 ```
 
 ### ✅ Example of correct code
 
 ```js
-t.noReportWithOptions('rename-files-full', {
-    from: ['/'],
-    to: [],
-});
-t.noReport('rename-files-full');
-t.report('a', 'Use b');
 t.noReport('a');
 ```
 
@@ -1218,26 +1186,18 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/9fccb187bb
 ### ❌ Example of incorrect code
 
 ```js
-export const match = () => ({
-    'nemesis.getChar()': () => {
-        return path.parentPath.isExpressionStatement();
-    },
-    'getChar()': ({__a}) => {
-        return path.parentPath.isExpressionStatement();
-    },
+export const declare = () => ({
+    isHello: 'const isHello = () => {}',
+    isWorld: 'const isHello = () => {}',
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const match = () => ({
-    'nemesis.getChar()': (vars, path) => {
-        return path.parentPath.isExpressionStatement();
-    },
-    'getChar()': ({__a}, path) => {
-        return path.parentPath.isExpressionStatement();
-    },
+export const declare = () => ({
+    isHello: 'const isHello = () => {}',
+    isWorld: 'const isWorld = () => {}',
 });
 ```
 
@@ -1249,21 +1209,25 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/c245bee6b1
 ### ❌ Example of incorrect code
 
 ```js
-export const scan = (root, {trackFile}) => {
-    for (const file of trackFile(root, names)) {
-        push(file);
-    }
-};
+module.exports.match = () => ({
+    '__a = __b': (vars, path) => {},
+});
+
+module.exports.replace = () => ({
+    '__a = __': '__b = __a',
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const scan = (root, {trackFile, push}) => {
-    for (const file of trackFile(root, names)) {
-        push(file);
-    }
-};
+module.exports.match = () => ({
+    '__a = __b': (vars, path) => {},
+});
+
+module.exports.replace = () => ({
+    '__a = __b': '__b = __a',
+});
 ```
 
 ## check-replace-code
@@ -1274,20 +1238,16 @@ Pass `once=false` to always fail no matter how many `fixCounts` passed.
 ### ❌ Example of incorrect code
 
 ```js
-export const traverse = () => ({
-    TSUnionType() {
-        console.log(path);
-    },
+module.exports.replace = () => ({
+    'const __a = 5': 'const __b = 7',
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const traverse = () => ({
-    TSUnionType(path) {
-        console.log(path);
-    },
+module.exports.replace = () => ({
+    'const __a = 5': 'const __a = 7',
 });
 ```
 
@@ -1296,16 +1256,20 @@ export const traverse = () => ({
 ### ❌ Example of incorrect code
 
 ```js
-test('', () => {
-    comparePlaces();
+const {addArgument} = operator;
+
+module.exports = addArgument({
+    t: ['t', 'test("__a", (__args) => __body)'],
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-test('', ({comparePlaces}) => {
-    comparePlaces();
+const {addArgs} = operator;
+
+module.exports = addArgs({
+    t: ['t', 'test("__a", (__args) => __body)'],
 });
 ```
 
@@ -1314,18 +1278,144 @@ test('', ({comparePlaces}) => {
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.preProcess = () => {};
-module.exports.postProcess = () => {};
+const {isIdentifier} = require('@babel/types');
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.branch = (rawSource) => [];
-module.exports.merge = (processedSource, list) => '';
+const {isIdentifier} = require('putout').types;
 ```
 
 ## convert-destructuring-to-identifier
+
+### ❌ Example of incorrect code
+
+```js
+module.exports.replace = () => ({
+    'const a = 5': ({}, path) => {},
+});
+```
+
+### ✅ Example of correct code
+
+```js
+module.exports.replace = () => ({
+    'const a = 5': (vars, path) => {},
+});
+```
+
+## convert-dirname-to-url
+
+### ❌ Example of incorrect code
+
+```js
+import {createTest} from '@putout/test';
+
+const test = createTest(__dirname, {
+    'remove-debugger': plugin,
+});
+```
+
+### ✅ Example of correct code
+
+```js
+import {createTest} from '@putout/test';
+
+const test = createTest(import.meta.url, {
+    'remove-debugger': plugin,
+});
+```
+
+## convert-get-file-content-to-read-file-content
+
+To read file content use [`readFileContent`](https://github.com/coderaiser/putout/tree/master/packages/operator-filesystem#readfilecontentfilepath-filepath-string) and never confuse.
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/828da75f16a526652b138948d810ed9e/754bd02869a7e4e119e9fb442dab93df7785fb56).
+
+### ❌ Example of incorrect code
+
+```js
+getFileContent(file);
+```
+
+### ✅ Example of correct code
+
+```js
+readFileContent(file);
+```
+
+## convert-get-rule-to-require
+
+- ✅ import [Nested plugins](https://github.com/coderaiser/putout/tree/master/packages/engine-loader#nested-plugin) in [**Deno** and **Browser**](https://github.com/putoutjs/bundle/);
+- ✅ easier bundle with rollup without [`dynamicRequireTargets`](https://github.com/rollup/plugins/tree/master/packages/commonjs/#dynamicrequiretargets);
+- ✅ easier to migrate to **ESM**;
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/38336fcc5b5ae6e441697e098067319c/dd98578c9554b7bd5dceee0499118f7d8216e1da).
+
+### ❌ Example of incorrect code
+
+```js
+module.exports.rules = {
+    ...getRule('add'),
+    ...getRule('remove'),
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const add = require('./add');
+const remove = require('./remove');
+
+module.exports.rules = {
+    add,
+    remove,
+};
+```
+
+## convert-include-to-traverse
+
+Checkout in 🐊[**Putout Editor*](https://putout.cloudcmd.io/#/gist/a41b5c943a74b59a6c18f31fc6d31937/d79c6084f49b6444536840bc2fc1fba725ba83f8).
+
+### ❌ Example of incorrect code
+
+```js
+export const include = () => ({
+    ClassDeclaration(path) {},
+});
+```
+
+### ✅ Example of correct code
+
+```js
+export const traverse = () => ({
+    ClassDeclaration(path) {},
+});
+```
+
+## convert-match-to-function
+
+### ❌ Example of incorrect code
+
+```js
+module.exports.match = {
+    'let __a = __b': () => false,
+};
+```
+
+### ✅ Example of correct code
+
+```js
+module.exports.match = () => ({
+    'let __a = __b': () => false,
+});
+```
+
+## convert-method-to-property
+
+- property simpler to work with;
+- support of [`convert-destructuring-to-identifier`](#convert-destructuring-to-identifier) which is `Replacer`, while `convert-method-to-property` is `Includer` (searches for `ObjectMethod` node);
 
 ### ❌ Example of incorrect code
 
@@ -1343,268 +1433,7 @@ module.exports.match = () => ({
 });
 ```
 
-## convert-dirname-to-url
-
-### ❌ Example of incorrect code
-
-```js
-module.exports.traverse = () => ({
-    '__a.replace(/__b/g, __c)': (path) => {
-        push(path);
-    },
-});
-```
-
-### ✅ Example of correct code
-
-```js
-module.exports.traverse = ({push}) => ({
-    '__a.replace(/__b/g, __c)': (path) => {
-        push(path);
-    },
-});
-```
-
-- [`store`](https://github.com/coderaiser/putout/blob/master/packages/engine-runner/README.md#store)
-
-### ❌ Example of incorrect code
-
-```js
-module.exports.traverse = () => ({
-    ImportDeclaration(path) {
-        const {node} = path;
-        const {name} = node.specifiers[0].local;
-        
-        store('name', name);
-    },
-});
-```
-
-### ✅ Example of correct code
-
-```js
-module.exports.traverse = ({store}) => ({
-    ImportDeclaration(path) {
-        const {node} = path;
-        const {name} = node.specifiers[0].local;
-        
-        store('name', name);
-    },
-});
-```
-
-- [`listStore``](https://github.com/coderaiser/putout/blob/master/packages/engine-runner/README.md#liststore)
-
-### ❌ Example of incorrect code
-
-```js
-export const traverse = () => ({
-    ImportDeclaration(path) {
-        listStore(path);
-    },
-});
-```
-
-### ✅ Example of correct code
-
-```js
-module.exports.traverse = ({listStore}) => ({
-    ImportDeclaration(path) {
-        listStore(path);
-    },
-});
-```
-
-- [`pathStore`](https://github.com/coderaiser/putout/blob/master/packages/engine-runner/README.md#pathstore)
-
-### ❌ Example of incorrect code
-
-```js
-export const traverse = () => ({
-    'module.exports.match = __object': pathStore,
-});
-```
-
-### ✅ Example of correct code
-
-```js
-export const traverse = ({pathStore}) => ({
-    'module.exports.match = __object': pathStore,
-});
-```
-
-## convert-get-file-content-to-read-file-content
-
-To read file content use [`readFileContent`](https://github.com/coderaiser/putout/tree/master/packages/operator-filesystem#readfilecontentfilepath-filepath-string) and never confuse.
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/828da75f16a526652b138948d810ed9e/754bd02869a7e4e119e9fb442dab93df7785fb56).
-
-### ❌ Example of incorrect code
-
-```js
-const {operator} = require('putout');
-const {addArgument} = operator;
-
-module.exports = addArgument({
-    t: ['t', 'test("__a", (__args) => __body)'],
-});
-```
-
-### ✅ Example of correct code
-
-```js
-const {operator} = require('putout');
-const {addArgs} = operator;
-
-module.exports = addArgs({
-    t: ['t', 'test("__a", (__args) => __body)'],
-});
-```
-
-## convert-get-rule-to-require
-
-- ✅ import [Nested plugins](https://github.com/coderaiser/putout/tree/master/packages/engine-loader#nested-plugin) in [**Deno** and **Browser**](https://github.com/putoutjs/bundle/);
-- ✅ easier bundle with rollup without [`dynamicRequireTargets`](https://github.com/rollup/plugins/tree/master/packages/commonjs/#dynamicrequiretargets);
-- ✅ easier to migrate to **ESM**;
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/38336fcc5b5ae6e441697e098067319c/dd98578c9554b7bd5dceee0499118f7d8216e1da).
-
-### ❌ Example of incorrect code
-
-```js
-export const scan = (root, {push, progress}) => {
-    trackFile();
-};
-```
-
-### ✅ Example of correct code
-
-```js
-export const scan = (root, {push, progress, trackFile}) => {
-    trackFile();
-};
-```
-
-## convert-include-to-traverse
-
-Checkout in 🐊[**Putout Editor*](https://putout.cloudcmd.io/#/gist/a41b5c943a74b59a6c18f31fc6d31937/d79c6084f49b6444536840bc2fc1fba725ba83f8).
-
-### ❌ Example of incorrect code
-
-```js
-module.exports.replace = () => ({
-    'if (__a = __b) __body': 'if (__a === "__b") __body',
-});
-```
-
-☝️ *There is no `fix` for this rule, it used internally to be more confident about `test coverage`, because of declaration form, transforms cannon be checked by `nyc` and `c8`, and uncovered lines can find unfixable false positives when running on code.
-This is additional tests, if you forget to test some case (from a big list of rules that is supported) it will be checked with this `rule` and make transforms more stable.*
-
-## convert-match-to-function
-
-### ❌ Example of incorrect code
-
-```js
-module.exports.traverse = ({push, options}) => ({
-    [__filesystem](path) {
-        const {names} = options;
-        
-        for (const name of names) {
-            const files = findFile(path, name);
-            
-            for (const file of files) {
-                push({
-                    name,
-                    path: file,
-                });
-            }
-        }
-    },
-});
-```
-
-### ✅ Example of correct code
-
-```js
-module.exports.scan = (path, {push, options}) => {
-    const {names} = options;
-    
-    for (const name of names) {
-        const files = findFile(path, name);
-        
-        for (const file of files) {
-            push(file, {
-                name,
-            });
-        }
-    }
-};
-```
-
-## convert-method-to-property
-
-- property simpler to work with;
-- support of [`convert-destructuring-to-identifier`](#convert-destructuring-to-identifier) which is `Replacer`, while `convert-method-to-property` is `Includer` (searches for `ObjectMethod` node);
-
-### ❌ Example of incorrect code
-
-```js
-export const filter = () => {
-    return path.isStringLiteral();
-};
-```
-
-### ✅ Example of correct code
-
-```js
-export const filter = (path) => {
-    return path.isStringLiteral();
-};
-```
-
 ## convert-node-to-path-in-get-template-values
-
-### ❌ Example of incorrect code
-
-```js
-module.exports.declare = () => ({
-    isNumber: 'const isNumber = () => {}',
-    isString: 'const isNumber = () => {}',
-});
-```
-
-☝️ *There is no `fix` for this rule, it used internally to be more confident about `test coverage`, because of declaration form, transforms cannon be checked by `nyc` and `c8`, and uncovered lines can find unfixable false positives when running on code.
-This is additional tests, if you forget to test some case (from a big list of rules that is supported) it will be checked with this `rule` and make transforms more stable.*
-
-## convert-number-to-numeric
-
-Prevent `Babel` warning: `The node type NumberLiteral has been renamed to NumericLiteral`.
-
-### ❌ Example of incorrect code
-
-```js
-const {
-    ObjectExpression,
-    SpreadElement,
-    isObjectExpression,
-    isIdentifier,
-} = require('@babel/types');
-```
-
-### ✅ Example of correct code
-
-```js
-const {
-    ObjectExpression,
-    SpreadElement,
-    isObjectExpression,
-    isIdentifier,
-} = require('putout').types;
-```
-
-## convert-plugins-element-to-tuple
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/abcc9f79469db69849b6d6efd3e85a8a/0536c9f780a0c9db2feed3be92299a22f06b9720).
 
 ### ❌ Example of incorrect code
 
@@ -1618,6 +1447,46 @@ const {__a, __b} = getTemplateValues(path.node, 'const __a = __b');
 const {__a, __b} = getTemplateValues(path, 'const __a = __b');
 ```
 
+## convert-number-to-numeric
+
+Prevent `Babel` warning: `The node type NumberLiteral has been renamed to NumericLiteral`.
+
+### ❌ Example of incorrect code
+
+```js
+const {isNumberLiteral} = require('putout').types;
+isNumberLiteral(a);
+```
+
+### ✅ Example of correct code
+
+```js
+const {isNumericLiteral} = require('putout').types;
+isNumericLiteral(a);
+```
+
+## convert-plugins-element-to-tuple
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/abcc9f79469db69849b6d6efd3e85a8a/0536c9f780a0c9db2feed3be92299a22f06b9720).
+
+### ❌ Example of incorrect code
+
+```js
+t.transform('nested-not-block', [
+    ['convert-if-to-jmp', convertIfToJmp],
+    convertDoWhileToJnz,
+]);
+```
+
+### ✅ Example of correct code
+
+```js
+t.transform('nested-not-block', [
+    ['convert-if-to-jmp', convertIfToJmp],
+    ['convert-do-while-to-jnz', convertDoWhileToJnz],
+]);
+```
+
 ## convert-process-to-find
 
 ### ❌ Example of incorrect code
@@ -1627,9 +1496,6 @@ module.exports.process = (rawSource, {fix}) => {
     const places = [];
     return [rawSource, places];
 };
-
-module.exports.preProcess = () => {};
-module.exports.postProcess = () => {};
 ```
 
 ### ✅ Example of correct code
@@ -1639,9 +1505,6 @@ module.exports.find = (rawSource) => {
     const places = [];
     return places;
 };
-
-module.exports.branch = () => {};
-module.exports.merge = () => {};
 ```
 
 ## convert-push-object-to-push-path
@@ -1651,13 +1514,23 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/fc54c923cb
 ### ❌ Example of incorrect code
 
 ```js
-const parseOptions = require('putout/lib/parse-options');
+export const fix = ({path}) => {
+    removeClassName(path, SELECTED);
+};
+
+push({
+    path: child,
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const parseOptions = require('putout/parse-options');
+export const fix = (path) => {
+    removeClassName(path, SELECTED);
+};
+
+push(child);
 ```
 
 ## convert-putout-test-to-create-test
@@ -1667,18 +1540,20 @@ Fixes results of [@putout/convert-commonjs-to-esm](https://github.com/coderaiser
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.replace = () => ({
-    'const __a = __b': ({}) => {},
-    'const __c = __d': ({}, path) => {},
+import putoutTest from '@putout/test';
+
+const test = putoutTest(__dirname, {
+    'remove-debugger': plugin,
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.replace = () => ({
-    'const __a = __b': (vars) => {},
-    'const __c = __d': (vars, path) => {},
+import {createTest} from '@putout/test';
+
+const test = createTest(__dirname, {
+    'remove-debugger': plugin,
 });
 ```
 
@@ -1705,22 +1580,16 @@ comparePlaces('hello', []);
 ### ❌ Example of incorrect code
 
 ```js
-export const traverse = () => ({
-    [__markdown]: (path) => {
-        traverse();
-    },
-});
+module.exports.replace = {
+    'let __a = __b': 'const __b = __a',
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const traverse = () => ({
-    [__markdown]: (path) => {
-        superTraverse(path, {
-            '__a(__b, __c)': (path) => {},
-        });
-    },
+module.exports.replace = () => ({
+    'let __a = __b': 'const __b = __a',
 });
 ```
 
@@ -1731,16 +1600,18 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/a87ab50e50
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.traverse = () => ({
-    'async (__a) => __b': 'async ({process}) => __b',
+module.exports.fix = () => {};
+module.exports.replace = () => ({
+    [__json]: (path) => {},
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.replace = () => ({
-    'async (__a) => __b': 'async ({process}) => __b',
+module.exports.fix = () => {};
+module.exports.traverse = () => ({
+    [__json]: (path) => {},
 });
 ```
 
@@ -1749,17 +1620,17 @@ module.exports.replace = () => ({
 ### ❌ Example of incorrect code
 
 ```js
-export const include = () => ({
-    ClassDeclaration(path) {},
-});
+module.exports.fix = (path) => {
+    path.replaceWith(identifier('hello'));
+};
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const traverse = () => ({
-    ClassDeclaration(path) {},
-});
+module.exports.fix = (path) => {
+    replaceWith(path, identifier('hello'));
+};
 ```
 
 ## convert-replace-with-multiple
@@ -1767,19 +1638,13 @@ export const traverse = () => ({
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.traverse = ({push}) => ({
-    TSTypeAssertion(path) {
-        push(path);
-    },
-});
+path.replaceWithMultiple(statements);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.include = () => [
-    'TSTypeAssertion',
-];
+replaceWithMultiple(path, statements);
 ```
 
 ## convert-replacer-to-includer
@@ -1810,30 +1675,47 @@ export const include = () => [
 ### ❌ Example of incorrect code
 
 ```js
-export const scan = (root, {push, progress}) => {
-    crawlFile();
-};
+module.exports.report = 'hello';
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const scan = (root, {push, progress, crawlFile}) => {
-    crawlFile();
-};
+module.exports.report = () => 'hello';
 ```
 
 ## convert-to-no-transform-code
 
 ### ❌ Example of incorrect code
 
-```diff
+```js
+test('transform', (t) => {
+    const code = 'const {name} = array[0]';
+    
+    t.transformCode(code, code);
+    t.end();
+});
+```
+
+### ✅ Example of correct code
+
+```js
+test('transform', (t) => {
+    const code = 'const {name} = array[0]';
+    
+    t.noTransformCode(code);
+    t.end();
+});
+```
+
 ## Rules
+
 -- ✅ [remove-illegal-strict-mode](#remove-useless-strict-mode);
 -- ✅ [add-node-prefix](#add-node-prefix);
 +- ✅ [add-node-prefix](#add-node-prefix);
 +- ✅ [remove-illegal-strict-mode](#remove-useless-strict-mode);
-```
+
+````
 
 ## convert-traverse-to-include
 
@@ -1853,7 +1735,7 @@ export const traverse = ({push}) => ({
         push(path);
     },
 });
-```
+````
 
 ### ✅ Example of correct code
 
@@ -1893,22 +1775,16 @@ This is additional tests, if you forget to test some case (from a big list of ru
 ### ❌ Example of incorrect code
 
 ```js
-export const match = () => ({
-    '__a(__args': (vars, path) => {
-        fn(x);
-        return __args[__a];
-    },
+module.exports.traverse = () => ({
+    'async (__a) => __b': 'async ({process}) => __b',
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-export const match = () => ({
-    '__a(__args': ({__args, __a}, path) => {
-        fn(x);
-        return __args[__a];
-    },
+module.exports.replace = () => ({
+    'async (__a) => __b': 'async ({process}) => __b',
 });
 ```
 
@@ -1922,12 +1798,15 @@ Checkout in 🐊**Putout Editor**:
 ### ❌ Example of incorrect code
 
 ```js
-export const match = () => ({
-    '__x __a __expr': ({__x}) => {
-        if (path.isNextPunctuator(assign))
-            return false;
-        
-        return isOneOfKeywords(__x, ['const', 'let', 'var']);
+module.exports.fix = ({path}) => {
+    removeFile(path);
+};
+
+module.exports.traverse = ({push}) => ({
+    [__filesystem](path) {
+        push({
+            path,
+        });
     },
 });
 ```
@@ -1935,14 +1814,13 @@ export const match = () => ({
 ### ✅ Example of correct code
 
 ```js
-export const match = () => ({
-    '__x __a __expr': ({__x}) => {
-        if (path.isNextPunctuator(assign))
-            return false;
-        
-        return isOneOfKeywords(__x, ['const', 'let', 'var']);
-    },
-});
+module.exports.fix = (path, {}) => {
+    removeFile(path);
+};
+
+module.exports.scan = (path, {push}) => {
+    push(path, {});
+};
 ```
 
 ## convert-traverse-to-super-traverse
@@ -1952,20 +1830,25 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/131b7af8e2
 ### ❌ Example of incorrect code
 
 ```js
-compare(a, 'const __a = __b');
-isIdentifier(a);
+module.exports.traverse = () => ({
+    [__markdown]: (path) => {
+        traverse(path, {
+            '__a(__b, __c)': (path) => {},
+        });
+    },
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-import {operator, types} from 'putout';
-
-const {compare} = operator;
-const {isIdentifier} = types;
-
-compare(a, 'const __a = __b');
-isIdentifier(a);
+module.exports.traverse = () => ({
+    [__markdown]: (path) => {
+        superTraverse(path, {
+            '__a(__b, __c)': (path) => {},
+        });
+    },
+});
 ```
 
 ## convert-url-to-dirname
@@ -1973,24 +1856,35 @@ isIdentifier(a);
 ### ❌ Example of incorrect code
 
 ```js
-test('', ({progress}) => {
-    progress();
+const {createTest} = require('@putout/test');
+const test = createTest(import.meta.url, {
+    'remove-debugger': plugin,
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-test('', async ({progress}) => {
-    await progress();
+const {createTest} = require('@putout/test');
+const test = createTest(__dirname, {
+    'remove-debugger': plugin,
 });
 ```
 
 ## create-test
 
-Add properties to `createTest` options, here is example of `.putout.json`:
+Add properties to `createTest` options, here is an example of `.putout.json`:
 
 ```json
+{
+    "rules": {
+        "putout/create-test": ["on", {
+            "add": [
+                ["printer", "putout"]
+            ]
+        }]
+    }
+}
 ```
 
 Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e2a9f02d352c064ac9a11688feadc923/2a525f0a8a2794c9d26c23914801c512f347abef).
@@ -1998,16 +1892,19 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e2a9f0
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.match = {
-    'let __a = __b': () => false,
-};
+const test = createTest(__dirname, {
+    'putout/create-test': plugin,
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.match = () => ({
-    'let __a = __b': () => false,
+const test = createTest(__dirname, {
+    printer: 'putout',
+    plugins: [
+        ['putout/create-test', plugin],
+    ],
 });
 ```
 
@@ -2016,26 +1913,16 @@ module.exports.match = () => ({
 ### ❌ Example of incorrect code
 
 ```js
-import {createTest} from '@putout/test';
-import plugin from '@putout/plugin-debugger';
-import {createSimport} from 'simport';
-
-const {__dirname} = createSimport(import.meta.url);
-
-const test = createTest(__dirname, {
-    'remove-debugger': plugin,
-});
+addArgs(args);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-import {createTest} from '@putout/test';
-import plugin from '@putout/plugin-debugger';
+import {operator} from 'putout';
 
-const test = createTest(import.meta.url, {
-    'remove-debugger': plugin,
-});
+const {addArgs} = operator;
+addArgs(args);
 ```
 
 ## convert-progress-to-track
@@ -2076,13 +1963,21 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/b485bf5578
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.report = `'report' should be a 'function'`;
+module.exports.match = () => ({
+    'const a = 3': ({__a}) => {
+        path.getNext();
+    },
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.report = () => `'report' should be a 'function'`;
+module.exports.match = () => ({
+    'const a = 3': ({__a}, path) => {
+        path.getNext();
+    },
+});
 ```
 
 ## declare-template-variables
@@ -2092,22 +1987,16 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/71ae86cc37
 ### ❌ Example of incorrect code
 
 ```js
-const {createTest} = require('@putout/test');
-const plugin = require('@putout/plugin-debugger');
-
-const test = createTest(__dirname, {
-    'remove-debugger': plugin,
+export const match = () => ({
+    'const __a = __b': ({__b}) => isIdentifier(__a),
 });
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const {createTest} = require('@putout/test');
-const plugin = require('@putout/plugin-debugger');
-
-const test = createTest(import.meta.url, {
-    'remove-debugger': plugin,
+export const match = () => ({
+    'const __a = __b': ({__b, __a}) => isIdentifier(__a),
 });
 ```
 
@@ -2116,17 +2005,19 @@ const test = createTest(import.meta.url, {
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.rules = getRule('remove-unused-variables');
+export const include = () => 'cons __a = __b';
+export const exclude = 'var __a = __b';
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const removeUnusedVariables = require('./remove-unused-variables');
-
-module.exports.rules = {
-    'remove-unused-variables': removeUnusedVariables,
-};
+export const include = () => [
+    'cons __a = __b',
+];
+export const exclude = () => [
+    'var __a = __b',
+];
 ```
 
 ## move-require-on-top-level
@@ -2134,13 +2025,18 @@ module.exports.rules = {
 ### ❌ Example of incorrect code
 
 ```js
-const content = getFileContent(file);
+const test = require('@putout/test')(__dirname, {
+    'remove-debugger': require('..'),
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const content = readFileContent(file);
+const removeDebugger = require('..');
+const test = require('@putout/test')(__dirname, {
+    'remove-debugger': removeDebugger,
+});
 ```
 
 ## remove-empty-array-from-process
@@ -2150,76 +2046,18 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/fc32ff
 ### ❌ Example of incorrect code
 
 ```js
-module.exports.include = () => 'cons __a = __b';
-module.exports.exclude = () => 'var __a = __b';
-module.exports.include = 'cons __a = __b';
-module.exports.exclude = 'var __a = __b';
-module.exports.include = [
-    'cons __a = __b',
-];
-module.exports.exclude = [
-    'var __a = __b',
-];
-export const include = [
-    'cons __a = __b',
-];
-export const exclude = [
-    'var __a = __b',
-];
+await process('input', []);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-module.exports.include = () => [
-    'const __a = __b',
-];
-module.exports.exclude = () => [
-    'var __a = __b',
-];
-export const include = () => [
-    'cons __a = __b',
-];
-export const exclude = () => [
-    'var __a = __b',
-];
+await process('input');
 ```
 
 ## remove-empty-object-from-transform
 
 Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/f6e8710edf3501a8883f769c82a93048/8060cb8e1505324bb13de511a67d051217a2c39c).
-
-### ❌ Example of incorrect code
-
-```js
-test('plugin-putout: rename-operate-to-operator: transform: operator exist', (t) => {
-    t.noTransform('operator');
-    t.end();
-});
-
-test('plugin-putout: rename-operate-to-operator: report: operator exist', (t) => {
-    t.noReport('operator');
-    t.end();
-});
-```
-
-### ✅ Example of correct code
-
-```js
-test('plugin-putout: rename-operate-to-operator: no transform: operator exist', (t) => {
-    t.noTransform('operator');
-    t.end();
-});
-
-test('plugin-putout: rename-operate-to-operator: no report: operator exist', (t) => {
-    t.noReport('operator');
-    t.end();
-});
-```
-
-## remove-message-from-no-report-after-transform
-
-Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/b40b73049530d6c4e142a4d4b09e29e2/2167f30abebc5713e2db916a2a0152e13722e7b1).
 
 ### ❌ Example of incorrect code
 
@@ -2237,6 +2075,22 @@ test('hello', (t) => {
 });
 ```
 
+## remove-message-from-no-report-after-transform
+
+Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/b40b73049530d6c4e142a4d4b09e29e2/2167f30abebc5713e2db916a2a0152e13722e7b1).
+
+### ❌ Example of incorrect code
+
+```js
+t.noReportAfterTransform('set-message-of-commit-fixes', `Set 'message' of 'Commit fixes'`);
+```
+
+### ✅ Example of correct code
+
+```js
+t.noReportAfterTransform('set-message-of-commit-fixes');
+```
+
 ## remove-unused-get-properties-argument
 
 Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/fc32ff87e91fd28f26a03f55eba0663e/3423926ba0a80d30beafe2ac66c70c517df173e1).
@@ -2244,13 +2098,30 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/fc32ff
 ### ❌ Example of incorrect code
 
 ```js
-await process('input', []);
+const {
+    overridesPath,
+    parserPath,
+    rulesPath,
+} = getProperties(__jsonPath, [
+    'parser',
+    'rules',
+    'overrides',
+    'extends',
+]);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-await process('input');
+const {
+    overridesPath,
+    parserPath,
+    rulesPath,
+} = getProperties(__jsonPath, [
+    'parser',
+    'rules',
+    'overrides',
+]);
 ```
 
 ## remove-useless-match
@@ -2295,26 +2166,22 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/f17631
 ### ❌ Example of incorrect code
 
 ```js
-const {
-    overridesPath,
-    parserPath,
-    rulesPath,
-} = getProperties(__jsonPath, [
-    'parser',
-    'rules',
-    'overrides',
-    'extends',
-]);
+const test = createTest(__dirname, {
+    printer: 'putout',
+    plugins: [
+        ['remove-unchanged-zero-declarations', plugin],
+    ],
+});
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const {
-    overridesPath,
-    parserPath,
-    rulesPath,
-} = getProperties(__jsonPath, ['parser', 'rules', 'extends']);
+const test = createTest(__dirname, {
+    plugins: [
+        ['remove-unchanged-zero-declarations', plugin],
+    ],
+});
 ```
 
 ## remove-useless-source-argument
@@ -2324,19 +2191,15 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/9b5f94
 ### ❌ Example of incorrect code
 
 ```js
-test('github: set-message-of-commit-fixes: no report after transform', (t) => {
-    t.noReportAfterTransform('set-message-of-commit-fixes', `Set 'message' of 'Commit fixes'`);
-    t.end();
-});
+transform(ast, source, options);
+findPlaces(ast, source, options);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-test('github: set-message-of-commit-fixes: no report after transform', (t) => {
-    t.noReportAfterTransform('set-message-of-commit-fixes');
-    t.end();
-});
+transform(ast, options);
+findPlaces(ast, options);
 ```
 
 ## remove-useless-type-check-declaration
@@ -2382,14 +2245,8 @@ Check it out in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/d9c697
 ### ❌ Example of incorrect code
 
 ```js
-const test = require('@putout/test')(__dirname, {
-    'remove-debugger': require('..'),
-});
-
-test('remove debugger: report', (t) => {
-    t.transform('debugger', {
-        'remove-debugger': require('..'),
-    });
+test('plugin-putout: convert-traverse-to-include: transform', (t) => {
+    t.report('traverse', 'x');
     t.end();
 });
 ```
@@ -2397,15 +2254,8 @@ test('remove debugger: report', (t) => {
 ### ✅ Example of correct code
 
 ```js
-const removeDebugger = require('..');
-const test = require('@putout/test')(__dirname, {
-    'remove-debugger': removeDebugger,
-});
-
-test('remove debugger: report', (t) => {
-    t.transform('debugger', {
-        'remove-debugger': removeDebugger,
-    });
+test('plugin-putout: convert-traverse-to-include: report', (t) => {
+    t.report('traverse', 'x');
     t.end();
 });
 ```
@@ -2415,22 +2265,13 @@ test('remove debugger: report', (t) => {
 ### ❌ Example of incorrect code
 
 ```js
-const test = createTest(__dirname, {
-    printer: 'putout',
-    plugins: [
-        ['remove-unchanged-zero-declarations', plugin],
-    ],
-});
+require('putout/lib/parse-options');
 ```
 
 ### ✅ Example of correct code
 
 ```js
-const test = createTest(__dirname, {
-    plugins: [
-        ['remove-unchanged-zero-declarations', plugin],
-    ],
-});
+require('putout/parse-options');
 ```
 
 ## shorten-path-get
