@@ -92,6 +92,9 @@
         "*.svelte": {
             "variables/remove-unused": "off"
         },
+        "*.vue": {
+            "variables/remove-unused": "off"
+        },
         "{Dockerfile*,*rc,*.{json,yml,yaml,toml}}": {
             "convert-quotes-to-backticks": "off",
             "remove-useless-escape": "off",

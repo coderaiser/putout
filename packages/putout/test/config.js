@@ -49,6 +49,18 @@ test('putout: config: match: svelte', (t) => {
     t.end();
 });
 
+test('putout: config: match: vue', (t) => {
+    const {match} = putoutConfig;
+    const result = match['*.vue'];
+    
+    const expected = {
+        'variables/remove-unused': 'off',
+    };
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
+
 test('putout: config: match: create-react-app: setupTests', (t) => {
     const {match} = putoutConfig;
     const result = match['setupTests.*'];
