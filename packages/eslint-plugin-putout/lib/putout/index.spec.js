@@ -4,6 +4,7 @@ import {RuleTester} from 'eslint';
 import {montag} from 'montag';
 import babel from '@babel/eslint-parser';
 import typescript from '@typescript-eslint/parser';
+import vueParser from 'vue-eslint-parser';
 import rule from './index.js';
 
 const __dirname = import.meta.dirname;
@@ -437,6 +438,101 @@ ruleTester.run('putout: async: ignore', rule, {
         output: '\n',
         errors: [{
             message: `'m' is defined but never used (variables/remove-unused)`,
+        }],
+    }],
+});
+
+const vueTester = new RuleTester({
+    languageOptions: {
+        parser: vueParser,
+        ecmaVersion: 2026,
+        sourceType: 'module',
+        parserOptions: {
+            parser: typescript,
+        },
+    },
+});
+
+vueTester.run('putout: vue', rule, {
+    valid: [{
+        filename: 'app.vue',
+        code: '<template><div/></template>',
+    }, {
+        filename: 'app.vue',
+        code: '<script setup lang="ts">\nconst bar = foo?.bar; log(bar);\n</script>\n',
+    }, {
+        filename: 'app.vue',
+        options: [{
+            rules: {
+                'variables/remove-unused': 'off',
+            },
+        }],
+        code: montag`
+            <script setup lang="ts">
+            import HelloWorld from './HelloWorld.vue';
+            </script>
+            
+            <template>
+              <HelloWorld/>
+            </template>
+        `,
+    }, {
+        filename: 'app.vue',
+        code: montag`
+            <script setup lang="ts">
+            const a = 1;
+            </script>
+            
+            <template>
+              <div :a="a"/>
+            </template>
+        `,
+    }],
+    invalid: [{
+        filename: 'app.vue',
+        code: `<script setup lang="ts">\ndebugger;\n</script>\n`,
+        output: '<script setup lang="ts">\n</script>\n',
+        errors: [{
+            line: 2,
+            column: 1,
+            message: `Avoid 'debugger' statement (remove-debugger)`,
+        }],
+    }, {
+        filename: 'app.vue',
+        code: `<script>debugger;</script>`,
+        output: `<script></script>`,
+        errors: [{
+            line: 1,
+            column: 9,
+            message: `Avoid 'debugger' statement (remove-debugger)`,
+        }],
+    }, {
+        filename: 'app.vue',
+        code: montag`
+            <script lang="ts">
+            export const a: number = 1;
+            </script>
+            
+            <script setup lang="ts">
+            debugger;
+            </script>
+            
+            <template><div/></template>
+        ` + '\n',
+        output: montag`
+            <script lang="ts">
+            export const a: number = 1;
+            </script>
+            
+            <script setup lang="ts">
+            </script>
+            
+            <template><div/></template>
+        ` + '\n',
+        errors: [{
+            line: 6,
+            column: 1,
+            message: `Avoid 'debugger' statement (remove-debugger)`,
         }],
     }],
 });
