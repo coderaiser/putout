@@ -71,3 +71,33 @@ test('plugin-try-catch: expand-args: no report after transform: declare-before-r
     });
     t.end();
 });
+
+test('plugin-try-catch: expand-args: no transform: other-argument', (t) => {
+    t.noTransform('other-argument');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no transform: call-argument', (t) => {
+    t.noTransform('call-argument');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no transform: member-argument', (t) => {
+    t.noTransform('member-argument');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no transform: unbound-param', (t) => {
+    t.noTransform('unbound-param');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no transform: extra-argument', (t) => {
+    t.noTransform('extra-argument');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no transform: pattern-param', (t) => {
+    t.noTransform('pattern-param');
+    t.end();
+});

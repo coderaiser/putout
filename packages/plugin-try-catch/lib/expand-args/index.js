@@ -1,9 +1,17 @@
 import {operator, types} from 'putout';
 
-const {traverseFast} = types;
+const {
+    isArrayExpression,
+    isIdentifier,
+    isLiteral,
+    isObjectExpression,
+    isObjectProperty,
+    traverseFast,
+} = types;
 
 const {
     remove,
+    getBinding,
     getBindingPath,
     extract,
     createTypeChecker,
@@ -23,6 +31,45 @@ const isSupportedCallee = createTypeChecker([
     '-: node.object -> CallExpression',
     '+: node.object.elements.0 -> !SpreadElement',
 ]);
+
+const isStatic = (node) => {
+    if (isLiteral(node) || isIdentifier(node))
+        return true;
+    
+    if (isArrayExpression(node))
+        return node.elements.every(isStatic);
+    
+    if (isObjectExpression(node))
+        return node.properties.every(isStaticProperty);
+    
+    return false;
+};
+
+const isStaticProperty = (node) => isObjectProperty(node) && !node.computed && isStatic(node.value);
+
+function isSameCall(path, {params, body}) {
+    const [, ...passed] = path.node.arguments;
+    
+    if (passed.length > params.length)
+        return false;
+    
+    if (!body.arguments.every(isStatic))
+        return false;
+    
+    return params.every((param, i) => {
+        if (!isIdentifier(param))
+            return false;
+        
+        const {name} = param;
+        
+        if (!passed.length)
+            return Boolean(getBinding(path, name));
+        
+        return isIdentifier(passed[i], {
+            name,
+        });
+    });
+}
 
 export const report = () => `Expand 'tryCatch()' arguments`;
 
@@ -48,6 +95,9 @@ export const match = () => ({
         const calleePath = bodyPath.get('callee');
         
         if (!isSupportedCallee(calleePath))
+            return false;
+        
+        if (!isSameCall(path, initPath.node))
             return false;
         
         const calleeName = extract(calleePath);
