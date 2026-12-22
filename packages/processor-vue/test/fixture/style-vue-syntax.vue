@@ -17,3 +17,9 @@ a {
     color: red;
 }
 </style>
+
+<style>
+.a ::v-deep .b {
+    color: red;
+}
+</style>

@@ -133,3 +133,33 @@ testPlaces('putout: processor: vue: compiler error: no location', async ({compar
         rule: 'parser (vue)',
     }]);
 });
+
+const testPlugin = createTest(import.meta.url, {
+    extension: 'vue',
+    processors: ['vue'],
+    plugins: ['vue'],
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style', async ({process}) => {
+    await process('v-deep');
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style: inline', async ({process}) => {
+    await process('v-deep-inline');
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style: css unsupported by happy-style', async ({process}) => {
+    await process('css-unsupported', ['remove-debugger']);
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style: css syntax error', async ({process}) => {
+    await process('css-broken', ['remove-debugger']);
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style: compiler error', async ({noProcess}) => {
+    await noProcess('v-deep-compiler-error');
+});
+
+testPlugin('putout: processor: vue: plugin-vue: style: untouched when script fixed', async ({process}) => {
+    await process('script-keeps-style', ['remove-debugger']);
+});

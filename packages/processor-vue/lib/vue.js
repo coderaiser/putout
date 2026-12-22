@@ -1,4 +1,11 @@
 import {lint as lintCSS} from '@putout/processor-css';
+import {convertCssToJs, convertJsToCss} from '@putout/operator-css';
+import {
+    __css,
+    fromJS,
+    toJS,
+} from '@putout/operator-json';
+import {tryCatch} from 'try-catch';
 
 const transformBlock = ({source, startLine, extension}) => ({
     source,
@@ -19,14 +26,19 @@ const isEmpty = ({content}) => !content.trim();
 const hasSrc = ({src}) => Boolean(src);
 const byOffset = (a, b) => a.start - b.start;
 const countLines = (a) => a.split('\n').length;
+const isSyntaxError = ({rule}) => rule.startsWith('CssSyntaxError');
 
-// a file with styles only is fine for a linter
+function cssToJS(css) {
+    return toJS(convertCssToJs(css), __css);
+}
+
 const isCompilerError = ({message}) => !message.startsWith('At least one <template> or <script>');
 
 const VUE_SYNTAX = [
     /^Unknown pseudo-class selector ":(deep|slotted|global)"/,
     /^Unknown pseudo-element selector "::v-(deep|slotted|global)"/,
     /^Unknown value ".*v-bind\(.*" for property/,
+    /^Invalid selector .*combinators are invalid after "::v-deep"/,
 ];
 
 const isNotVueSyntax = ({message}) => !VUE_SYNTAX.some((a) => a.test(message));
@@ -43,15 +55,16 @@ const toPlace = ({message, loc}) => ({
 export const files = ['*.vue'];
 
 export const branch = async (rawSource) => {
-    const blocks = await getScripts(rawSource);
+    const blocks = await getBlocks(rawSource);
     
     return blocks.map(transformBlock);
 };
 
 export const merge = async (rawSource, list) => {
-    const blocks = await getScripts(rawSource);
+    const blocks = await getBlocks(rawSource);
+    const codes = blocks.map((block, i) => printBlock(block, list[i]));
     
-    return replaceBlocks(rawSource, blocks, list);
+    return replaceBlocks(rawSource, blocks, codes);
 };
 
 export const lint = async (rawSource, {fix} = {}) => {
@@ -60,7 +73,6 @@ export const lint = async (rawSource, {fix} = {}) => {
         .filter(isCompilerError)
         .map(toPlace);
     
-    // don't touch a file which vue cannot compile
     if (compilerPlaces.length)
         return [rawSource, compilerPlaces];
     
@@ -115,11 +127,65 @@ async function getScripts(rawSource) {
         .sort(byOffset);
 }
 
+async function getBlocks(rawSource) {
+    const scripts = await getScripts(rawSource);
+    const styles = await getStylesAsJS(rawSource);
+    
+    return [...scripts, ...styles].sort(byOffset);
+}
+
+async function getStylesAsJS(rawSource) {
+    const {errors} = await parseSFC(rawSource);
+    
+    if (errors.some(isCompilerError))
+        return [];
+    
+    const blocks = await getStyles(rawSource);
+    const result = [];
+    
+    for (const block of blocks) {
+        const [, places] = await lintCSS(block.source, {
+            fix: false,
+        });
+        
+        if (places.some(isSyntaxError))
+            continue;
+        
+        const [error, source] = tryCatch(cssToJS, block.source);
+        
+        if (error)
+            continue;
+        
+        result.push({
+            ...block,
+            css: block.source,
+            source,
+            extension: 'css',
+        });
+    }
+    
+    return result;
+}
+
+function printBlock({source, css}, code) {
+    if (!css)
+        return code;
+    
+    if (code === source)
+        return css;
+    
+    const printed = convertJsToCss(fromJS(code, __css));
+    
+    if (css.endsWith('\n'))
+        return printed;
+    
+    return printed.trimEnd();
+}
+
 async function getStyles(rawSource) {
     const {descriptor} = await parseSFC(rawSource);
     
-    return descriptor
-        .styles
+    return descriptor.styles
         .filter(isSupported(CSS_LANGS, 'css'))
         .map(createBlock);
 }

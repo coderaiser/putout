@@ -21,8 +21,11 @@
     "coverage": "madrun coverage"
   },
   "dependencies": {
+    "@putout/operator-css": "^1.0.1",
+    "@putout/operator-json": "^3.10.0",
     "@putout/processor-css": "^13.0.0",
-    "@vue/compiler-sfc": "^3.5.48"
+    "@vue/compiler-sfc": "^3.5.48",
+    "try-catch": "^4.0.0"
   },
   "keywords": [
     "putout",
@@ -36,7 +39,8 @@
     "madrun": "^13.0.0",
     "nodemon": "^3.0.1",
     "putout": "*",
-    "superc8": "^12.0.0"
+    "superc8": "^12.0.0",
+    "@putout/plugin-vue": "*"
   },
   "peerDependencies": {
     "putout": ">=42"
