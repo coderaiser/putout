@@ -1,0 +1,3 @@
+const stream = {
+    destroyed: true,
+};

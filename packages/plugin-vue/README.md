@@ -18,6 +18,7 @@ npm i @putout/plugin-vue -D
 - ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
 - ✅ [convert-transition-classes](#convert-transition-classes);
 - ✅ [remove-compiler-imports](#remove-compiler-imports);
+- ✅ [rename-destroy-hooks](#rename-destroy-hooks);
 
 ## Config
 
@@ -184,6 +185,32 @@ import {ref} from 'vue';
 
 defineProps();
 ref();
+```
+
+## rename-destroy-hooks
+
+> In **Vue 3.0** `beforeDestroy` and `destroyed` are renamed to `beforeUnmount` and `unmounted`.
+>
+> (c) [Breaking Changes](https://v3-migration.vuejs.org/breaking-changes/)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/bee72b54991def1714639a440e55290a/08201c9056c1c433fd3fdf5a4dc4a4dd93a03b10).
+
+### ❌ Example of incorrect code
+
+```js
+export default {
+    beforeDestroy() {},
+    destroyed() {},
+};
+```
+
+### ✅ Example of correct code
+
+```js
+export default {
+    beforeUnmount() {},
+    unmounted() {},
+};
 ```
 
 ## License

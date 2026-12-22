@@ -1,0 +1,5 @@
+export default {
+    beforeDestroy() {
+        stop();
+    },
+};

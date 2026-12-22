@@ -31,3 +31,8 @@ test('plugin-vue: transform: remove-compiler-imports', (t) => {
     t.transform('remove-compiler-imports');
     t.end();
 });
+
+test('plugin-vue: transform: rename-destroy-hooks', (t) => {
+    t.transform('rename-destroy-hooks');
+    t.end();
+});

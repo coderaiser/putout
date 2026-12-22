@@ -1,0 +1,3 @@
+register({
+    destroyed: true,
+});
