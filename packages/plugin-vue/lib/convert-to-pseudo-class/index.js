@@ -79,14 +79,25 @@ export const fix = ({path, argument, rest, to}) => {
     const inner = argument || call('selector', [
         arrayExpression(rest),
     ]);
-    const pseudoClass = call('pseudoClassSelector', [stringLiteral(to), inner]);
+    
+    const pseudoClass = call('pseudoClassSelector', [
+        stringLiteral(to),
+        inner,
+    ]);
     
     if (argument)
         return replaceWith(path, pseudoClass);
     
     const index = elements.indexOf(path.node);
     const previous = elements[index - 1];
-    const space = previous && !isSpace(previous) ? [call('combinator', [stringLiteral(' ')])] : [];
+    
+    const space = previous && !isSpace(previous)
+        ? [
+            call('combinator', [
+                stringLiteral(' '),
+            ]),
+        ]
+        : [];
     
     elements.splice(index, Infinity, ...space, pseudoClass);
 };

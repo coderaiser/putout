@@ -7,6 +7,8 @@ import {
 } from '@putout/operator-json';
 import {tryCatch} from 'try-catch';
 
+const isTestable = (message) => (a) => a.test(message);
+
 const transformBlock = ({source, startLine, extension}) => ({
     source,
     startLine,
@@ -41,7 +43,7 @@ const VUE_SYNTAX = [
     /^Invalid selector .*combinators are invalid after "::v-deep"/,
 ];
 
-const isNotVueSyntax = ({message}) => !VUE_SYNTAX.some((a) => a.test(message));
+const isNotVueSyntax = ({message}) => !VUE_SYNTAX.some(isTestable(message));
 
 const toPlace = ({message, loc}) => ({
     message,
