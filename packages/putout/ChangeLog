@@ -1,3 +1,26 @@
+2026.12.22, v42.29.0
+
+fix:
+- c2690f270 plugin-try-catch: expand-args: keep arguments and evaluation order
+- ee5679e27 processor-vue: keep CSS places on fix, report compiler errors, allow vue CSS syntax
+- 1f370d3de @putout/plugin-types: apply-number: use Number(Boolean())
+- fb206b770 @putout/plugin-tape: add-t-end: report
+
+feature:
+- f78770cbc @putout/plugin-vue
+- 5d5a0322e processor-vue: lint styles with plugins
+- 2756a1216 @putout/processor-vue: add
+- d47b2428e eslint-plugin-putout: vue
+- b2453bc43 putout: config: vue: remove-unused-variables: turn off
+- cadf2bddd @putout/eslint-config: globalReturn: add glob
+- d89690bf6 @putout/plugin-pyproject: get-value: add
+- d3a36e7a1 @putout/plugin-putout: apply-compare-any: add
+- ff749cb03 @putout/plugin-putout: apply-number-to-boolean-literal: add
+- bc02b23e6 @putout/processor-toml: merge: minimal diff with toml.patch
+- 3ba6d3e75 @putout/plugin-pyproject: add
+- b55e4051c @putout/test: processor: process, noProcess: options as second argument
+- 5c186cf76 @putout/plugin-tape: remove-{skip,only}: report: Remove -> Avoid
+
 2026.12.16, v42.28.2
 
 fix:
