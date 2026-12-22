@@ -10,7 +10,6 @@ import process from './modules/process.js';
 import path from './modules/path.js';
 import fsPromises from './modules/fs-promises.js';
 import fs from './modules/fs.js';
-import globals from './modules/globals.js';
 import events from './modules/events.js';
 import timers from './modules/timers.js';
 
@@ -19,7 +18,6 @@ export const declare = () => ({
     ...events,
     ...fs,
     ...fsPromises,
-    ...globals,
     ...path,
     ...process,
     ...module,

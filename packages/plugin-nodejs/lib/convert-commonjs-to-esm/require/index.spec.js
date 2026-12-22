@@ -202,6 +202,11 @@ test('plugin-convert-commonjs-to-esm: require: transform: exports', (t) => {
     t.end();
 });
 
+test('plugin-convert-commonjs-to-esm: require: transform: css', (t) => {
+    t.transform('css');
+    t.end();
+});
+
 test('plugin-convert-commonjs-to-esm: require: no report: export-require-references', (t) => {
     t.noReport('export-require-references');
     t.end();

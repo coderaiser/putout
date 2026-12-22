@@ -110,3 +110,10 @@ test('plugin-convert-esm-to-commonjs: transform: declare', (t) => {
     });
     t.end();
 });
+
+test('plugin-convert-esm-to-commonjs: transform: declare-require', (t) => {
+    t.transform('declare-require', {
+        'nodejs/declare': nodejsDeclare,
+    });
+    t.end();
+});

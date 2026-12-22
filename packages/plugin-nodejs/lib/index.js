@@ -42,6 +42,9 @@ export const rules = {
     'apply-privately-required-file': ['off', applyPrivatelyRequiredFile],
     'convert-esm-to-commonjs': ['off', convertEsmToCommonjs],
     'convert-commonjs-to-esm/exports': ['off', convertCommonjsToEsm.rules.exports],
+    'convert-commonjs-to-esm/declare-filename': ['off', convertCommonjsToEsm.rules['declare-filename']],
+    'convert-commonjs-to-esm/declare-dirname': ['off', convertCommonjsToEsm.rules['declare-dirname']],
+    'convert-commonjs-to-esm/declare-require': ['off', convertCommonjsToEsm.rules['declare-require']],
     'convert-commonjs-to-esm/require': ['off', convertCommonjsToEsm.rules.require],
     
     'cjs-file': ['off', cjsFile],

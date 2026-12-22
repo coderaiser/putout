@@ -499,24 +499,70 @@ module.exports = () => {};
 export default () => {};
 ```
 
-## convert-commonjs-to-esm/commons
+## convert-commonjs-to-esm/declare-filename
+
+Declare `__filename` in `ESM`, disabled by default.
 
 ### ❌ Example of incorrect code
 
 ```js
-const {readFile} = require('fs/promises');
+import a from 'a';
 
-await readFile(__filename);
+console.log(__filename);
 ```
 
 ### ✅ Example of correct code
 
 ```js
-import {readFile} from 'fs/promises';
-import {fileURLToPath} from 'url';
+import a from 'a';
 
-const __filename = fileURLToPath(import.meta.url);
-await readFile(__filename);
+const __filename = import.meta.filename;
+
+console.log(__filename);
+```
+
+## convert-commonjs-to-esm/declare-dirname
+
+Declare `__dirname` in `ESM`, disabled by default.
+
+### ❌ Example of incorrect code
+
+```js
+import a from 'a';
+
+console.log(__dirname);
+```
+
+### ✅ Example of correct code
+
+```js
+import a from 'a';
+
+const __dirname = import.meta.dirname;
+
+console.log(__dirname);
+```
+
+## convert-commonjs-to-esm/declare-require
+
+Declare `require` in `ESM` for calls with a dynamic argument, disabled by default.
+
+### ❌ Example of incorrect code
+
+```js
+import a from 'a';
+
+require(name);
+```
+
+### ✅ Example of correct code
+
+```js
+import a from 'a';
+
+const require = createRequire(import.meta.url);
+
+require(name);
 ```
 
 ## declare
