@@ -37,7 +37,7 @@ When you need to setup tests coverage check on ending of tests just use:
 
 ```js
 import {callWhenTestsEnds} from 'supertape';
-import {whenTestsEnds} from '@putout/printer/type-checker/when-tests-ends';
+import {whenTestsEnds} from '@putout/type-checker/when-tests-ends';
 
 callWhenTestsEnds('PUTOUT_INSTRUMENT', whenTestsEnds);
 ```

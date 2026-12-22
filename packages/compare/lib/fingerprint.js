@@ -1,5 +1,6 @@
 import {template} from '@putout/engine-parser';
 import {types} from '@putout/babel';
+import {createTypeChecker} from '@putout/type-checker';
 
 const isUndefined = (a) => typeof a === 'undefined';
 const isString = (a) => typeof a === 'string';
@@ -11,6 +12,11 @@ const isObject = (a) => a && typeof a === 'object';
 const hasMarker = (a) => isString(a) && a.includes('__');
 
 const MAX_DEPTH = 4;
+
+const isSingleDeclaration = createTypeChecker([
+    ['-: key', '!=', 'declarations'],
+    ['+: value.length', '=', 1],
+]);
 
 const isPlain = (node) => {
     if (!node.type || isBlockStatement(node))
@@ -24,7 +30,7 @@ const isPlain = (node) => {
 };
 
 const unwrap = (key, value) => {
-    if (isSingleDeclaration(key, value))
+    if (isSingleDeclaration({key, value}))
         return [[key, 0], value[0]];
     
     return [[key], value];
@@ -117,13 +123,4 @@ export const matchFingerprint = (node, templateNode, ignore) => {
     const freshLeaves = getLeaves(templateNode, ignore);
     
     return !findMismatch(node, freshLeaves);
-};
-
-const isSingleDeclaration = (key, value) => {
-    if (key !== 'declarations')
-        return false;
-    
-    const {length} = value;
-    
-    return length === 1;
 };

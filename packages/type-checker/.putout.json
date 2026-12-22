@@ -1,0 +1,16 @@
+{
+    "rules": {
+        "madrun/insert-test-dts": "on",
+        "coverage/add-to-exclude": ["on", {
+            "list": ["**/*.ts"]
+        }]
+    },
+    "match": {
+        "type-checker.spec.js": {
+            "type-checker": "off"
+        },
+        "*.ts": {
+            "esm": "off"
+        }
+    }
+}

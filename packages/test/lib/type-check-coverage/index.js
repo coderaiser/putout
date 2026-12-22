@@ -1,7 +1,7 @@
 import {pathToFileURL} from 'node:url';
 import {cwd as _cwd} from 'node:process';
-import {whenTestsEnds as _whenTestsEnds} from '@putout/printer/type-checker/when-tests-ends';
-import {getCoverage as _getCoverage} from '@putout/printer/type-checker/instrument';
+import {whenTestsEnds as _whenTestsEnds} from '@putout/type-checker/when-tests-ends';
+import {getCoverage as _getCoverage} from '@putout/type-checker/instrument';
 
 export const createGetCoverage = (overrides = {}) => {
     const {

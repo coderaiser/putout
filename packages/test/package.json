@@ -45,6 +45,7 @@
     "@putout/operator-filesystem": "^11.0.0",
     "@putout/operator-json": "^3.1.0",
     "@putout/plugin-filesystem": "*",
+    "@putout/type-checker": "^1.0.0",
     "currify": "^4.0.0",
     "montag": "^2.0.0",
     "supertape": "^13.0.0",
@@ -52,8 +53,7 @@
     "try-to-catch": "^4.0.0"
   },
   "peerDependencies": {
-    "putout": "*",
-    "@putout/printer": "*"
+    "putout": "*"
   },
   "keywords": [
     "putout",

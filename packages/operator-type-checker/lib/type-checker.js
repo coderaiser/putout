@@ -1,4 +1,4 @@
-import {createTypeChecker as _createTypeChecker} from '@putout/printer/type-checker';
+import {createTypeChecker as _createTypeChecker} from '@putout/type-checker';
 
 const typeOptions = {
     instrumentName: 'PUTOUT_INSTRUMENT',

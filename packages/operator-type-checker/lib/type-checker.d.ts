@@ -1,2 +1,2 @@
-export * from '@putout/printer/type-checker';
+export * from '@putout/type-checker';
 
