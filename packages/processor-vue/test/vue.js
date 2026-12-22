@@ -75,3 +75,61 @@ test('putout: processor: vue: style: fix', async ({process}) => {
 test('putout: processor: vue: style: style-scss', async ({comparePlaces}) => {
     await comparePlaces('style-scss', []);
 });
+
+const testFix = createTest(import.meta.url, {
+    extension: 'vue',
+    processors: ['vue'],
+    fix: true,
+});
+
+testFix('putout: processor: vue: style: fix: keeps unfixable places', async ({comparePlaces}) => {
+    await comparePlaces('style-unfixable', [{
+        message: 'Unknown value "wrong" for property "color"',
+        position: {
+            column: 12,
+            line: 5,
+        },
+        rule: 'declaration-property-value-no-unknown (stylelint)',
+    }]);
+});
+
+testFix('putout: processor: vue: style: fix: syntax error', async ({comparePlaces}) => {
+    await comparePlaces('style-broken', [{
+        message: 'Unclosed block',
+        position: {
+            column: 1,
+            line: 4,
+        },
+        rule: 'CssSyntaxError (stylelint)',
+    }]);
+});
+
+test('putout: processor: vue: style: style-vue-syntax', async ({comparePlaces}) => {
+    await comparePlaces('style-vue-syntax', []);
+});
+
+testPlaces('putout: processor: vue: compiler error', async ({comparePlaces}) => {
+    await comparePlaces('duplicate-script-setup', [{
+        message: 'Single file component can contain only one <script setup> element',
+        position: {
+            column: 1,
+            line: 4,
+        },
+        rule: 'parser (vue)',
+    }]);
+});
+
+test('putout: processor: vue: compiler error: no fix', async ({noProcess}) => {
+    await noProcess('duplicate-script-setup', ['remove-debugger']);
+});
+
+testPlaces('putout: processor: vue: compiler error: no location', async ({comparePlaces}) => {
+    await comparePlaces('script-setup-src', [{
+        message: '<script setup> cannot use the "src" attribute because its syntax will be ambiguous outside of the component.',
+        position: {
+            column: 1,
+            line: 1,
+        },
+        rule: 'parser (vue)',
+    }]);
+});

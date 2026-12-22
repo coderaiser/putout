@@ -8,7 +8,9 @@
 - ✅ `<script>` and `<script setup>` are linted as `js`, `jsx`, `ts` or `tsx`, according to `lang`;
 - ✅ `<style>` is linted with [`@putout/processor-css`](https://github.com/coderaiser/putout/tree/master/packages/processor-css), `lang="scss"`, `less` and others are skipped;
 - ✅ blocks with `src` and empty blocks are skipped;
-- ✅ `<template>` is never changed.
+- ✅ `<template>` is never changed;
+- ✅ `v-bind()`, `:deep()`, `:slotted()`, `:global()` in `<style>` are not reported;
+- ✅ compiler errors are reported as `parser (vue)`, such file is not fixed.
 
 ## Install
 
