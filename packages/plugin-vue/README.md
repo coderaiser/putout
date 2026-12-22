@@ -13,7 +13,7 @@ npm i @putout/plugin-vue -D
 
 ## Rules
 
-- ✅ [convert-v-deep-to-deep](#convert-v-deep-to-deep);
+- ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
 
 ## Config
 
@@ -24,13 +24,13 @@ npm i @putout/plugin-vue -D
 }
 ```
 
-## convert-v-deep-to-deep
+## convert-to-pseudo-class
 
-> The `::v-deep` combinator is deprecated in Vue 3, use `:deep()` instead.
+> The `::v-deep` combinator, `>>>` and `/deep/` are deprecated in **Vue 3.0**, `:slotted()` and `:global()` replace `::v-slotted()` and `::v-global()`.
 >
-> (c) [RFC 0023: Scoped Styles Changes](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0023-scoped-styles-changes.md).
+> (c) [RFC 0023: Scoped Styles Changes](https://github.com/vuejs/rfcs/blob/master/active-rfcs/0023-scoped-styles-changes.md)
 
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/bff00f45dd9470d521191d5d93bf07ea/5a39316996e9fe2061ccd23aa145c80dbaa58417).
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/50bd7d03374d94ca88cc19e61ff0eba5/e935f7ed5a13001ca0f003f043f7e805378e3f25).
 
 ### ❌ Example of incorrect code
 
@@ -39,7 +39,15 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/bff00f45dd
     margin: 0;
 }
 
-::v-deep(.c) {
+.c >>> .d {
+    margin: 0;
+}
+
+::v-slotted(.e) {
+    margin: 0;
+}
+
+::v-global(.f) {
     margin: 0;
 }
 ```
@@ -51,7 +59,15 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/bff00f45dd
     margin: 0;
 }
 
-:deep(.c) {
+.c :deep(.d) {
+    margin: 0;
+}
+
+:slotted(.e) {
+    margin: 0;
+}
+
+:global(.f) {
     margin: 0;
 }
 ```
@@ -59,4 +75,3 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/bff00f45dd
 ## License
 
 MIT
-

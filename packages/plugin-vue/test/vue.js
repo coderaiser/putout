@@ -7,7 +7,7 @@ const test = createTest(import.meta.url, {
     ],
 });
 
-test('plugin-vue: transform: convert-v-deep-to-deep', (t) => {
-    t.transform('convert-v-deep-to-deep');
+test('plugin-vue: transform: convert-to-pseudo-class', (t) => {
+    t.transform('convert-to-pseudo-class');
     t.end();
 });
