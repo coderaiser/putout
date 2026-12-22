@@ -26,3 +26,8 @@ test('plugin-vue: transform: convert-transition-classes', (t) => {
     t.transform('convert-transition-classes');
     t.end();
 });
+
+test('plugin-vue: transform: remove-compiler-imports', (t) => {
+    t.transform('remove-compiler-imports');
+    t.end();
+});

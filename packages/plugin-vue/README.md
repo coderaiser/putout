@@ -17,6 +17,7 @@ npm i @putout/plugin-vue -D
 - ✅ [convert-set](#convert-set);
 - ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
 - ✅ [convert-transition-classes](#convert-transition-classes);
+- ✅ [remove-compiler-imports](#remove-compiler-imports);
 
 ## Config
 
@@ -157,6 +158,32 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/97d5f28774
 .v-leave-from {
     opacity: 1;
 }
+```
+
+## remove-compiler-imports
+
+> Since **Vue 3.2** compiler macros do not need to be imported, the compiler warns about such import.
+>
+> (c) [`<script setup>`](https://vuejs.org/api/sfc-script-setup.html)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/96e8e676b43f2f3e6b5169de74355f9d/76a6d2ece65789431311c198910b9cce0e8c83a2).
+
+### ❌ Example of incorrect code
+
+```js
+import {ref, defineProps} from 'vue';
+
+defineProps();
+ref();
+```
+
+### ✅ Example of correct code
+
+```js
+import {ref} from 'vue';
+
+defineProps();
+ref();
 ```
 
 ## License
