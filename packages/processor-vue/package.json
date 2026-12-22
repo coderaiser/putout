@@ -1,6 +1,6 @@
 {
   "name": "@putout/processor-vue",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
   "description": "🐊Putout processor adds ability to lint js, ts and css code of vue files",
