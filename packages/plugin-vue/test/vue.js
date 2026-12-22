@@ -11,3 +11,8 @@ test('plugin-vue: transform: convert-to-pseudo-class', (t) => {
     t.transform('convert-to-pseudo-class');
     t.end();
 });
+
+test('plugin-vue: transform: apply-define-async-component', (t) => {
+    t.transform('apply-define-async-component');
+    t.end();
+});

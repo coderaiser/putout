@@ -13,6 +13,7 @@ npm i @putout/plugin-vue -D
 
 ## Rules
 
+- ✅ [apply-define-async-component](#apply-define-async-component);
 - ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
 
 ## Config
@@ -22,6 +23,36 @@ npm i @putout/plugin-vue -D
     "processors": ["vue"],
     "plugins": ["vue"]
 }
+```
+
+## apply-define-async-component
+
+> Since **Vue 3.0** async components should be wrapped in `defineAsyncComponent()`.
+>
+> (c) [Async Components](https://v3-migration.vuejs.org/breaking-changes/async-components.html)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/6a15ea2f5fb3d8187416ff35e5e42757/1be3c0b20859a9199b6f7906b6f9457c90d65984).
+
+### ❌ Example of incorrect code
+
+```js
+export default {
+    components: {
+        Modal: () => import('./modal.vue'),
+    },
+};
+```
+
+### ✅ Example of correct code
+
+```js
+import {defineAsyncComponent} from 'vue';
+
+export default {
+    components: {
+        Modal: defineAsyncComponent(() => import('./modal.vue')),
+    },
+};
 ```
 
 ## convert-to-pseudo-class
