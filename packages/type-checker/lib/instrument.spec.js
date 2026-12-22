@@ -2,6 +2,10 @@ import {test, stub} from 'supertape';
 import {createTypeChecker} from './type-checker.js';
 import {getCoverage, instrument} from './instrument.js';
 
+const createError = (file) => () => ({
+    stack: `Error\n    at ${file}:1:1`,
+});
+
 test('@putout/type-checker: instrument: getCoverage', (t) => {
     const hasFnBody = ({node}) => node.body.body.length;
     const isInsideExportDefaultWithBody = createTypeChecker([
@@ -38,6 +42,8 @@ test('@putout/type-checker: instrument', (t) => {
         env: {
             TYPE_CHECK: '1',
         },
+        stackIndex: 1,
+        createError: createError('file:///app/lib/heading.js'),
     });
     
     const path = {};
@@ -103,5 +109,37 @@ test('@putout/type-checker: instrument: stackIndex: point to the caller of wrapp
     wrapper(4);
     
     t.equal(coverage.size, 2);
+    t.end();
+});
+
+test('@putout/type-checker: instrument: skips checkers of dependencies', (t) => {
+    const coverage = new Map();
+    
+    instrument([], () => [], {
+        env: {
+            TYPE_CHECK: '1',
+        },
+        coverage,
+        stackIndex: 1,
+        createError: createError('file:///app/node_modules/happy-mark/lib/heading.js'),
+    });
+    
+    t.equal(coverage.size, 0);
+    t.end();
+});
+
+test('@putout/type-checker: instrument: skips checkers of dependencies on windows', (t) => {
+    const coverage = new Map();
+    
+    instrument([], () => [], {
+        env: {
+            TYPE_CHECK: '1',
+        },
+        coverage,
+        stackIndex: 1,
+        createError: createError('C:\\app\\node_modules\\happy-mark\\lib\\heading.js'),
+    });
+    
+    t.equal(coverage.size, 0);
     t.end();
 });
