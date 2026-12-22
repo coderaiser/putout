@@ -21,3 +21,8 @@ test('plugin-vue: transform: convert-set', (t) => {
     t.transform('convert-set');
     t.end();
 });
+
+test('plugin-vue: transform: convert-transition-classes', (t) => {
+    t.transform('convert-transition-classes');
+    t.end();
+});

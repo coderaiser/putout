@@ -1,11 +1,13 @@
 import * as applyDefineAsyncComponent from './apply-define-async-component/index.js';
 import * as convertSet from './convert-set/index.js';
 import * as convertToPseudoClass from './convert-to-pseudo-class/index.js';
+import * as convertTransitionClasses from './convert-transition-classes/index.js';
 import * as declare from './declare/index.js';
 
 export const rules = {
     'apply-define-async-component': applyDefineAsyncComponent,
     'convert-set': convertSet,
     'convert-to-pseudo-class': convertToPseudoClass,
+    'convert-transition-classes': convertTransitionClasses,
     declare,
 };

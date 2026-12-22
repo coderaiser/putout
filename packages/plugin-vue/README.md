@@ -16,6 +16,7 @@ npm i @putout/plugin-vue -D
 - ✅ [apply-define-async-component](#apply-define-async-component);
 - ✅ [convert-set](#convert-set);
 - ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
+- ✅ [convert-transition-classes](#convert-transition-classes);
 
 ## Config
 
@@ -123,6 +124,38 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/50bd7d0337
 
 :global(.f) {
     margin: 0;
+}
+```
+
+## convert-transition-classes
+
+> Since **Vue 3.0** transition classes `v-enter` and `v-leave` are renamed to `v-enter-from` and `v-leave-from`.
+>
+> (c) [Transition Class Change](https://v3-migration.vuejs.org/breaking-changes/transition.html)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/97d5f287743bde97e69baa589ca5e887/3e81b55459a1c7f854ee570b5a9034f5d24954e2).
+
+### ❌ Example of incorrect code
+
+```css
+.v-enter {
+    opacity: 0;
+}
+
+.v-leave {
+    opacity: 1;
+}
+```
+
+### ✅ Example of correct code
+
+```css
+.v-enter-from {
+    opacity: 0;
+}
+
+.v-leave-from {
+    opacity: 1;
 }
 ```
 
