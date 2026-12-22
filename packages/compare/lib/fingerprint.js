@@ -12,6 +12,14 @@ const hasMarker = (a) => isString(a) && a.includes('__');
 const MAX_DEPTH = 4;
 
 const isNode = (a) => isString(a.type);
+const isSingleDeclarator = (key, value) => {
+    if (key !== 'declarations')
+        return false;
+    
+    const {length} = value;
+    
+    return length === 1;
+};
 
 const isPlain = (node) => {
     if (!isNode(node) || node.type === 'BlockStatement')
@@ -24,8 +32,8 @@ const isPlain = (node) => {
     return true;
 };
 
-const collect = (node, ignore, path, leaves) => {
-    if (path.length === MAX_DEPTH)
+const collect = (node, ignore, path, leaves, depth = 0) => {
+    if (depth === MAX_DEPTH)
         return leaves;
     
     for (const key of keys(node)) {
@@ -34,12 +42,16 @@ const collect = (node, ignore, path, leaves) => {
         
         const value = extractExpression(node[key]);
         
-        if (isArray(value))
+        if (isArray(value)) {
+            if (isSingleDeclarator(key, value) && isPlain(value[0]))
+                collect(value[0], ignore, [...path, key, 0], leaves, depth);
+            
             continue;
+        }
         
         if (isObject(value)) {
             if (isPlain(value))
-                collect(value, ignore, [...path, key], leaves);
+                collect(value, ignore, [...path, key], leaves, depth + 1);
             
             continue;
         }

@@ -113,3 +113,24 @@ test('compare: fingerprint: changed template', (t) => {
     t.ok(result);
     t.end();
 });
+
+test('compare: fingerprint: declarator: different init', (t) => {
+    const result = matchFingerprint(ast.fresh('const a = 1'), ast('const __a = require(__b)'), ignore);
+    
+    t.notOk(result);
+    t.end();
+});
+
+test('compare: fingerprint: declarator: different callee', (t) => {
+    const result = matchFingerprint(ast.fresh('const a = load("b")'), ast('const __a = require(__b)'), ignore);
+    
+    t.notOk(result);
+    t.end();
+});
+
+test('compare: fingerprint: declarator: same', (t) => {
+    const result = matchFingerprint(ast.fresh('const a = require("b")'), ast('const __a = require(__b)'), ignore);
+    
+    t.ok(result);
+    t.end();
+});
