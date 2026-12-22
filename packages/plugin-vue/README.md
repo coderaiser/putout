@@ -14,6 +14,7 @@ npm i @putout/plugin-vue -D
 ## Rules
 
 - ✅ [apply-define-async-component](#apply-define-async-component);
+- ✅ [convert-set](#convert-set);
 - ✅ [convert-to-pseudo-class](#convert-to-pseudo-class);
 
 ## Config
@@ -53,6 +54,28 @@ export default {
         Modal: defineAsyncComponent(() => import('./modal.vue')),
     },
 };
+```
+
+## convert-set
+
+> `Vue.set()` and `this.$set()` are removed in **Vue 3.0**, reactivity works with plain assignment.
+>
+> (c) [Removed APIs](https://v3-migration.vuejs.org/breaking-changes/)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/88956d8b5e45c96d6736528c9561195d/4604bd3159a86832de2ebb392bdc10632907464b).
+
+### ❌ Example of incorrect code
+
+```js
+Vue.set(state.list, index, value);
+this.$set(this.user, 'name', name);
+```
+
+### ✅ Example of correct code
+
+```js
+state.list[index] = value;
+this.user.name = name;
 ```
 
 ## convert-to-pseudo-class

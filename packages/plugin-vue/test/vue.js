@@ -16,3 +16,8 @@ test('plugin-vue: transform: apply-define-async-component', (t) => {
     t.transform('apply-define-async-component');
     t.end();
 });
+
+test('plugin-vue: transform: convert-set', (t) => {
+    t.transform('convert-set');
+    t.end();
+});
