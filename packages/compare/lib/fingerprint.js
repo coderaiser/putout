@@ -1,28 +1,19 @@
 import {template} from '@putout/engine-parser';
+import {types} from '@putout/babel';
 
 const isUndefined = (a) => typeof a === 'undefined';
 const isString = (a) => typeof a === 'string';
 const {extractExpression} = template;
 const {keys} = Object;
-const {isArray} = Array;
+const {isBlockStatement} = types;
 
 const isObject = (a) => a && typeof a === 'object';
 const hasMarker = (a) => isString(a) && a.includes('__');
 
 const MAX_DEPTH = 4;
 
-const isNode = (a) => isString(a.type);
-const isSingleDeclarator = (key, value) => {
-    if (key !== 'declarations')
-        return false;
-    
-    const {length} = value;
-    
-    return length === 1;
-};
-
 const isPlain = (node) => {
-    if (!isNode(node) || node.type === 'BlockStatement')
+    if (!node.type || isBlockStatement(node))
         return false;
     
     for (const key of keys(node))
@@ -32,34 +23,46 @@ const isPlain = (node) => {
     return true;
 };
 
-const collect = (node, ignore, path, leaves, depth = 0) => {
-    if (depth === MAX_DEPTH)
-        return leaves;
+const unwrap = (key, value) => {
+    if (isSingleDeclaration(key, value))
+        return [[key, 0], value[0]];
     
-    for (const key of keys(node)) {
-        if (ignore.has(key))
-            continue;
-        
-        const value = extractExpression(node[key]);
-        
-        if (isArray(value)) {
-            if (isSingleDeclarator(key, value) && isPlain(value[0]))
-                collect(value[0], ignore, [...path, key, 0], leaves, depth);
+    return [[key], value];
+};
+
+const collect = (templateNode, ignore) => {
+    const leaves = [];
+    const queue = [
+        [
+            templateNode,
+            [],
+            1,
+        ],
+    ];
+    
+    for (const [node, path, depth] of queue) {
+        for (const key of keys(node)) {
+            if (ignore.has(key))
+                continue;
             
-            continue;
-        }
-        
-        if (isObject(value)) {
-            if (isPlain(value))
-                collect(value, ignore, [...path, key], leaves, depth + 1);
+            const currentNode = node[key];
+            const [steps, value] = unwrap(key, extractExpression(currentNode));
             
-            continue;
+            const next = [
+                ...path,
+                ...steps,
+            ];
+            
+            if (!isObject(value)) {
+                if (!isUndefined(value) && !hasMarker(value))
+                    leaves.push([next, value]);
+                
+                continue;
+            }
+            
+            if (depth < MAX_DEPTH && isPlain(value))
+                queue.push([value, next, depth + 1]);
         }
-        
-        if (isUndefined(value) || hasMarker(value))
-            continue;
-        
-        leaves.push([[...path, key], value]);
     }
     
     return leaves;
@@ -70,7 +73,9 @@ const get = (current, path) => {
         if (!isObject(current))
             return;
         
-        current = extractExpression(current[key]);
+        const currentNode = current[key];
+        
+        current = extractExpression(currentNode);
     }
     
     return current;
@@ -82,13 +87,13 @@ const findMismatch = (node, leaves) => leaves.find(hasMismatch(node));
 const cache = new WeakMap();
 
 const getLeaves = (templateNode, ignore) => {
-    if (!isNode(templateNode))
+    if (!templateNode.type)
         return [];
     
     if (cache.has(templateNode))
         return cache.get(templateNode);
     
-    const leaves = collect(templateNode, ignore, [], []);
+    const leaves = collect(templateNode, ignore);
     
     cache.set(templateNode, leaves);
     
@@ -112,4 +117,13 @@ export const matchFingerprint = (node, templateNode, ignore) => {
     const freshLeaves = getLeaves(templateNode, ignore);
     
     return !findMismatch(node, freshLeaves);
+};
+
+const isSingleDeclaration = (key, value) => {
+    if (key !== 'declarations')
+        return false;
+    
+    const {length} = value;
+    
+    return length === 1;
 };
