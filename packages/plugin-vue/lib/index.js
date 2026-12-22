@@ -5,6 +5,7 @@ import * as convertTransitionClasses from './convert-transition-classes/index.js
 import * as declare from './declare/index.js';
 import * as removeCompilerImports from './remove-compiler-imports/index.js';
 import * as renameDestroyHooks from './rename-destroy-hooks/index.js';
+import * as renameScopedSlots from './rename-scoped-slots/index.js';
 
 export const rules = {
     'apply-define-async-component': applyDefineAsyncComponent,
@@ -14,4 +15,5 @@ export const rules = {
     declare,
     'remove-compiler-imports': removeCompilerImports,
     'rename-destroy-hooks': renameDestroyHooks,
+    'rename-scoped-slots': renameScopedSlots,
 };

@@ -36,3 +36,8 @@ test('plugin-vue: transform: rename-destroy-hooks', (t) => {
     t.transform('rename-destroy-hooks');
     t.end();
 });
+
+test('plugin-vue: transform: rename-scoped-slots', (t) => {
+    t.transform('rename-scoped-slots');
+    t.end();
+});

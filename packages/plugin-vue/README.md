@@ -19,6 +19,7 @@ npm i @putout/plugin-vue -D
 - ✅ [convert-transition-classes](#convert-transition-classes);
 - ✅ [remove-compiler-imports](#remove-compiler-imports);
 - ✅ [rename-destroy-hooks](#rename-destroy-hooks);
+- ✅ [rename-scoped-slots](#rename-scoped-slots);
 
 ## Config
 
@@ -211,6 +212,26 @@ export default {
     beforeUnmount() {},
     unmounted() {},
 };
+```
+
+## rename-scoped-slots
+
+> `this.$scopedSlots` is removed in **Vue 3.0**, use `this.$slots`.
+>
+> (c) [Slots Unification](https://v3-migration.vuejs.org/breaking-changes/slots-unification.html)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/aa2e8bd88b46e314d22505a6cde1f920/7242047c8e4e3083c7b680bb238669f769ff152b).
+
+### ❌ Example of incorrect code
+
+```js
+const slot = this.$scopedSlots.default;
+```
+
+### ✅ Example of correct code
+
+```js
+const slot = this.$slots.default;
 ```
 
 ## License
