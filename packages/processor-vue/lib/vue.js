@@ -7,6 +7,7 @@ import {
 } from '@putout/operator-json';
 import {tryCatch} from 'try-catch';
 
+const transformPrintBlock = (list) => (block, i) => printBlock(block, list[i]);
 const isTestable = (message) => (a) => a.test(message);
 
 const transformBlock = ({source, startLine, extension}) => ({
@@ -64,7 +65,7 @@ export const branch = async (rawSource) => {
 
 export const merge = async (rawSource, list) => {
     const blocks = await getBlocks(rawSource);
-    const codes = blocks.map((block, i) => printBlock(block, list[i]));
+    const codes = blocks.map(transformPrintBlock(list));
     
     return replaceBlocks(rawSource, blocks, codes);
 };
