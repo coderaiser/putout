@@ -1,13 +1,13 @@
-import {types} from 'putout';
+import {operator} from 'putout';
 
-const {
-    isBinaryExpression,
-    isTemplateLiteral,
-} = types;
+const {createTypeChecker} = operator;
 
 export const report = () => `Use template literals ('\`\`') instead of binary expressions ('+')`;
 
-export const filter = ({parentPath}) => !isBinaryExpression(parentPath) && !isTemplateLiteral(parentPath.parentPath);
+export const filter = createTypeChecker([
+    '-: parentPath -> BinaryExpression',
+    '+: parentPath.parentPath -> !TemplateLiteral',
+]);
 
 export const replace = () => ({
     '"__a" + __identifier__b + "__c"': replaceNewlines('`__a${__identifier__b}__c`', ['__a', '__c']),
