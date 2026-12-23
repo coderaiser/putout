@@ -6,7 +6,10 @@ const {
     jsxFragment,
 } = types;
 
-const {replaceWith} = operator;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Apply shorthand syntax for 'Fragment'`;
 
@@ -21,20 +24,9 @@ export const fix = (path) => {
     replaceWith(parentPath, jsxFragment(jsxOpeningFragment(), jsxClosingFragment(), children));
 };
 
-export const filter = (path) => {
-    if (path.node.attributes.length)
-        return false;
-    
-    const namePath = path.get('name');
-    
-    if (namePath.isJSXIdentifier({name: 'Fragment'}))
-        return true;
-    
-    if (!namePath.isJSXMemberExpression())
-        return false;
-    
-    if (namePath.node.object.name !== 'React')
-        return false;
-    
-    return namePath.node.property.name === 'Fragment';
-};
+export const filter = createTypeChecker([
+    ['-: node.attributes.length -> +'],
+    ['+: node.name.name', '=', 'Fragment'],
+    ['-: node.name.object.name', '!=', 'React'],
+    ['+: node.name.property.name', '=', 'Fragment'],
+]);
