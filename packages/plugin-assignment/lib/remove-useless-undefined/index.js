@@ -1,11 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
 const {
-    isIdentifier,
-    isAssignmentPattern,
-} = types;
-
-const {remove} = operator;
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid useless 'undefined' in assignment pattern object`;
 
@@ -16,15 +14,7 @@ export const fix = (path) => {
 export const include = () => [
     'ObjectProperty',
 ];
-export const filter = (path) => {
-    const {parentPath} = path.parentPath;
-    
-    if (!isAssignmentPattern(parentPath))
-        return false;
-    
-    const valuePath = path.get('value');
-    
-    return isIdentifier(valuePath.node, {
-        name: 'undefined',
-    });
-};
+export const filter = createTypeChecker([
+    ['-: parentPath.parentPath -> !AssignmentPattern'],
+    ['+: node.value.name', '=', 'undefined'],
+]);
