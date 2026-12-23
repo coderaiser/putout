@@ -2,6 +2,7 @@ import {run, cutEnv} from 'madrun';
 
 const env = {
     PUTOUT_INSTRUMENT: 1,
+    TYPE_CHECK: 1,
 };
 
 export default {

@@ -1,4 +1,5 @@
 import {types} from '@putout/babel';
+import {createTypeChecker} from '@putout/type-checker';
 import log from './log.js';
 import link from './link.js';
 import {comparePlain} from './comparators/compare-plain.js';
@@ -37,7 +38,11 @@ const {
 } = types;
 
 const isPrimitive = (a) => typeof a !== 'object' || a === null;
-const isEmptyBlock = (a) => isBlock(a) && !a.body.length;
+
+const isEmptyBlock = createTypeChecker([
+    ['-: -> !', isBlock],
+    ['+: body.length -> -'],
+]);
 
 const second = (f) => (a, b) => f(b);
 

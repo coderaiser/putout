@@ -1,4 +1,5 @@
 import {template} from '@putout/engine-parser';
+import {createTypeChecker} from '@putout/type-checker';
 import {runComparators} from './run-comparators.js';
 import {matchFingerprint} from './fingerprint.js';
 import {runTopLevelComparators} from './top-level-comparators.js';
@@ -24,7 +25,11 @@ const addWaterMark = (a) => a;
 const {keys} = Object;
 const {isArray} = Array;
 const noop = () => {};
-const isEmptyArray = (a) => isArray(a) && !a.length;
+
+const isEmptyArray = createTypeChecker([
+    ['-: -> !', isArray],
+    ['+: length -> -'],
+]);
 
 const compareType = (type) => (path) => path.type === type;
 const superPush = (array) => (a, b, c = {}) => array.push([a, b, c]);
