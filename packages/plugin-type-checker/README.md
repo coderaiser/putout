@@ -13,6 +13,7 @@ npm i @putout/plugin-type-checker -D
 
 ## Rules
 
+- ✅ [apply](#apply);
 - ✅ [add-missing-arrow](#add-missing-arrow);
 - ✅ [add-missing-colon](#add-missing-colon);
 - ✅ [add-missing-spaces](#add-missing-spaces);
@@ -37,6 +38,7 @@ npm i @putout/plugin-type-checker -D
 ```json
 {
     "rules": {
+        "type-checker/apply": "on",
         "type-checker/add-missing-arrow": "on",
         "type-checker/add-missing-colon": "on",
         "type-checker/add-missing-spaces": "on",
@@ -58,6 +60,34 @@ npm i @putout/plugin-type-checker -D
         "type-checker/reverse-comparison": "on"
     }
 }
+```
+
+## apply
+
+Use a type checker instead of a top level predicate function made of `if` conditions or a boolean expression.
+
+A function is converted only when every condition and every returned value can be written as a tuple, and the result stays a boolean. A function with comments, several arguments or other statements stays as is.
+
+☝️ *When a selector finds nothing, `-: selector -> !` fails the check without calling the function, and a selector does not throw where reading a property of `undefined` would.*
+
+### ❌ Example of incorrect code
+
+```js
+const isOneImport = ({parentPath}) => {
+    if (!parentPath.isImportDeclaration())
+        return false;
+    
+    return parentPath.node.specifiers.length === 1;
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const isOneImport = createTypeChecker([
+    ['-: parentPath -> !ImportDeclaration'],
+    ['+: parentPath.node.specifiers.length', '=', 1],
+]);
 ```
 
 ## add-missing-arrow

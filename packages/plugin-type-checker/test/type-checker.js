@@ -91,3 +91,8 @@ test('type-checker: transform: convert-arrow-to-checker', (t) => {
     t.transform('convert-arrow-to-checker');
     t.end();
 });
+
+test('type-checker: transform: apply', (t) => {
+    t.transform('apply');
+    t.end();
+});

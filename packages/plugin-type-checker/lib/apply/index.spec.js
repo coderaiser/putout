@@ -1,0 +1,58 @@
+import {createTest} from '@putout/test';
+import * as plugin from './index.js';
+
+const test = createTest(import.meta.url, {
+    plugins: [
+        ['apply', plugin],
+    ],
+});
+
+test('type-checker: apply: report: chain', (t) => {
+    t.report('chain', `Apply type checker to 'isFoo'`);
+    t.end();
+});
+
+test('type-checker: apply: transform: chain', (t) => {
+    t.transform('chain');
+    t.end();
+});
+
+test('type-checker: apply: transform: function', (t) => {
+    t.transform('function');
+    t.end();
+});
+
+test('type-checker: apply: transform: functions', (t) => {
+    t.transform('functions');
+    t.end();
+});
+
+test('type-checker: apply: transform: conditions', (t) => {
+    t.transform('conditions');
+    t.end();
+});
+
+test('type-checker: apply: no report: skipped', (t) => {
+    t.noReport('skipped');
+    t.end();
+});
+
+test('type-checker: apply: transform: aliases', (t) => {
+    t.transform('aliases');
+    t.end();
+});
+
+test('type-checker: apply: transform: truthy', (t) => {
+    t.transform('truthy');
+    t.end();
+});
+
+test('type-checker: apply: transform: path-name', (t) => {
+    t.transform('path-name');
+    t.end();
+});
+
+test('type-checker: apply: transform: references', (t) => {
+    t.transform('references');
+    t.end();
+});

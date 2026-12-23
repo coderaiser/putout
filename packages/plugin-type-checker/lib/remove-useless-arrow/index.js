@@ -3,10 +3,12 @@ import {operator, types} from 'putout';
 const {
     isIdentifier,
     isCallExpression,
-    isArrayExpression,
 } = types;
 
-const {setLiteralValue} = operator;
+const {
+    setLiteralValue,
+    createTypeChecker,
+} = operator;
 
 export const report = ({path, where}) => {
     const {value} = path.node;
@@ -63,9 +65,7 @@ function removeArrow(value, where) {
     return value;
 }
 
-function isInsideCompareTuple({parentPath}) {
-    if (!isArrayExpression(parentPath.parentPath))
-        return false;
-    
-    return parentPath.node.elements.length === 3;
-}
+const isInsideCompareTuple = createTypeChecker([
+    ['-: parentPath.parentPath -> !ArrayExpression'],
+    ['+: parentPath.node.elements.length', '=', 3],
+]);

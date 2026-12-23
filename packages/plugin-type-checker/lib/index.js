@@ -16,6 +16,7 @@ import * as addMissingSpaces from './add-missing-spaces/index.js';
 import * as removeTrailingSpaces from './remove-trailing-spaces/index.js';
 import * as removeUselessSuccess from './remove-useless-success/index.js';
 import * as convertArrowToChecker from './convert-arrow-to-checker/index.js';
+import * as apply from './apply/index.js';
 
 export const rules = {
     'remove-useless-success': removeUselessSuccess,
@@ -36,4 +37,5 @@ export const rules = {
     'add-missing-arrow': addMissingArrow,
     'apply-boolean-operator': applyBooleanOperator,
     'convert-arrow-to-checker': convertArrowToChecker,
+    apply,
 };
