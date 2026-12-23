@@ -1,6 +1,13 @@
 import {operator, types} from 'putout';
 
 const {
+    createTypeChecker,
+    replaceWith,
+    rename,
+    remove,
+} = operator;
+
+const {
     isImportDeclaration,
     variableDeclaration,
     variableDeclarator,
@@ -8,12 +15,6 @@ const {
     objectProperty,
     isImportNamespaceSpecifier,
 } = types;
-
-const {
-    replaceWith,
-    rename,
-    remove,
-} = operator;
 
 export const report = ({path}) => {
     const {value} = path.node.source;
@@ -67,14 +68,10 @@ function convertImportToVariable(init, original) {
     replaceWith(original, variable);
 }
 
-const hasImportKindValue = ({node}) => {
-    const {importKind} = node;
-    
-    if (!importKind)
-        return true;
-    
-    return importKind === 'value';
-};
+const hasImportKindValue = createTypeChecker([
+    ['+: node.importKind -> -'],
+    ['+: node.importKind', '=', 'value'],
+]);
 
 export const traverse = ({push}) => ({
     Program(path) {

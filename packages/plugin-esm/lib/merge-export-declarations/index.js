@@ -1,7 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
-const {remove} = operator;
-const {isExportNamedDeclaration} = types;
+const {
+    createTypeChecker,
+    remove,
+} = operator;
 
 export const report = () => `Merge export declarations`;
 
@@ -60,12 +62,10 @@ export const traverse = ({push}) => ({
     },
 });
 
-function hasSpecifiers(path) {
-    if (!isExportNamedDeclaration(path))
-        return false;
-    
-    return path.node.specifiers.length;
-}
+const hasSpecifiers = createTypeChecker([
+    '-: -> !ExportNamedDeclaration',
+    '+: node.specifiers.length -> +',
+]);
 
 function isSameSources(a, b) {
     const sourceA = a.node.source;

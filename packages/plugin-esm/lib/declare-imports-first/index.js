@@ -1,12 +1,19 @@
 import {types, operator} from 'putout';
 
 const {
+    createTypeChecker,
+    replaceWith,
+} = operator;
+
+const {
     isImportDeclaration,
     isExportDeclaration,
 } = types;
 
-const {replaceWith} = operator;
-const isESMNode = (a) => isImportDeclaration(a) || isExportDeclaration(a);
+const isESMNode = createTypeChecker([
+    ['+: -> ImportDeclaration'],
+    ['+', isExportDeclaration],
+]);
 
 export const report = () => `Declare imports first`;
 
