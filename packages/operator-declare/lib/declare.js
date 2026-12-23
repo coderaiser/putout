@@ -2,6 +2,7 @@ import {template} from '@putout/engine-parser';
 import {isESM, insertAfter} from '@putout/operate';
 import {compare} from '@putout/compare';
 import {types} from '@putout/babel';
+import {createTypeChecker} from '@putout/type-checker';
 import {
     addDeclarationForESLint,
     checkDeclarationForESLint,
@@ -127,8 +128,15 @@ const fix = (declarations) => (path, {options}) => {
     addDeclarationForESLint(name, path);
 };
 
-const isNearBy = (a) => isArray(a) && a[1].nearby;
-const isTop = (a) => isArray(a) && a[1].top;
+const isNearBy = createTypeChecker([
+    ['-: -> !', isArray],
+    ['+: 1.nearby -> +'],
+]);
+
+const isTop = createTypeChecker([
+    ['-: -> !', isArray],
+    ['+: 1.top -> +'],
+]);
 
 const getBodyPath = (path, current) => {
     if (isNearBy(current)) {

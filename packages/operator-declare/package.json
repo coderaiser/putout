@@ -30,6 +30,7 @@
     "@putout/compare": "^19.0.0",
     "@putout/engine-parser": "^15.0.1",
     "@putout/operate": "^15.0.0",
+    "@putout/type-checker": "^1.0.0",
     "@putout/types": "^1.0.0"
   },
   "keywords": [
