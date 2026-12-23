@@ -16,3 +16,8 @@ test('madrun: rename-series-to-run: transform: series', (t) => {
     t.transform('series');
     t.end();
 });
+
+test('madrun: rename-series-to-run: no report: member', (t) => {
+    t.noReport('member');
+    t.end();
+});
