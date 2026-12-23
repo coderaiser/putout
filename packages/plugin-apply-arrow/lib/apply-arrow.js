@@ -1,14 +1,22 @@
-import {print, types} from 'putout';
+import {
+    print,
+    types,
+    operator,
+} from 'putout';
+
+const {createTypeChecker} = operator;
 
 const {
     isFunction,
-    isProgram,
     isLogicalExpression,
     isBlockStatement,
     isObjectExpression,
 } = types;
 
-const isTopScope = (a) => isFunction(a) || isProgram(a);
+const isTopScope = createTypeChecker([
+    ['+', isFunction],
+    ['+: -> Program'],
+]);
 
 export const report = () => `Use 'Arrow Function' instead of 'Function Declaration`;
 
