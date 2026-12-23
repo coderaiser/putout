@@ -1,18 +1,19 @@
 import {types, operator} from 'putout';
 
 const {
-    remove,
-    isSimple,
-    createTypeChecker,
-} = operator;
-
-const {
+    isFunction,
     isReturnStatement,
     isBlockStatement,
     isImportDeclaration,
     isIdentifier,
     isStringLiteral,
 } = types;
+
+const {
+    remove,
+    isSimple,
+    createTypeChecker,
+} = operator;
 
 export const report = () => 'Avoid unused expression statements';
 
@@ -48,16 +49,10 @@ function isUselessNot(statementPath) {
     return !isIIFE(path);
 }
 
-function isIIFE(path) {
-    const argPath = path.get('argument');
-    
-    if (!argPath.isCallExpression())
-        return false;
-    
-    const calleePath = argPath.get('callee');
-    
-    return calleePath.isFunction();
-}
+const isIIFE = createTypeChecker([
+    ['-: node.argument -> !CallExpression'],
+    ['+: node.argument.callee ->', isFunction],
+]);
 
 function isNotDirectiveLiteral(statementPath) {
     const path = statementPath.get('expression');
