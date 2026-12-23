@@ -1,6 +1,9 @@
-export const isComponentOptions = ({parentPath}) => {
-    if (parentPath.isExportDefaultDeclaration())
-        return true;
-    
-    return parentPath.isCallExpression() && parentPath.node.callee.name === 'defineComponent';
-};
+import {operator} from 'putout';
+
+const {createTypeChecker} = operator;
+
+export const isComponentOptions = createTypeChecker([
+    ['+: parentPath -> ExportDefaultDeclaration'],
+    ['-: parentPath -> !CallExpression'],
+    ['+: parentPath.node.callee.name', '=', 'defineComponent'],
+]);
