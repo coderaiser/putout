@@ -63,13 +63,7 @@ function isVoidExpression(path) {
     });
 }
 
-function isInsideUseEffect(path) {
-    if (!path.isCallExpression())
-        return false;
-    
-    const callee = path.get('callee');
-    
-    return callee.isIdentifier({
-        name: 'useEffect',
-    });
-}
+const isInsideUseEffect = createTypeChecker([
+    ['-: -> !CallExpression'],
+    ['+: node.callee.name', '=', 'useEffect'],
+]);
