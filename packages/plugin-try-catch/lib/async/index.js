@@ -1,7 +1,7 @@
-import {types} from 'putout';
+import {operator} from 'putout';
 import {applyTryCatch} from '../apply-try-catch.js';
 
-const {isAwaitExpression} = types;
+const {createTypeChecker} = operator;
 
 export const report = () => `Use 'await tryToCatch()' instead of 'await' in 'try-catch' block`;
 
@@ -11,18 +11,8 @@ export const include = () => [
     'TryStatement',
 ];
 
-export const filter = (path) => {
-    const {node} = path;
-    const {block} = node;
-    
-    const {length} = block.body;
-    const [first] = block.body;
-    
-    if (path.parentPath.scope.bindings.error)
-        return false;
-    
-    if (!length)
-        return false;
-    
-    return isAwaitExpression(first.expression);
-};
+export const filter = createTypeChecker([
+    '-: parentPath.scope.bindings.error -> +',
+    '-: node.block.body.length -> -',
+    '+: node.block.body.0.expression -> AwaitExpression',
+]);

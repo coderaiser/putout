@@ -101,3 +101,13 @@ test('plugin-try-catch: expand-args: no transform: pattern-param', (t) => {
     t.noTransform('pattern-param');
     t.end();
 });
+
+test('plugin-try-catch: expand-args: no report: spread-property', (t) => {
+    t.noReport('spread-property');
+    t.end();
+});
+
+test('plugin-try-catch: expand-args: no report: computed-property', (t) => {
+    t.noReport('computed-property');
+    t.end();
+});

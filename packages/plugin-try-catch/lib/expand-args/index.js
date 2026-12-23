@@ -5,7 +5,6 @@ const {
     isIdentifier,
     isLiteral,
     isObjectExpression,
-    isObjectProperty,
     traverseFast,
 } = types;
 
@@ -45,7 +44,11 @@ const isStatic = (node) => {
     return false;
 };
 
-const isStaticProperty = (node) => isObjectProperty(node) && !node.computed && isStatic(node.value);
+const isStaticProperty = createTypeChecker([
+    ['-: -> !ObjectProperty'],
+    ['-: computed -> +'],
+    ['+: value ->', isStatic],
+]);
 
 function isSameCall(path, {params, body}) {
     const [, ...passed] = path.node.arguments;
