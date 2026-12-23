@@ -1,10 +1,7 @@
-import {types} from 'putout';
+import {operator} from 'putout';
 import {applyTryCatch} from '../apply-try-catch.js';
 
-const {
-    isCallExpression,
-    isMemberExpression,
-} = types;
+const {createTypeChecker} = operator;
 
 export const report = () => `Use 'tryCatch()' instead of 'try..catch' block`;
 
@@ -14,24 +11,9 @@ export const include = () => [
     'TryStatement',
 ];
 
-export const filter = (path) => {
-    const {node} = path;
-    const {block} = node;
-    const {length} = block.body;
-    const [first] = block.body;
-    
-    const {error} = path.parentPath.scope.bindings;
-    
-    if (error && error.path.node.init)
-        return false;
-    
-    if (length !== 1)
-        return false;
-    
-    const {expression} = first;
-    
-    if (!isCallExpression(expression))
-        return false;
-    
-    return !isMemberExpression(expression.callee);
-};
+export const filter = createTypeChecker([
+    ['-: parentPath.scope.bindings.error.path.node.init -> +'],
+    ['-: node.block.body.length', '!=', 1],
+    ['-: node.block.body.0.expression -> !CallExpression'],
+    ['+: node.block.body.0.expression.callee -> !MemberExpression'],
+]);
