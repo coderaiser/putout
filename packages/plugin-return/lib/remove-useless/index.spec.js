@@ -101,3 +101,8 @@ test('plugin-remove-useless: no report: types', (t) => {
     t.noReport('types');
     t.end();
 });
+
+test('plugin-remove-useless: no report: optional-chain-call', (t) => {
+    t.noReport('optional-chain-call');
+    t.end();
+});

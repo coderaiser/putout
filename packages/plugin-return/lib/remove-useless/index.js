@@ -52,19 +52,11 @@ export const filter = (path) => {
     return isSimpleArgs(argPath);
 };
 
-const isChainCall = (path) => {
-    if (!path.isCallExpression())
-        return false;
-    
-    const calleePath = path.get('callee');
-    
-    if (calleePath.isMemberExpression())
-        return true;
-    
-    const objectPath = calleePath.get('object');
-    
-    return objectPath.isCallExpression();
-};
+const isChainCall = createTypeChecker([
+    '-: -> !CallExpression',
+    '+: node.callee -> MemberExpression',
+    '+: node.callee.object -> CallExpression',
+]);
 
 const isSimpleArgs = (path) => {
     if (!path.isCallExpression())
