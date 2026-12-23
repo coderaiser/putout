@@ -1,11 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
 const {
-    isMemberExpression,
-    isOptionalMemberExpression,
-} = types;
-
-const {remove} = operator;
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid useless 'delete'`;
 
@@ -16,14 +14,8 @@ export const fix = (path) => {
 export const include = () => [
     'UnaryExpression',
 ];
-export const filter = (path) => {
-    const {argument, operator} = path.node;
-    
-    if (operator !== 'delete')
-        return false;
-    
-    if (isMemberExpression(argument))
-        return false;
-    
-    return !isOptionalMemberExpression(argument);
-};
+export const filter = createTypeChecker([
+    ['-: node.operator', '!=', 'delete'],
+    ['-: node.argument -> MemberExpression'],
+    ['+: node.argument -> !OptionalMemberExpression'],
+]);
