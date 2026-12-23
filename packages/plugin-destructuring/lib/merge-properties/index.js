@@ -1,13 +1,15 @@
 import {types, operator} from 'putout';
 
-const {remove, compare} = operator;
+const {
+    remove,
+    compare,
+    createTypeChecker,
+} = operator;
 
 const {
     isObjectPattern,
     isRestElement,
     isAssignmentExpression,
-    isVariableDeclaration,
-    isExpressionStatement,
 } = types;
 
 const notEmptyPlaces = (a) => a.places.length;
@@ -65,12 +67,11 @@ function checkPlaces({places}) {
     return places.filter(hasParentNode).length;
 }
 
-const hasParentNode = ({parentPath}) => {
-    if (!parentPath.node)
-        return false;
-    
-    return isVariableDeclaration(parentPath) || isExpressionStatement(parentPath);
-};
+const hasParentNode = createTypeChecker([
+    '-: parentPath.node -> -',
+    '+: parentPath -> VariableDeclaration',
+    '+: parentPath -> ExpressionStatement',
+]);
 
 const createUID = (path) => {
     const {uid} = path.scope;
