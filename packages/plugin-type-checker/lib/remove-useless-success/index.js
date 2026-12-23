@@ -1,5 +1,8 @@
 import {operator, types} from 'putout';
 
+const isPrimitiveType = (m, prefix, sign) => `+${prefix}${FLIP[sign]}`;
+const replaceBoolean = (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`;
+const isTypeName = (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`;
 const isMatch = (value) => ([re]) => re.test(value);
 
 const {isStringLiteral} = types;
@@ -60,9 +63,9 @@ const isComparison = createTypeChecker([
     ['+: node.elements.1.value ->', isComparisonOperator],
 ]);
 
-const mergeType = (value) => value.replace(FAIL, (m, prefix, not, typeName) => `+${prefix}${not ? '' : '!'}${typeName}`);
-const mergeFn = (value) => value.replace(FAIL_FN, (m, prefix, not) => `+${prefix}${not ? '' : ' !'}`);
-const mergeBoolean = (value) => value.replace(FAIL_BOOLEAN, (m, prefix, sign) => `+${prefix}${FLIP[sign]}`);
+const mergeType = (value) => value.replace(FAIL, isTypeName);
+const mergeFn = (value) => value.replace(FAIL_FN, replaceBoolean);
+const mergeBoolean = (value) => value.replace(FAIL_BOOLEAN, isPrimitiveType);
 
 const RULES = [
     [FAIL_BOOLEAN, mergeBoolean],

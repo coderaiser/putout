@@ -4,6 +4,7 @@ const {
     replaceWith,
     createTypeChecker,
 } = operator;
+
 const {objectProperty} = types;
 
 export const report = () => 'Object Property should be used instead of Method';

@@ -11,6 +11,7 @@ const {
     replaceWith,
     createTypeChecker,
 } = operator;
+
 const {isBinaryExpression} = types;
 
 export const fix = (path) => {

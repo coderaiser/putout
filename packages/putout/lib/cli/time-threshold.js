@@ -1,3 +1,4 @@
+const isDiff = (a, b) => b - a;
 const FIELDS = [
     'setup',
     'match',
@@ -55,7 +56,7 @@ export const getOtsuThreshold = (values) => {
     if (n < 3)
         return null;
     
-    const sorted = values.toSorted((a, b) => b - a);
+    const sorted = values.toSorted(isDiff);
     
     if (sorted[0] === sorted[n - 1])
         return null;

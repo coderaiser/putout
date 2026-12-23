@@ -1,5 +1,6 @@
 import process, {hrtime} from 'node:process';
 
+const isDifferenceTotal = (a, b) => b.total - a.total;
 const isUndefined = (a) => typeof a === 'undefined';
 
 const OFF = new Set([
@@ -179,7 +180,7 @@ export const getTime = () => {
     for (const [rule, entry] of rules)
         list.push(convert(rule, entry));
     
-    list.sort((a, b) => b.total - a.total);
+    list.sort(isDifferenceTotal);
     
     return {
         files,
