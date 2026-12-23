@@ -1,5 +1,6 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
 
+const {createTypeChecker} = operator;
 const mapToAlias = (node) => [node.left.name, `${node.left.name}_id`];
 
 const {
@@ -8,14 +9,12 @@ const {
     isCallExpression,
     tsAsExpression,
     tsLiteralType,
-    isIdentifier,
 } = types;
 
-const isReturning = ({callee}) => {
-    return isIdentifier(callee, {
-        name: 'returning',
-    });
-};
+const isReturning = createTypeChecker([
+    ['-: callee -> !Identifier'],
+    ['+: callee.name', '=', 'returning'],
+]);
 
 export const report = () => `Use sequential queries instead of 'WITH'`;
 export const include = () => [

@@ -12,6 +12,11 @@ test('convert-postgres-to-sqlite: convert-with-to-sequential: report', (t) => {
     t.end();
 });
 
+test('convert-postgres-to-sqlite: convert-with-to-sequential: transform: member-argument', (t) => {
+    t.transform('member-argument');
+    t.end();
+});
+
 test('convert-postgres-to-sqlite: convert-with-to-sequential: transform', (t) => {
     t.transform('convert-with-to-sequential');
     t.end();
