@@ -1,6 +1,10 @@
 import {operator, types} from 'putout';
 
-const {replaceWith} = operator;
+const {
+    createTypeChecker,
+    replaceWith,
+} = operator;
+
 const {
     arrayExpression,
     callExpression,
@@ -23,8 +27,16 @@ const call = (name, args) => callExpression(identifier(name), args);
 const isCombinator = (node, values) => node?.callee.name === 'combinator' && values.includes(node.arguments[0].value);
 const isSpace = (node) => isCombinator(node, [' ']);
 const isDeepCombinator = (node) => isCombinator(node, DEEP_COMBINATORS);
-const isDeepElement = (node) => node.callee?.name === 'pseudoElementSelector' && node.arguments[0].value === 'v-deep';
-const isDeep = (node) => isDeepCombinator(node) || isDeepElement(node);
+
+const isDeepElement = createTypeChecker([
+    ['-: callee.name', '!=', 'pseudoElementSelector'],
+    ['+: arguments.0.value', '=', 'v-deep'],
+]);
+
+const isDeep = createTypeChecker([
+    ['+', isDeepCombinator],
+    ['+', isDeepElement],
+]);
 
 export const report = ({from, to}) => `Use ":${to}()" instead of "${from}"`;
 
