@@ -1,10 +1,18 @@
+import {operator} from 'putout';
+
+const {createTypeChecker} = operator;
 const createBlockElementText = (text) => (element) => createBlock(element, text);
+
 const TS_LANGS = new Set([
     'ts',
     'tsx',
 ]);
 
-const isScript = ({type, name}) => type === 'VElement' && name === 'script';
+const isScript = createTypeChecker([
+    ['-: type', '!=', 'VElement'],
+    ['+: name', '=', 'script'],
+]);
+
 const isLang = ({key}) => key.name === 'lang';
 
 export const isVue = ({parserServices}) => {

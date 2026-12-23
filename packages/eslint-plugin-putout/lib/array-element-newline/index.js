@@ -1,4 +1,6 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
+
+const {createTypeChecker} = operator;
 
 const {
     isArrayExpression,
@@ -15,15 +17,11 @@ export const report = () => 'Add newlines between array elements';
 
 const regexp = /['"\da-zA-Z]+, ['"\da-zA-Z]/;
 
-const isSupportedNode = (a) => {
-    if (!a)
-        return false;
-    
-    if (a.type === 'Literal')
-        return true;
-    
-    return a.type === 'Identifier';
-};
+const isSupportedNode = createTypeChecker([
+    ['-: -> -'],
+    ['+: type', '=', 'Literal'],
+    ['+: type', '=', 'Identifier'],
+]);
 
 export const filter = ({text, node}) => {
     if (isMemberExpression(node.parent))
