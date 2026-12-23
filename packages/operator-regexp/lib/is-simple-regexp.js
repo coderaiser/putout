@@ -1,6 +1,10 @@
 import regexpTree from 'regexp-tree';
+import {createTypeChecker} from '@putout/type-checker';
 
-const notSimpleChar = ({type, kind}) => type !== 'Char' || kind !== 'simple';
+const notSimpleChar = createTypeChecker([
+    ['+: type', '!=', 'Char'],
+    ['+: kind', '!=', 'simple'],
+]);
 
 export const isSimpleRegExp = (regexp) => {
     let containsMoreThenSimpleChars = false;

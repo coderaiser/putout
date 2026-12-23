@@ -26,6 +26,7 @@
     "report": "madrun report"
   },
   "dependencies": {
+    "@putout/type-checker": "^1.0.0",
     "jsesc": "^3.1.0",
     "regexp-tree": "^0.1.24"
   },

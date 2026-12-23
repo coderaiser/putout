@@ -14,3 +14,17 @@ test('putout: operator: regexp: is-simple-regexp: not simple regexp', (t) => {
     t.notOk(result);
     t.end();
 });
+
+test('putout: operator: regexp: is-simple-regexp: repetition', (t) => {
+    const result = isSimpleRegExp(/ab+/);
+    
+    t.notOk(result);
+    t.end();
+});
+
+test('putout: operator: regexp: is-simple-regexp: meta', (t) => {
+    const result = isSimpleRegExp(/a\d/);
+    
+    t.notOk(result);
+    t.end();
+});
