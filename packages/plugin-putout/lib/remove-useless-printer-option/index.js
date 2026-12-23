@@ -1,11 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
 const {
-    isCallExpression,
-    isIdentifier,
-} = types;
-
-const {remove} = operator;
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid useless 'printer' option`;
 
@@ -16,20 +14,8 @@ export const fix = (path) => {
 export const include = () => [
     'ObjectProperty',
 ];
-export const filter = (path) => {
-    const {value} = path.node;
-    
-    if (value.value !== 'putout')
-        return false;
-    
-    const {parentPath} = path.parentPath;
-    
-    if (!isCallExpression(parentPath))
-        return false;
-    
-    const name = 'createTest';
-    
-    return isIdentifier(parentPath.node.callee, {
-        name,
-    });
-};
+export const filter = createTypeChecker([
+    ['-: node.value.value', '!=', 'putout'],
+    ['-: parentPath.parentPath -> !CallExpression'],
+    ['+: parentPath.parentPath.node.callee.name', '=', 'createTest'],
+]);
