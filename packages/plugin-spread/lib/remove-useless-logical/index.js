@@ -1,11 +1,11 @@
 import {operator, types} from 'putout';
 
 const {
-    isObjectExpression,
-    isLogicalExpression,
-} = types;
+    createTypeChecker,
+    replaceWith,
+} = operator;
 
-const {replaceWith} = operator;
+const {isLogicalExpression} = types;
 
 export const report = () => `Avoid useless 'logical expression' in spread`;
 
@@ -29,9 +29,7 @@ export const traverse = ({push}) => ({
     },
 });
 
-function isEmptyObject(right) {
-    if (!isObjectExpression(right))
-        return false;
-    
-    return !right.properties.length;
-}
+const isEmptyObject = createTypeChecker([
+    '-: -> !ObjectExpression',
+    '+: properties.length -> -',
+]);
