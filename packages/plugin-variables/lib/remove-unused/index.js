@@ -7,6 +7,7 @@ const {
     replaceWith,
     compare,
     remove,
+    createTypeChecker,
 } = operator;
 
 export const report = ({name}) => `'${name}' is defined but never used`;
@@ -32,9 +33,7 @@ export const find = (ast, {traverse}) => {
     return getUnused(transformed);
 };
 
-function isOneImport({parentPath}) {
-    if (!parentPath.isImportDeclaration())
-        return false;
-    
-    return parentPath.node.specifiers.length === 1;
-}
+const isOneImport = createTypeChecker([
+    ['-: parentPath -> !ImportDeclaration'],
+    ['+: parentPath.node.specifiers.length', '=', 1],
+]);

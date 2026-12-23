@@ -2,11 +2,7 @@ import {types, operator} from 'putout';
 
 const {createTypeChecker} = operator;
 
-const {
-    isBlockStatement,
-    isProgram,
-    isExportDeclaration,
-} = types;
+const {isExportDeclaration} = types;
 
 const {values} = Object;
 
@@ -17,7 +13,10 @@ const isKeyword = (a) => [
     'var',
 ].includes(a);
 
-const isInsideBlock = ({parentPath}) => isProgram(parentPath) || isBlockStatement(parentPath);
+const isInsideBlock = createTypeChecker([
+    '+: parentPath -> Program',
+    '+: parentPath -> BlockStatement',
+]);
 
 export const report = () => `Use 'let' when reassign`;
 

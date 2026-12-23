@@ -5,13 +5,12 @@ const {
     remove,
     compare,
     getTemplateValues,
+    createTypeChecker,
 } = operator;
 
 const {
-    isVariableDeclaration,
     isIdentifier,
     isCallExpression,
-    isObjectPattern,
 } = types;
 
 export const report = () => `Apply declarations order`;
@@ -46,9 +45,7 @@ export const traverse = ({push}) => ({
     },
 });
 
-function isObjectDestructuring(path) {
-    if (!isVariableDeclaration(path))
-        return false;
-    
-    return isObjectPattern(path.node.declarations[0].id);
-}
+const isObjectDestructuring = createTypeChecker([
+    '-: -> !VariableDeclaration',
+    '+: node.declarations.0.id -> ObjectPattern',
+]);
