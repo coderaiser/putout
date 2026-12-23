@@ -1,6 +1,9 @@
 import {operator} from 'putout';
 
-const {replaceWith} = operator;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 
 export const report = ({leftPath, rightPath}) => {
     return `Swap '${leftPath.toString()}' with '${rightPath}'`;
@@ -47,12 +50,12 @@ export const traverse = ({push}) => ({
     },
 });
 
-function isLeftValid(leftPath) {
-    if (leftPath.isIdentifier() || leftPath.isMemberExpression() || leftPath.isCallExpression())
-        return false;
-    
-    return !leftPath.isOptionalMemberExpression();
-}
+const isLeftValid = createTypeChecker([
+    '-: -> Identifier',
+    '-: -> MemberExpression',
+    '-: -> CallExpression',
+    '+: -> !OptionalMemberExpression',
+]);
 
 function convertOperator(operator) {
     if (operator.includes('>'))

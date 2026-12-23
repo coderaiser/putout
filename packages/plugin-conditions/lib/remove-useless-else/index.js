@@ -1,11 +1,8 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
 
-const {
-    isReturnStatement,
-    isBlockStatement,
-    isContinueStatement,
-    isBreakStatement,
-} = types;
+const {createTypeChecker} = operator;
+
+const {isBlockStatement} = types;
 
 export const report = () => `Avoid useless 'else'`;
 
@@ -35,12 +32,8 @@ export const replace = () => ({
     },
 });
 
-function isReturnLike(node) {
-    if (isReturnStatement(node))
-        return true;
-    
-    if (isContinueStatement(node))
-        return true;
-    
-    return isBreakStatement(node);
-}
+const isReturnLike = createTypeChecker([
+    '+: -> ReturnStatement',
+    '+: -> ContinueStatement',
+    '+: -> BreakStatement',
+]);
