@@ -1,7 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
-const {isIdentifier} = types;
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Remove 'type' field`;
 
@@ -12,15 +14,11 @@ export const fix = (path) => {
 export const include = () => [
     'ObjectProperty',
 ];
-export const filter = (path) => {
-    const {key} = path.node;
-    
-    if (!isIdentifier(key, {name: 'type'}))
-        return false;
-    
-    const {parentPath} = path.parentPath.parentPath;
-    
-    return isIdentifier(parentPath.node.key, {
-        name: 'errors',
-    });
-};
+export const filter = createTypeChecker([
+    ['-: node.key.name', '!=', 'type'],
+    [
+        '+: parentPath.parentPath.parentPath.node.key.name',
+        '=',
+        'errors',
+    ],
+]);
