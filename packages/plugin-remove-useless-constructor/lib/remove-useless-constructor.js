@@ -1,11 +1,9 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
 const {
-    isCallExpression,
-    isSuper,
-} = types;
-
-const {remove} = operator;
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid useless constructor`;
 
@@ -16,14 +14,8 @@ export const fix = (path) => {
 export const include = () => [
     'ClassMethod',
 ];
-export const filter = ({node}) => {
-    if (node.key.name !== 'constructor')
-        return false;
-    
-    if (node.body.body.length > 1)
-        return false;
-    
-    const [first] = node.body.body;
-    
-    return isCallExpression(first?.expression) && Boolean(isSuper(first.expression.callee));
-};
+export const filter = createTypeChecker([
+    ['-: node.key.name', '!=', 'constructor'],
+    ['-: node.body.body.length', '>', 1],
+    ['+: node.body.body.0.expression.callee -> Super'],
+]);
