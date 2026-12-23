@@ -160,3 +160,13 @@ test('plugin-for-of: transform: convert-comparison-to-boolean', (t) => {
     });
     t.end();
 });
+
+test('plugin-for-of: report: pattern-first', (t) => {
+    t.report('pattern-first', `Use 'for-of' instead of 'forEach()'`);
+    t.end();
+});
+
+test('plugin-for-of: no transform: this-first', (t) => {
+    t.noTransform('this-first');
+    t.end();
+});

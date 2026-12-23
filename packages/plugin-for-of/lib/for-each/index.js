@@ -230,13 +230,8 @@ function isForBeforeFnUp(path) {
     return true;
 }
 
-function isIndexWithThis(params) {
-    if (params.length < 3)
-        return false;
-    
-    const [first] = params;
-    
-    return first.isIdentifier({
-        name: 'this',
-    });
-}
+const isIndexWithThis = createTypeChecker([
+    ['-: length', '<', 3],
+    ['-: 0 -> !Identifier'],
+    ['+: 0.node.name', '=', 'this'],
+]);
