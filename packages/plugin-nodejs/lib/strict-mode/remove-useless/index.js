@@ -1,6 +1,10 @@
 import {types, operator} from 'putout';
 
-const {remove} = operator;
+const {
+    createTypeChecker,
+    remove,
+} = operator;
+
 const {isProgram} = types;
 
 export const report = () => `Avoid 'use strict' in ESM`;
@@ -46,9 +50,7 @@ export const traverse = ({push, store}) => ({
     },
 });
 
-const isStrictMode = (a) => {
-    if (!a.node)
-        return false;
-    
-    return a.node.value.value === 'use strict';
-};
+const isStrictMode = createTypeChecker([
+    ['-: node -> -'],
+    ['+: node.value.value', '=', 'use strict'],
+]);

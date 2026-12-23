@@ -112,6 +112,9 @@ const hasCallback = createTypeChecker([
     ['+: node.arguments.0 ->', isFunction],
 ]);
 
-const isCallbacks = (path) => !isAwaited(path) && hasCallback(path);
+const isCallbacks = createTypeChecker([
+    ['-', isAwaited],
+    ['+', hasCallback],
+]);
 
 const checkPromise = (vars, path) => isDeclarable(getCall(path), isAwaited);
