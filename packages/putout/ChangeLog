@@ -1,3 +1,37 @@
+2026.12.23, v42.30.0
+
+fix:
+- bded9546b @putout/type-checker: exclude node_modules
+- 0763a409a eslint-plugin-putout: objects-braces-inside-array: do not join brackets into line comment
+- 2de9c5678 @putout/plugin-nodejs: convert-commonjs-to-esm: declare-{filename,direname,require}
+
+feature:
+- 4b3e39626 putout: @putout/plugin-apply-template-literals v6.0.0
+- 07926233b @putout/plugin-apply-template-literals: drop support of 🐊 < 42
+- ca7db21d1 @putout/plugin-react-hooks: drop support of 🐊 < 42
+- 627af6551 @putout/plugin-variables: apply type checker
+- fd2f8f67c @putout/plugin-try-catch: apply type checker
+- b456b2266 @putout/plugin-return: apply type checker
+- 8f344b2a7 @putout/plugin-remove-useless-delete: apply type checker
+- 26b0eea23 @putout/plugin-remove-useless-constructor: apply type checker
+- 726fa5dbf @putout/plugin-remove-empty: apply type checker
+- 4f617d8a8 @putout/plugin-react-hooks: apply type checker
+- 4815949db @putout/plugin-putout: apply type checker
+- 64f37eb42 @putout/plugin-optional-chaining: apply type checker
+- 0ad9937aa @putout/plugin-minify: apply type checker
+- 67a74bb16 @putout/plugin-arguments: apply type checker
+- e1e66f9bd @putout/plugin-apply-template-literals: apply type checker
+- ae0a9ed48 @putout/type-checker: add
+- 08321f233 @putout/compare: fingerprint: simplify
+- 2ea0694c8 @putout/compare: fingerprint: check single declarator
+- a5fe45069 @putout/plugin-vue: rename-scoped-slots: add
+- faf6c7618 @putout/plugin-vue: rename-destroy-hooks: add
+- 091143759 @putout/plugin-vue: remove-compiler-imports: add
+- 4101d77c2 @putout/plugin-vue: convert-transition-classes: add
+- 084eecb63 @putout/plugin-vue: convert-set: add
+- c6cd5914d @putout/plugin-vue: apply-define-async-component: add
+- c16034f6d @putout/plugin-vue: convert-v-deep-to-deep -> convert-to-pseudo-class
+
 2026.12.22, v42.29.0
 
 fix:
