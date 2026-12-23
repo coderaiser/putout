@@ -7,7 +7,10 @@ import {getLogical} from '../get-logical.js';
 
 export const report = () => `Use Logical Expression instead of Optional Chaining`;
 
-const {replaceWith} = operator;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 const {isBinaryExpression} = types;
 
 export const fix = (path) => {
@@ -28,12 +31,8 @@ export const include = () => [
     'OptionalCallExpression',
 ];
 
-export const filter = ({parentPath}) => {
-    if (parentPath.isOptionalMemberExpression())
-        return false;
-    
-    if (parentPath.isAssignmentExpression())
-        return false;
-    
-    return !parentPath.isOptionalCallExpression();
-};
+export const filter = createTypeChecker([
+    '-: parentPath -> OptionalMemberExpression',
+    '-: parentPath -> AssignmentExpression',
+    '+: parentPath -> !OptionalCallExpression',
+]);
