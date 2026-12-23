@@ -74,3 +74,8 @@ test('putout: plugin-arguments: remove-unused: transform: anonymous', (t) => {
     t.transform('anonymous');
     t.end();
 });
+
+test('putout: plugin-arguments: remove-unused: transform: nested', (t) => {
+    t.transform('nested');
+    t.end();
+});

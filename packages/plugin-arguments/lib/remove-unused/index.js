@@ -1,17 +1,24 @@
 import {types, operator} from 'putout';
 
-const {remove, getBinding} = operator;
+const {
+    createTypeChecker,
+    remove,
+    getBinding,
+} = operator;
+
 const {values} = Object;
 
 const {
     isFunction,
-    isProgram,
     isIdentifier,
     isObjectProperty,
     isArrayExpression,
 } = types;
 
-const isTop = (a) => isFunction(a) || isProgram(a);
+const isTop = createTypeChecker([
+    ['+', isFunction],
+    ['+: -> Program'],
+]);
 
 export const report = (path) => `Avoid useless argument: '${path.node.name}'`;
 
