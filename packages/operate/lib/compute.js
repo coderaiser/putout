@@ -1,3 +1,4 @@
+import {createTypeChecker} from '@putout/type-checker';
 import {getBindingPath} from './get-binding.js';
 import {extract} from './extract.js';
 
@@ -84,17 +85,11 @@ function isExtractable(path) {
     return false;
 }
 
-function isSimpleMemberExpression(path) {
-    const objectPath = path.get('object');
-    
-    if (!path.isMemberExpression())
-        return false;
-    
-    if (path.node.computed)
-        return false;
-    
-    return objectPath.isIdentifier();
-}
+const isSimpleMemberExpression = createTypeChecker([
+    '-: -> !MemberExpression',
+    '-: node.computed -> +',
+    '+: node.object -> Identifier',
+]);
 
 const binary = {
     init: (op, fn) => binary[op] = fn,

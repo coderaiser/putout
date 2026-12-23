@@ -86,3 +86,23 @@ test('operate: getPathAfterRequires: body', (t) => {
     t.equal(result, expected);
     t.end();
 });
+
+test('operate: getPathAfterRequires: member callee', (t) => {
+    const ast = parse(`
+        const a = require('a');
+        const b = x.y();
+    `);
+    
+    traverse(ast, {
+        Program: (path) => {
+            const pathRequires = getPathAfterRequires(path.get('body'));
+            pathRequires.remove();
+        },
+    });
+    
+    const result = print(ast);
+    const expected = `const a = require('a');\n`;
+    
+    t.equal(result, expected);
+    t.end();
+});

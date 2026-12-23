@@ -1,3 +1,5 @@
+import {createTypeChecker} from '@putout/type-checker';
+
 export const getPathAfterRequires = (body) => {
     let path;
     
@@ -9,18 +11,9 @@ export const getPathAfterRequires = (body) => {
     return path;
 };
 
-function isRequire(path) {
-    if (!path.isVariableDeclaration())
-        return false;
-    
-    const initPath = path.get('declarations.0.init');
-    
-    if (!initPath.isCallExpression())
-        return false;
-    
-    const calleePath = initPath.get('callee');
-    
-    return calleePath.isIdentifier({
-        name: 'require',
-    });
-}
+const isRequire = createTypeChecker([
+    ['-: -> !VariableDeclaration'],
+    ['-: node.declarations.0.init -> !CallExpression'],
+    ['-: node.declarations.0.init.callee -> !Identifier'],
+    ['+: node.declarations.0.init.callee.name', '=', 'require'],
+]);

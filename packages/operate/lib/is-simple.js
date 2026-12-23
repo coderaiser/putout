@@ -1,21 +1,11 @@
 import {types} from '@putout/babel';
+import {createTypeChecker} from '@putout/type-checker';
 
-const {
-    isOptionalMemberExpression,
-    isMemberExpression,
-    isIdentifier,
-    isLiteral,
-} = types;
+const {isLiteral} = types;
 
-export const isSimple = (a) => {
-    if (isLiteral(a))
-        return true;
-    
-    if (isIdentifier(a))
-        return true;
-    
-    if (isMemberExpression(a))
-        return true;
-    
-    return isOptionalMemberExpression(a);
-};
+export const isSimple = createTypeChecker([
+    ['+', isLiteral],
+    ['+: -> Identifier'],
+    ['+: -> MemberExpression'],
+    ['+: -> OptionalMemberExpression'],
+]);

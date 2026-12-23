@@ -27,7 +27,8 @@
     "wisdom": "madrun wisdom"
   },
   "dependencies": {
-    "@putout/babel": "^5.0.0"
+    "@putout/babel": "^5.0.0",
+    "@putout/type-checker": "^1.0.0"
   },
   "keywords": [
     "ast",
@@ -40,6 +41,7 @@
     "@putout/plugin-esm": "*",
     "@putout/plugin-minify": "*",
     "@putout/plugin-variables": "*",
+    "@putout/test": "^16.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-putout": "^32.0.0",
     "just-camel-case": "^6.2.0",
