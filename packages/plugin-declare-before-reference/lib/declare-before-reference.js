@@ -13,14 +13,21 @@ const {
     isFunction,
     isStatement,
     isBlockStatement,
-    isProgram,
-    isArrowFunctionExpression,
     isExportDeclaration,
 } = types;
 
-const isArrowOrBlock = (a) => isArrowFunctionExpression(a) || isBlockStatement(a);
+const isArrowOrBlock = createTypeChecker([
+    '+: -> ArrowFunctionExpression',
+    '+: -> BlockStatement',
+]);
+
 const {entries} = Object;
-const isTopScope = (a) => isFunction(a) || isProgram(a);
+
+const isTopScope = createTypeChecker([
+    ['+', isFunction],
+    ['+: -> Program'],
+]);
+
 const getTopUID = (a) => a.find(isTopScope).scope.uid;
 const getBlockUID = (a) => a.find(isArrowOrBlock)?.scope.uid;
 const getKey = (a) => a.key;
