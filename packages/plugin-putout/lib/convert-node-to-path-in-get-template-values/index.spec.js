@@ -44,3 +44,8 @@ test('plugin-putout: convert-node-to-path-in-get-template-values: no report: sho
     t.noReport('short');
     t.end();
 });
+
+test('plugin-putout: convert-node-to-path-in-get-template-values: no report: computed', (t) => {
+    t.noReport('computed');
+    t.end();
+});

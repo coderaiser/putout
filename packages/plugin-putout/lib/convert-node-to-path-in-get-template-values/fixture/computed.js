@@ -1,0 +1,1 @@
+getTemplateValues(x['node'], 'a');

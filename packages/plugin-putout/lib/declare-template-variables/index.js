@@ -1,17 +1,17 @@
 import {types, operator} from 'putout';
 
 const {
-    objectPattern,
-    isIdentifier,
-    objectProperty,
-    isObjectProperty,
-    isObjectExpression,
-} = types;
-
-const {
+    createTypeChecker,
     getBindingPath,
     getTemplateValues,
 } = operator;
+
+const {
+    objectPattern,
+    isIdentifier,
+    objectProperty,
+    isObjectExpression,
+} = types;
 
 const SHORTHAND = true;
 const COMPUTED = false;
@@ -81,15 +81,12 @@ const process = (push) => (path) => {
     });
 };
 
-function isReplacer({parentPath}) {
-    const currentPath = parentPath.parentPath.parentPath.parentPath;
-    
-    if (!isObjectProperty(currentPath))
-        return true;
-    
-    const {key} = currentPath.node;
-    
-    return isIdentifier(key, {
-        name: 'replace',
-    });
-}
+const isReplacer = createTypeChecker([
+    ['+: parentPath.parentPath.parentPath.parentPath -> !ObjectProperty'],
+    ['-: parentPath.parentPath.parentPath.parentPath.node.key -> !Identifier'],
+    [
+        '+: parentPath.parentPath.parentPath.parentPath.node.key.name',
+        '=',
+        'replace',
+    ],
+]);

@@ -1,6 +1,7 @@
 import {types, operator} from 'putout';
 
 const {
+    createTypeChecker,
     compare,
     replaceWith,
     getTemplateValues,
@@ -72,13 +73,8 @@ export const traverse = ({push}) => ({
     },
 });
 
-function isPathNode(path) {
-    if (!path.isMemberExpression())
-        return false;
-    
-    const propertyPath = path.get('property');
-    
-    return propertyPath.isIdentifier({
-        name: 'node',
-    });
-}
+const isPathNode = createTypeChecker([
+    ['-: -> !MemberExpression'],
+    ['-: node.property -> !Identifier'],
+    ['+: node.property.name', '=', 'node'],
+]);

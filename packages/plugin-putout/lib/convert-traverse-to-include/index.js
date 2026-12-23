@@ -25,7 +25,7 @@ const isPush = ({node}) => isIdentifier(node.value, {
 const isPushCall = (node) => compare(node, 'push(path)');
 const isLastNotPush = ({node}) => !isPushCall(node.body.body.at(-1));
 
-const isBlock = createTypeChecker([
+const isPushBlock = createTypeChecker([
     ['-: node.body -> !BlockStatement'],
     ['-: node.body.body.length', '!=', 1],
     ['+: node.body.body.0', isPushCall],
@@ -45,7 +45,10 @@ const isGuarded = createTypeChecker([
     ['+: -> +'],
 ]);
 
-const isInclude = (path) => isPush(path) || isBlock(path);
+const isInclude = createTypeChecker([
+    ['+', isPush],
+    ['+', isPushBlock],
+]);
 
 export const report = () => 'Includer should be used instead of Traverser';
 

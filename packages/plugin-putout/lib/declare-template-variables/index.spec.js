@@ -51,3 +51,13 @@ test('putout: declare-template-variables: no report: traverse', (t) => {
     t.noReport('traverse');
     t.end();
 });
+
+test('putout: declare-template-variables: no report: string-key', (t) => {
+    t.noReport('string-key');
+    t.end();
+});
+
+test('putout: declare-template-variables: no report: replace-key', (t) => {
+    t.noReport('replace-key');
+    t.end();
+});

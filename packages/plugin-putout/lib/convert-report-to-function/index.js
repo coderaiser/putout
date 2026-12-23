@@ -1,11 +1,11 @@
-import {types} from 'putout';
+import {operator} from 'putout';
 
-const {
-    isStringLiteral,
-    isTemplateLiteral,
-} = types;
+const {createTypeChecker} = operator;
 
-const check = ({__a}) => isStringLiteral(__a) || isTemplateLiteral(__a);
+const check = createTypeChecker([
+    '+: __a -> StringLiteral',
+    '+: __a -> TemplateLiteral',
+]);
 
 export const report = () => `Typeof 'report' should be a 'function'`;
 
