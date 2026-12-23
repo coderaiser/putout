@@ -1,4 +1,6 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
+
+const {createTypeChecker} = operator;
 
 const {
     isBlockStatement,
@@ -69,12 +71,7 @@ export const traverse = ({push, pathStore}) => ({
     },
 });
 
-const isLoop = ({parentPath}) => {
-    if (!parentPath)
-        return false;
-    
-    if (parentPath.isForOfStatement())
-        return true;
-    
-    return parentPath.isForInStatement();
-};
+const isLoop = createTypeChecker([
+    '+: parentPath -> ForOfStatement',
+    '+: parentPath -> ForInStatement',
+]);
