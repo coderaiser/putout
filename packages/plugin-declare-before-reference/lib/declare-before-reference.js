@@ -6,6 +6,7 @@ const {
     compareAny,
     insertBefore,
     getPathAfterRequires,
+    createTypeChecker,
 } = operator;
 
 const {
@@ -15,7 +16,6 @@ const {
     isProgram,
     isArrowFunctionExpression,
     isExportDeclaration,
-    isVariableDeclaration,
 } = types;
 
 const isArrowOrBlock = (a) => isArrowFunctionExpression(a) || isBlockStatement(a);
@@ -191,9 +191,7 @@ function checkKeys(path, referencePath) {
     return path.key < key;
 }
 
-function insideSingleDeclaration({parentPath}) {
-    if (!isVariableDeclaration(parentPath))
-        return true;
-    
-    return parentPath.node.declarations.length === 1;
-}
+const insideSingleDeclaration = createTypeChecker([
+    ['+: parentPath -> !VariableDeclaration'],
+    ['+: parentPath.node.declarations.length', '=', 1],
+]);
