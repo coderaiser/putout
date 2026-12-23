@@ -9,12 +9,12 @@ import {
     toBase64,
 } from '@putout/operator-filesystem';
 import {replaceWith, getProperty} from '@putout/operate';
+import {createTypeChecker} from '@putout/type-checker';
 
 const {
     objectExpression,
     arrayExpression,
     stringLiteral,
-    isArrayExpression,
     isStringLiteral,
     isTemplateLiteral,
     objectProperty,
@@ -143,23 +143,15 @@ function buildTree(path, list) {
     replaceWith(path, root);
 }
 
-const isTwoElementsTuple = (a) => {
-    if (!isArrayExpression(a))
-        return false;
-    
-    const {elements} = a.node;
-    
-    return elements.length === 2;
-};
+const isTwoElementsTuple = createTypeChecker([
+    ['-: -> !ArrayExpression'],
+    ['+: node.elements.length', '=', 2],
+]);
 
-const isOneElementTuple = (a) => {
-    if (!isArrayExpression(a))
-        return false;
-    
-    const {elements} = a.node;
-    
-    return elements.length === 1;
-};
+const isOneElementTuple = createTypeChecker([
+    ['-: -> !ArrayExpression'],
+    ['+: node.elements.length', '=', 1],
+]);
 
 function check(filename) {
     if (!filename.includes('/'))
