@@ -1,3 +1,7 @@
+import {operator} from 'putout';
+
+const {createTypeChecker} = operator;
+
 export const report = () => `Use arguments instead of expression`;
 
 export const include = () => [
@@ -15,19 +19,8 @@ export const fix = (path) => {
     
     path.node.params = params;
 };
-export const filter = (path) => {
-    const params = path.get('params');
-    
-    if (!params.length)
-        return false;
-    
-    const [first] = params;
-    
-    if (first.isBinaryExpression())
-        return true;
-    
-    if (first.isLogicalExpression())
-        return true;
-    
-    return first.isCallExpression();
-};
+export const filter = createTypeChecker([
+    '+: node.params.0 -> BinaryExpression',
+    '+: node.params.0 -> LogicalExpression',
+    '+: node.params.0 -> CallExpression',
+]);
