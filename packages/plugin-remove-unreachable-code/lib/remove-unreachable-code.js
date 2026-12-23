@@ -1,12 +1,11 @@
 import {types, operator} from 'putout';
 
-const {remove} = operator;
-
 const {
-    isExpressionStatement,
-    isFunctionDeclaration,
-    isBlockStatement,
-} = types;
+    createTypeChecker,
+    remove,
+} = operator;
+
+const {isFunctionDeclaration} = types;
 
 const not = (fn) => (...a) => !fn(...a);
 
@@ -45,14 +44,8 @@ export const traverse = ({push}) => ({
     },
 });
 
-function checkFirstSibling({argument, siblings}) {
-    if (argument)
-        return false;
-    
-    const [first] = siblings;
-    
-    if (isBlockStatement(first))
-        return true;
-    
-    return isExpressionStatement(first);
-}
+const checkFirstSibling = createTypeChecker([
+    '-: argument -> +',
+    '+: siblings.0 -> BlockStatement',
+    '+: siblings.0 -> ExpressionStatement',
+]);
