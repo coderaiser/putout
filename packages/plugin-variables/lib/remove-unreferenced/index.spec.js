@@ -3,6 +3,8 @@ import * as minify from '@putout/plugin-minify';
 import * as forOf from '@putout/plugin-for-of';
 import * as removeUnreferencedVariables from './index.js';
 
+const noop = () => {};
+
 const mergeVariables = minify.rules['merge-variables'];
 const forOfReduce = forOf.rules.reduce;
 
@@ -78,5 +80,22 @@ test('putout: plugin-variables: remove-unreferenced: transform: for-of-reduce', 
 
 test('putout: plugin-variables: remove-unreferenced: no report: inside-for-of', (t) => {
     t.noReport('inside-for-of');
+    t.end();
+});
+
+const markForOfReduce = {
+    report: () => '',
+    fix: noop,
+    traverse: () => ({
+        Program(path) {
+            path.__putout_for_of_reduce = true;
+        },
+    }),
+};
+
+test('putout: plugin-variables: remove-unreferenced: no transform: marked-by-reduce', (t) => {
+    t.noTransform('marked-by-reduce', {
+        'mark-for-of-reduce': markForOfReduce,
+    });
     t.end();
 });

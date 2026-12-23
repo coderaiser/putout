@@ -1,6 +1,9 @@
 import {operator} from 'putout';
 
-const {remove} = operator;
+const {
+    createTypeChecker,
+    remove,
+} = operator;
 
 export const report = () => 'Avoid unreferenced variables';
 
@@ -97,9 +100,7 @@ function getPropertyPath(path, name) {
     return propPath;
 }
 
-function isInsideForOf(path) {
-    if (path.isForOfStatement())
-        return true;
-    
-    return path.__putout_for_of_reduce;
-}
+const isInsideForOf = createTypeChecker([
+    '+: -> ForOfStatement',
+    '+: __putout_for_of_reduce -> +',
+]);
