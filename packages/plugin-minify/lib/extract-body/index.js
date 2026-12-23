@@ -1,13 +1,14 @@
 import {types, operator} from 'putout';
 
 const {
-    isExpressionStatement,
     isReturnStatement,
-    isArrowFunctionExpression,
+    isFunction,
 } = types;
 
-const {replaceWith} = operator;
-const isArrow = isArrowFunctionExpression;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid blocks with one statement`;
 
@@ -25,32 +26,15 @@ export const include = () => [
     'BlockStatement',
 ];
 
-export const filter = ({node, parentPath}) => {
-    const {body} = node;
-    
-    if (body.length !== 1)
-        return false;
-    
-    if (parentPath.isFunction() && !parentPath.isArrowFunctionExpression())
-        return false;
-    
-    if (parentPath.isTryStatement())
-        return false;
-    
-    if (parentPath.isCatchClause())
-        return false;
-    
-    const [first] = body;
-    
-    return !isArrow(parentPath) || expressionOrReturn(first);
-};
-
-const expressionOrReturn = (node) => {
-    if (isExpressionStatement(node))
-        return true;
-    
-    return isReturnStatement(node);
-};
+export const filter = createTypeChecker([
+    ['-: node.body.length', '!=', 1],
+    ['-: parentPath -> TryStatement'],
+    ['-: parentPath -> CatchClause'],
+    ['+: parentPath -> !', isFunction],
+    ['-: parentPath -> !ArrowFunctionExpression'],
+    ['+: node.body.0 -> ExpressionStatement'],
+    ['+: node.body.0 -> ReturnStatement'],
+]);
 
 function parseExpression(node) {
     if (isReturnStatement(node))
