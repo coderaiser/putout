@@ -1,4 +1,5 @@
 import {createTest} from '@putout/test';
+import * as declareBeforeReference from '@putout/plugin-declare-before-reference';
 import * as plugin from './index.js';
 
 const test = createTest(import.meta.url, {
@@ -54,5 +55,17 @@ test('type-checker: apply: transform: path-name', (t) => {
 
 test('type-checker: apply: transform: references', (t) => {
     t.transform('references');
+    t.end();
+});
+
+const testWithDeclare = createTest(import.meta.url, {
+    plugins: [
+        ['apply', plugin],
+        ['declare-before-reference', declareBeforeReference],
+    ],
+});
+
+testWithDeclare('type-checker: apply: transform: declare-before-reference keeps order', (t) => {
+    t.transform('declared-before');
     t.end();
 });

@@ -58,21 +58,21 @@ const INVERTED = {
     '!=': '=',
 };
 
-const MULTILINE = {
+const getMultilineLoc = (line) => ({
     start: {
-        line: 1,
+        line,
     },
     end: {
-        line: 2,
+        line: line + 1,
     },
-};
+});
 
 export const report = ({name}) => `Apply type checker to '${name}'`;
 
 export const fix = ({path, name, tuples}) => {
     const array = arrayExpression(createElements(tuples));
     
-    array.loc = MULTILINE;
+    array.loc = getMultilineLoc(path.node.loc?.start.line || 1);
     
     const checker = callExpression(identifier('createTypeChecker'), [array]);
     
