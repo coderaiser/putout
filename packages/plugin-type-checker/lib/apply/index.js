@@ -1,5 +1,13 @@
 import {operator, types} from 'putout';
 
+const isLogicalType = (logical) => (item) => item.logical === logical ? item.items : item;
+const buildChainOrNegate = (isOr) => (item) => buildChain(isOr ? '+' : '-', isOr ? item : negate(item));
+const replace = (roots, segments) => (element, i) => !element || isIdentifier(element) && roots.set(element.name, [...segments, i]);
+const getAlias = (context) => (declaration) => addAlias(declaration, context);
+const transformKeyValue = ({key, value}) => [value.name, [key.name]];
+const isNestedProperty = ([key, value]) => key !== 'loc' && hasComments(value);
+const isOneDeclaration = (tuple) => tuple.length === 1;
+
 const {
     createTypeChecker,
     replaceWith,
@@ -113,7 +121,7 @@ const isTopLevel = createTypeChecker([
 ]);
 
 const createElements = (tuples) => {
-    const isPlain = tuples.every((tuple) => tuple.length === 1);
+    const isPlain = tuples.every(isOneDeclaration);
     
     return tuples.map((tuple) => {
         const elements = tuple.map(createElement);
@@ -223,7 +231,7 @@ const hasComments = (node) => {
     
     return Object
         .entries(node)
-        .some(([key, value]) => key !== 'loc' && hasComments(value));
+        .some(isNestedProperty);
 };
 
 function getRoots(params) {
@@ -245,7 +253,7 @@ function getRoots(params) {
     if (!properties?.every(isSimpleProperty))
         return null;
     
-    return new Map(properties.map(({key, value}) => [value.name, [key.name]]));
+    return new Map(properties.map(transformKeyValue));
 }
 
 const isSimpleProperty = createTypeChecker([
@@ -264,7 +272,7 @@ function addAliases({kind, declarations}, context) {
     if (kind !== 'const')
         return false;
     
-    return declarations.every((declaration) => addAlias(declaration, context));
+    return declarations.every(getAlias(context));
 }
 
 function addAlias({id, init}, context) {
@@ -308,7 +316,7 @@ function addAlias({id, init}, context) {
     }
     
     if (isArrayPattern(id))
-        return id.elements.every((element, i) => !element || isIdentifier(element) && roots.set(element.name, [...segments, i]));
+        return id.elements.every(replace(roots, segments));
     
     if (!isObjectPattern(id) || !id.properties.every(isSimpleProperty))
         return false;
@@ -412,7 +420,7 @@ function buildReturn(tree) {
     const isOr = logical === '||';
     const head = items
         .slice(0, -1)
-        .map((item) => buildChain(isOr ? '+' : '-', isOr ? item : negate(item)));
+        .map(buildChainOrNegate(isOr));
     
     const tail = buildReturn(last);
     
@@ -483,7 +491,7 @@ function negate(tree) {
 
 const group = (logical, items) => ({
     logical,
-    items: items.flatMap((item) => item.logical === logical ? item.items : item),
+    items: items.flatMap(isLogicalType(logical)),
 });
 
 const isGuard = (guard, checked) => guard.kind === 'truthy' && checked.kind === 'truthy' && !guard.not && !checked.not && checked.selector.startsWith(`${guard.selector}.`);
