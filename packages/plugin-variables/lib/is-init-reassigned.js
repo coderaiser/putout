@@ -1,5 +1,6 @@
 import {operator} from 'putout';
 
+const isValidNodePosition = (end, start) => ({node}) => node.start > end && node.start < start;
 const {getBinding} = operator;
 
 export const isInitReassigned = ({declarationPath, referencePath}) => {
@@ -16,5 +17,5 @@ export const isInitReassigned = ({declarationPath, referencePath}) => {
     const {end} = declarationPath.node;
     const {start} = referencePath.node;
     
-    return binding.constantViolations.some(({node}) => node.start > end && node.start < start);
+    return binding.constantViolations.some(isValidNodePosition(end, start));
 };
