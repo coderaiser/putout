@@ -26,7 +26,16 @@ npm i @putout/plugin-vue -D
 ```json
 {
     "processors": ["vue"],
-    "plugins": ["vue"]
+    "plugins": ["vue"],
+    "rules": {
+        "vue/apply-define-async-component": "on",
+        "vue/convert-set": "on",
+        "vue/convert-to-pseudo-class": "on",
+        "vue/convert-transition-classes": "on",
+        "vue/remove-compiler-imports": "on",
+        "vue/rename-destroy-hooks": "on",
+        "vue/rename-scoped-slots": "on"
+    }
 }
 ```
 
