@@ -1,3 +1,41 @@
+2026.12.24, v42.31.0
+
+feature:
+- 090b993be @putout/plugin-remove-unreachable-code: drop support of 🐊 < 42
+- e1da14f23 @putout/plugin-apply-arrow: drop support of 🐊 < 42
+- b86250564 @putout/operator-declare: apply type checker
+- d90adc826 @putout/plugin-variables: apply type checker
+- ff4a5ab65 @putout/plugin-remove-unused-expressions: apply type checker
+- 50824a1fd putout: apply type checker
+- b4a4329bf @putout/plugin-vue: apply type checker
+- 5bff054d0 @putout/plugin-try-catch: apply type checker
+- 967fd04c2 @putout/plugin-sql: apply type checker
+- 14a2d0ba4 @putout/plugin-spread: apply type checker
+- b556ca78b @putout/plugin-remove-unreachable-code: apply type checker
+- 61c685a71 @putout/plugin-putout: apply type checker
+- db4c55882 @putout/plugin-nodejs: apply type checker
+- 1a732075b @putout/plugin-madrun: apply type checker
+- 8288734c7 @putout/plugin-for-of: apply type checker
+- 1cc8a0bae @putout/plugin-filesystem: apply type checker
+- ba1e1be2f @putout/plugin-esm: apply type checker
+- 023604d07 @putout/plugin-declare-before-reference: apply type checker
+- c55d39be2 @putout/plugin-arguments: apply type checker
+- c3381fd13 @putout/plugin-apply-arrow: apply type checker
+- 7e9061f54 @putout/operator-regexp: apply type checker
+- f022a6f88 @putout/operate: apply type checker
+- 3459c440a eslint-plugin-putout: apply type checker
+- 417bea350 @putout/compare: apply type checker
+- b7e0e6adf @putout/plugin-type-checker: apply: add
+- b299c1a75 @putout/plugin-vue: apply type checker
+- bd00019f2 @putout/plugin-variables: apply type checker
+- a7e3ab24a @putout/plugin-putout: apply type checker
+- 6bc612520 @putout/plugin-promises: apply type checker
+- 3f09f4d72 @putout/plugin-eslint-plugin: apply type checker
+- 36e8a4f40 @putout/plugin-destructuring: apply type checker
+- cfd848746 @putout/plugin-declare-before-reference: apply type checker
+- 3f24bf1aa @putout/plugin-conditions: apply type checker
+- 3582eb66c @putout/plugin-assignment: apply type checker
+
 2026.12.23, v42.30.0
 
 fix:
