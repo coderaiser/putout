@@ -2,6 +2,7 @@
     "match": {
         "*.md{js}": {
             "putout": "off",
+            "type-checkers": "off",
             "return/simplify-boolean": "off"
         }
     }
