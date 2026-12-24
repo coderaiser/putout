@@ -4,7 +4,8 @@ import {
     operator,
 } from 'putout';
 
-const hasNestedDefaultAttribute = (a) => !isRestElement(a) && isNestedDefault(a);
+const matchesNestedDefault = (a) => !isRestElement(a) && isNestedDefault(a);
+
 const isNonBindingIdentifierKey = (bindings) => ({key}) => isIdentifier(key) && !bindings[key.name];
 
 const {
@@ -83,7 +84,7 @@ function matchNestedDefault({__a}, path) {
         return false;
     
     const {properties} = __a;
-    const index = properties.findIndex((a) => !isRestElement(a) && isNestedDefault(a));
+    const index = properties.findIndex(matchesNestedDefault);
     
     if (index < 0)
         return false;
@@ -94,7 +95,7 @@ function matchNestedDefault({__a}, path) {
     const bindings = path.scope.getAllBindings();
     
     return properties
-        .filter(hasNestedDefaultAttribute)
+        .filter(matchesNestedDefault)
         .every(isNonBindingIdentifierKey(bindings));
 }
 
