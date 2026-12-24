@@ -26,3 +26,8 @@ test('plugin-math: apply-exponentiation: transform: duplicate', (t) => {
     t.transform('duplicate');
     t.end();
 });
+
+test('plugin-math: apply-exponentiation: no report: side-effects', (t) => {
+    t.noReport('side-effects');
+    t.end();
+});
