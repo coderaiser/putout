@@ -28,6 +28,24 @@ ruleTester.run('object-property-newline', rule, {
     `,
     ],
     invalid: [{
+        code: montag`
+            {
+                const options = {img: {maxSize: 512}};
+            }
+        `,
+        output: montag`
+            {
+                const options = {
+                    img: {
+                        maxSize: 512
+                    }
+                };
+            }
+        `,
+        errors: [{
+            message: 'Keep each property on separate line',
+        }],
+    }, {
         code: `const a = {b}`,
         output: `const a = {\n    b\n}`,
         errors: [{
@@ -35,7 +53,13 @@ ruleTester.run('object-property-newline', rule, {
         }],
     }, {
         code: 'const options = {img: {maxSize: 512}};',
-        output: 'const options = {\n    img: {\n    maxSize: 512\n}\n};',
+        output: montag`
+            const options = {
+                img: {
+                    maxSize: 512
+                }
+            };
+        `,
         errors: [{
             message,
         }],

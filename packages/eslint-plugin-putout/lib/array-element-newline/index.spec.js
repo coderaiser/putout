@@ -100,15 +100,35 @@ ruleTester.run('array-element-newline', rule, {
     ],
     invalid: [{
         code: montag`
+            function f() {
+                const a = [1, 2, 3, 4, 5];
+            }
+        `,
+        output: montag`
+            function f() {
+                const a = [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ];
+            }
+        `,
+        errors: [{
+            message: 'Add newlines between array elements',
+        }],
+    }, {
+        code: montag`
             const a = [1, 2, 3, 4, 5];
         `,
         output: montag`
             const a = [
-            1,
-             2,
-             3,
-             4,
-             5
+                1,
+                2,
+                3,
+                4,
+                5
             ];
         `,
         errors: [{
@@ -118,7 +138,15 @@ ruleTester.run('array-element-newline', rule, {
         code: montag`
             const a = ['a', 'b', 'c', 'd', 'e'];
         `,
-        output: `const a = [\n'a',\n 'b',\n 'c',\n 'd',\n 'e'\n];`,
+        output: montag`
+            const a = [
+                'a',
+                'b',
+                'c',
+                'd',
+                'e'
+            ];
+        `,
         errors: [{
             message: 'Add newlines between array elements',
         }],
@@ -126,7 +154,15 @@ ruleTester.run('array-element-newline', rule, {
         code: montag`
             const a = [a, b, c, d, e];
         `,
-        output: `const a = [\na,\n b,\n c,\n d,\n e\n];`,
+        output: montag`
+            const a = [
+                a,
+                b,
+                c,
+                d,
+                e
+            ];
+        `,
         errors: [{
             message: 'Add newlines between array elements',
         }],
@@ -134,7 +170,13 @@ ruleTester.run('array-element-newline', rule, {
         code: montag`
          module.exports.include = () => ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'];
      `,
-        output: `module.exports.include = () => [\n'FunctionDeclaration',\n 'FunctionExpression',\n 'ArrowFunctionExpression'\n];`,
+        output: montag`
+            module.exports.include = () => [
+                'FunctionDeclaration',
+                'FunctionExpression',
+                'ArrowFunctionExpression'
+            ];
+        `,
         errors: [{
             message: 'Add newlines between array elements',
         }],
@@ -144,7 +186,14 @@ ruleTester.run('array-element-newline', rule, {
                 "plugins": ["n", "putout"]
             };
      `,
-        output: 'const a = {\n    "plugins": [\n"n",\n "putout"\n]\n};',
+        output: montag`
+            const a = {
+                "plugins": [
+                    "n",
+                    "putout"
+                ]
+            };
+        `,
         errors: [{
             message: 'Add newlines between array elements',
         }],

@@ -10,7 +10,7 @@ const {compare} = operator;
 export const category = 'tape';
 export const report = () => 'Remove newline before t.end()';
 
-const newlineReg = /\n( +)?\n +t.end\(\)/;
+const newlineReg = /\n(?: +)?\n( +)t.end\(\)/;
 
 export const filter = ({text, node}) => {
     if (!/^test(\.only|\.skip)?\(/.test(text))
@@ -43,7 +43,7 @@ export const filter = ({text, node}) => {
 };
 
 export const fix = ({text}) => {
-    return text.replace(newlineReg, '\n    t.end()');
+    return text.replace(newlineReg, '\n$1t.end()');
 };
 
 export const include = () => [

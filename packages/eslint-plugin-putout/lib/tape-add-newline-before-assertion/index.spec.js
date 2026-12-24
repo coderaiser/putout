@@ -42,6 +42,25 @@ ruleTester.run('remove-newline-after-default-import', rule, {
     ],
     
     invalid: [{
+        code: montag`
+            test('a', (t) => {
+                const result = 3;
+                t.equal(result, 3);
+                t.end();
+            });
+        `,
+        output: montag`
+            test('a', (t) => {
+                const result = 3;
+                
+                t.equal(result, 3);
+                t.end();
+            });
+        `,
+        errors: [{
+            message: 'Add newline before assertion',
+        }],
+    }, {
         code: [
             `test('lint: some check', (t) => {`,
             `    const result = 1 + 2;`,
@@ -49,14 +68,14 @@ ruleTester.run('remove-newline-after-default-import', rule, {
             `    t.end();`,
             `});`,
         ].join('\n'),
-        output: [
-            `test('lint: some check', (t) => {`,
-            `    const result = 1 + 2;`,
-            `   `,
-            ` t.equal(result, 3);`,
-            `    t.end();`,
-            `});`,
-        ].join('\n'),
+        output: montag`
+            test('lint: some check', (t) => {
+                const result = 1 + 2;
+                
+                t.equal(result, 3);
+                t.end();
+            });
+        `,
         errors: [{
             message: 'Add newline before assertion',
         }],

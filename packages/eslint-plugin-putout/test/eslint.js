@@ -78,10 +78,6 @@ test('eslint-plugin-putout: ts: semi', async ({process}) => {
     await process('semi');
 });
 
-test('eslint-plugin-putout: ts: indent', async ({process}) => {
-    await process('indent');
-});
-
 test('eslint-plugin-putout: space-in-parens', async ({process}) => {
     await process('space-in-parens');
 });
@@ -169,12 +165,20 @@ test('eslint-plugin-putout: remove-newline-between-declarations', async ({proces
     await process('remove-newline-between-declarations');
 });
 
-test('eslint-plugin-putout: jsx-parens', async ({process}) => {
-    await process('jsx-parens', jsx);
+test('eslint-plugin-putout: jsx-parens: off', async ({noProcess}) => {
+    await noProcess('jsx-parens', jsx);
 });
 
-test('eslint-plugin-putout: jsx-parens: ts', async ({process}) => {
-    await process('jsx-parens-ts', jsx);
+test('eslint-plugin-putout: jsx-parens: ts: off', async ({noProcess}) => {
+    await noProcess('jsx-parens-ts', jsx);
+});
+
+test('eslint-plugin-putout: indent: jsx: off', async ({noProcess}) => {
+    await noProcess('indent-jsx', jsx);
+});
+
+test('eslint-plugin-putout: ts: indent: off', async ({noProcess}) => {
+    await noProcess('indent');
 });
 
 test('eslint-plugin-putout: jsx: semi', async ({noProcess}) => {

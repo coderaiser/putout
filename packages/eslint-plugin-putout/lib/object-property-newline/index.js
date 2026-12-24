@@ -1,5 +1,5 @@
 import {types} from 'putout';
-import {isCorrectLoc} from '../common.js';
+import {isCorrectLoc, getIndent} from '../common.js';
 
 const {
     isVariableDeclarator,
@@ -48,10 +48,28 @@ export const filter = ({node}) => {
     return !isCorrectLoc(line, body);
 };
 
-export const fix = ({text}) => {
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    let depth = 0;
+    const newLine = () => `\n${indent}${'    '.repeat(depth)}`;
+    
     return text
-        .replace(/,(\s+)?/g, ',\n    ')
-        .replace(/{/g, '{\n    ')
-        .replace(/}/g, '\n}')
+        .replace(/,\s*|{\s*|\s*}/g, (token) => {
+            if (token.startsWith(','))
+                return `,${newLine()}`;
+            
+            if (token.startsWith('{')) {
+                ++depth;
+                return `{${newLine()}`;
+            }
+            
+            --depth;
+            
+            return `${newLine()}}`;
+        })
         .replace(/\n(\s+)?\n/g, '\n');
 };

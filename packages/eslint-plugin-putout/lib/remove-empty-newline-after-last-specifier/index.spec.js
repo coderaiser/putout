@@ -36,6 +36,12 @@ ruleTester.run('remove-empty-newline-after-last-specifier', rule, {
     ],
     
     invalid: [{
+        code: '{\n    push({\n        a,\n\n    });\n}',
+        output: '{\n    push({\n        a,\n    });\n}',
+        errors: [{
+            message: 'Remove newline after last specifier',
+        }],
+    }, {
         code: montag`
             import {
                 y,

@@ -77,6 +77,25 @@ ruleTester.run('add-newline-before-return', rule, {
     ],
     
     invalid: [{
+        code: montag`
+            function f() {
+                const a = 5;
+                const b = 6;
+                return a + b;
+            }
+        `,
+        output: montag`
+            function f() {
+                const a = 5;
+                const b = 6;
+                
+                return a + b;
+            }
+        `,
+        errors: [{
+            message: `Add newline before 'return'`,
+        }],
+    }, {
         code: readFixture('return'),
         output: readFixture('return-fix'),
         errors: [{

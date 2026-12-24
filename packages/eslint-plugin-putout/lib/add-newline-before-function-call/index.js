@@ -1,4 +1,5 @@
 import {types} from 'putout';
+import {getIndent} from '../common.js';
 
 const {
     isBlockStatement,
@@ -60,8 +61,13 @@ export const filter = ({text, node, getCommentsBefore, getSpacesBeforeNode}) => 
     return false;
 };
 
-export const fix = ({text}) => {
-    return `\n${text}`;
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    return `\n${indent}${text}`;
 };
 
 export const include = () => [

@@ -1,5 +1,5 @@
 import {types} from 'putout';
-import {isCorrectLoc} from '../common.js';
+import {isCorrectLoc, getIndent} from '../common.js';
 
 const {
     isImportDeclaration,
@@ -27,13 +27,19 @@ export const include = () => [
     'ImportDeclaration[specifiers.length>=2]',
 ];
 
-export const fix = ({text}) => {
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    const inner = `${indent}    `;
     const end = text.indexOf('}') + 1;
     const startText = text
         .slice(0, end)
-        .replace(/,/g, ',\n   ')
-        .replace('{', '{\n    ')
-        .replace('}', '\n}');
+        .replace(/,\s*(?=[^}\s])/g, `,\n${inner}`)
+        .replace(/{\s*/, `{\n${inner}`)
+        .replace(/\s*}/, `\n${indent}}`);
     
     const endText = text.slice(end);
     

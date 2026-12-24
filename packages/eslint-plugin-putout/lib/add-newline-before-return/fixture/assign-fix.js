@@ -5,5 +5,5 @@ function parse() {
     node.callee = Identifier('currify');
     node.arguments = [this.parseExpression()];
     
-return this.finishNode(node, 'CallExpression');
+    return this.finishNode(node, 'CallExpression');
 }

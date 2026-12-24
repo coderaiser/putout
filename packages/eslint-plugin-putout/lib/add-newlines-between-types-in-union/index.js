@@ -1,4 +1,5 @@
 import {types} from 'putout';
+import {getIndent} from '../common.js';
 
 const {isTSTypeAliasDeclaration} = types;
 
@@ -20,7 +21,16 @@ export const filter = ({text, node}) => {
     return regExp.test(text);
 };
 
-export const fix = ({text}) => '\n    | ' + text.replace(/\s\|/g, '\n    |');
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    const line = `\n${indent}    |`;
+    
+    return `${line} ${text.replace(/\s\|/g, line)}`;
+};
 
 export const include = () => [
     'TSUnionType',

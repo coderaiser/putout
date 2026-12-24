@@ -32,12 +32,29 @@ ruleTester.run('add-newlines-between-specifiers', rule, {
     invalid: [{
         code: montag`
             let a, b, c, d;
+                export {a, b, c, d}
+        `,
+        output: montag`
+            let a, b, c, d;
+                export {
+                    a,
+                    b,
+                    c,
+                    d
+                }
+        `,
+        errors: [{
+            message: 'Add newlines between specifiers',
+        }],
+    }, {
+        code: montag`
+            let a, b, c, d;
             export {a, b, c, d}
         `,
         output: montag`
             let a, b, c, d;
             export {
-            a,
+                a,
                 b,
                 c,
                 d

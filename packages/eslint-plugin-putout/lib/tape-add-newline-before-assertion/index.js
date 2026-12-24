@@ -19,8 +19,8 @@ export const filter = ({text}) => {
 };
 
 export const fix = ({text}) => {
-    const [assertion] = text.match(/\st\..*/);
-    return text.replace(assertion, `\n${assertion}`);
+    const [assertion, indent] = text.match(/\n([ \t]*)t\..*/);
+    return text.replace(assertion, `\n${indent}${assertion}`);
 };
 
 export const include = () => [

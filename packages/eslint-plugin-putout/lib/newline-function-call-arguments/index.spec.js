@@ -1,5 +1,6 @@
 import {RuleTester} from 'eslint';
 import {createPlugin} from '@putout/eslint/create-plugin';
+import {montag} from 'montag';
 import * as _rule from './index.js';
 
 const rule = createPlugin(_rule);
@@ -76,19 +77,40 @@ ruleTester.run('new-line-function-call-arguments', rule, {
     ],
     
     invalid: [{
+        code: montag`
+            {
+                const x = squad(firstArgumentName, secondArgumentName, thirdArgumentName, last);
+            }
+        `,
+        output: montag`
+            {
+                const x = squad(
+                    firstArgumentName,
+                    secondArgumentName,
+                    thirdArgumentName,
+                    last
+                );
+            }
+        `,
+        errors: [{
+            message: 'Add new line before and after arguments in a function call',
+        }],
+    }, {
         code: `
         const onConnectError = squad(superFn(connect_error),
         logWrapped(isLog, importStr),
         addUrl(colorUrl),
         getDescription);
         `,
-        output:
-            '\n        const onConnectError = squad(\n' +
-            `superFn(connect_error),
-        logWrapped(isLog,
-` +
-            'importStr),\n        addUrl(colorUrl),\n        ' +
-            'getDescription\n);\n        ',
+        output: `
+        const onConnectError = squad(
+            superFn(connect_error),
+            logWrapped(isLog,
+            importStr),
+            addUrl(colorUrl),
+            getDescription
+        );
+        `,
         errors: [{
             message: 'Add new line before and after arguments in a function call',
         }],

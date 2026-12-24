@@ -5,11 +5,6 @@ export const jsx = {
     name: 'putout: jsx',
     rules: {
         '@stylistic/no-extra-parens': 'off',
-        '@stylistic/jsx-wrap-multilines': ['error', {
-            arrow: 'parens-new-line',
-            return: 'parens-new-line',
-            declaration: 'parens-new-line',
-        }],
     },
     plugins: {
         react,

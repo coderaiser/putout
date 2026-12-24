@@ -1,5 +1,5 @@
 test('zenload: no config file', async (t) => {
-   const readFile = stub().returns(stringify([
+    const readFile = stub().returns(stringify([
         'mock-import',
     ]));
     mockImport('fs/promises', {

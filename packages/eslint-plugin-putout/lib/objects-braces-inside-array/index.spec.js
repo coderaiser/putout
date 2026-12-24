@@ -46,6 +46,26 @@ ruleTester.run('objects-braces-inside-array', rule, {
     
     invalid: [{
         code: montag`
+            {
+                const a = [
+                    {
+                        b: 1,
+                    }
+                ];
+            }
+        `,
+        output: montag`
+            {
+                const a = [{
+                    b: 1,
+                }];
+            }
+        `,
+        errors: [{
+            message: 'Keep braces on the same line with brackets',
+        }],
+    }, {
+        code: montag`
             const expected = [{
                 hello: 'world',
             }

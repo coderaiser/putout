@@ -1,3 +1,4 @@
-test('ishvara: nemesis: kernel: compile', async (t) => {
+test('a', (t) => {
 const expected = [];
+          t.end();
 });

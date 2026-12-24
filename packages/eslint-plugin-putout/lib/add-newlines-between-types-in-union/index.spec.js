@@ -88,6 +88,24 @@ ruleTesterTypescript.run('add-newlines-between-types-in-union: typescript-eslint
     ],
     invalid: [{
         code: montag`
+            namespace A {
+                type a = string | boolean | number | object;
+            }
+        `,
+        output: montag`
+            namespace A {
+                type a = 
+                    | string
+                    | boolean
+                    | number
+                    | object;
+            }
+        `,
+        errors: [{
+            message: 'Add newlines between types in union',
+        }],
+    }, {
+        code: montag`
             type a = string | boolean | number | object;
         `,
         output: montag`

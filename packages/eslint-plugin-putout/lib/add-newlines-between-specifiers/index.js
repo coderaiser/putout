@@ -1,3 +1,5 @@
+import {getIndent} from '../common.js';
+
 export const category = 'layout';
 export const report = () => 'Add newlines between specifiers';
 
@@ -5,13 +7,18 @@ export const include = () => [
     'ExportNamedDeclaration',
 ];
 
-export const fix = ({text}) => {
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    const inner = `${indent}    `;
+    
     return text
-        .replace(/,\s+/g, ',\n    ')
-        .replace(/{/g, '{\n')
-        .replace(/}/g, '\n}')
-        .replace(/{\n+/g, '{\n')
-        .replace(/\n+}/g, '\n}');
+        .replace(/,\s+/g, `,\n${inner}`)
+        .replace(/{\s*/, `{\n${inner}`)
+        .replace(/\s*}/, `\n${indent}}`);
 };
 
 export const filter = ({text, node}) => {

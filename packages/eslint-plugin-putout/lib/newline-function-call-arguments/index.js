@@ -1,3 +1,5 @@
+import {getIndent} from '../common.js';
+
 export const report = () => 'Add new line before and after arguments in a function call';
 
 export const include = () => [
@@ -32,9 +34,16 @@ export const filter = ({node, text}) => {
     return !(isOpenBracket && isCloseBracket);
 };
 
-export const fix = ({text}) => {
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    const inner = `${indent}    `;
+    
     return text
-        .replace('(', '(\n')
-        .replace(/,\s?/g, ',\n')
-        .replace(/\)$/, '\n)');
+        .replace(/\(\s*/, `(\n${inner}`)
+        .replace(/,\s*/g, `,\n${inner}`)
+        .replace(/\s*\)$/, `\n${indent})`);
 };

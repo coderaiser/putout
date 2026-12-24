@@ -8,7 +8,7 @@ export const filter = ({text}) => {
 };
 
 export const fix = ({text}) => {
-    return text.replace(regExp, '\n}');
+    return text.replace(/\n\n\s*?([ \t]*)}/, '\n$1}');
 };
 
 export const include = () => [

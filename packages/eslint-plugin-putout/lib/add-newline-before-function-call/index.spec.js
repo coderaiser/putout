@@ -112,19 +112,39 @@ ruleTester.run('add-newline-before-function-call', rule, {
     
     invalid: [{
         code: montag`
+            {
+                const a = 5;
+                const b = 4;
+                hello();
+            }
+        `,
+        output: montag`
+            {
+                const a = 5;
+                const b = 4;
+                
+                hello();
+            }
+        `,
+        errors: [{
+            message: 'Add newline before expression',
+        }],
+    }, {
+        code: montag`
             test('hello: world', (t) => {
                 const a = 5;
                 const b = 4;
                 hello();
             });
         `,
-        output:
-            `test('hello: world', (t) => {\n` +
-            '    const a = 5;\n' +
-            '    const b = 4;\n' +
-            '    \n' +
-            'hello();\n' +
-            '});',
+        output: montag`
+            test('hello: world', (t) => {
+                const a = 5;
+                const b = 4;
+                
+                hello();
+            });
+        `,
         
         errors: [{
             message: 'Add newline before expression',
@@ -139,15 +159,16 @@ ruleTester.run('add-newline-before-function-call', rule, {
                 }
             });
         `,
-        output:
-            `test('hello: world', (t) => {\n` +
-            '    if (m) {\n' +
-            '        const a = 5;\n' +
-            '        const b = 4;\n' +
-            '        \n' +
-            'hello();\n' +
-            '    }\n' +
-            '});',
+        output: montag`
+            test('hello: world', (t) => {
+                if (m) {
+                    const a = 5;
+                    const b = 4;
+                    
+                    hello();
+                }
+            });
+        `,
         errors: [{
             message: 'Add newline before expression',
         }],

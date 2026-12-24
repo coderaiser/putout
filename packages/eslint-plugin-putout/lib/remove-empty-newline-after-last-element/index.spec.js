@@ -23,6 +23,12 @@ ruleTester.run('remove-empty-newline-after-last-element', rule, {
     ],
     
     invalid: [{
+        code: '{\n    push([\n        a,\n\n    ]);\n}',
+        output: '{\n    push([\n        a,\n    ]);\n}',
+        errors: [{
+            message: 'Remove newline after last element',
+        }],
+    }, {
         code: montag`
             push([
                 a,

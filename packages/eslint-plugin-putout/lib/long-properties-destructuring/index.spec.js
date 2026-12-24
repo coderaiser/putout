@@ -54,6 +54,23 @@ ruleTester.run('long-properties-destructuring', rule, {
     ],
     
     invalid: [{
+        code: montag`
+            {
+                const {isValidIdentifier, a} = world;
+            }
+        `,
+        output: montag`
+            {
+                const {
+                    isValidIdentifier,
+                    a
+                } = world;
+            }
+        `,
+        errors: [{
+            message: 'Keep each property on separate lines when destructuring long properties',
+        }],
+    }, {
         code: `const {isValidIdentifier, a} = world;`,
         output: montag`
             const {

@@ -6,3 +6,12 @@ export const isCorrectLoc = (line, properties) => {
     
     return true;
 };
+
+export const getIndent = ({node, getText}) => {
+    const {column} = node.loc.start;
+    const [indent] = getText(node, column)
+        .slice(0, column)
+        .match(/^\s*/);
+    
+    return indent;
+};

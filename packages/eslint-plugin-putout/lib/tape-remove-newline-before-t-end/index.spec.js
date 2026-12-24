@@ -38,6 +38,23 @@ ruleTester.run('remove-newline-after-default-import', rule, {
     
     invalid: [{
         code: montag`
+            test('a', (t) => {
+                    t.equal(a, 3);
+                    
+                    t.end();
+            });
+        `,
+        output: montag`
+            test('a', (t) => {
+                    t.equal(a, 3);
+                    t.end();
+            });
+        `,
+        errors: [{
+            message: 'Remove newline before t.end()',
+        }],
+    }, {
+        code: montag`
             test.only('lint: some check', (t) => {
                 const result = 1 + 2;
                 

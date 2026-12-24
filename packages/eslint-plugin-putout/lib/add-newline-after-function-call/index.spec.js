@@ -79,6 +79,25 @@ ruleTester.run('add-newline-after-function-call', rule, {
     
     invalid: [{
         code: montag`
+            {
+                const a = 1;
+                fn();
+                const b = {c};
+            }
+        `,
+        output: montag`
+            {
+                const a = 1;
+                fn();
+                ;
+                const b = {c};
+            }
+        `,
+        errors: [{
+            message: 'Add newline after function call',
+        }],
+    }, {
+        code: montag`
             test('hello: world', (t) => {
                 hello();
                 const a = 5;
@@ -88,7 +107,7 @@ ruleTester.run('add-newline-after-function-call', rule, {
         output: montag`
             test('hello: world', (t) => {
                 hello();
-            ;
+                ;
                 const a = 5;
                 const b = 4;
             });
@@ -111,7 +130,7 @@ ruleTester.run('add-newline-after-function-call', rule, {
             test('hello: world', (t) => {
                 if (m) {
                     hello();
-            ;
+                    ;
                     const a = 5;
                     const b = 4;
                 }
@@ -131,16 +150,17 @@ ruleTester.run('add-newline-after-function-call', rule, {
                 return;
             });
         `,
-        output:
-            `test('hello: world', (t) => {\n` +
-            '    hello();\n' +
-            ';\n' +
-            '    const a = {\n' +
-            '        hello: world,\n' +
-            '    };\n' +
-            '    \n' +
-            '    return;\n' +
-            '});',
+        output: montag`
+            test('hello: world', (t) => {
+                hello();
+                ;
+                const a = {
+                    hello: world,
+                };
+                
+                return;
+            });
+        `,
         errors: [{
             message: 'Add newline after function call',
         }],
@@ -155,16 +175,17 @@ ruleTester.run('add-newline-after-function-call', rule, {
                 return;
             });
         `,
-        output:
-            `test('hello: world', (t) => {\n` +
-            '    hello();\n' +
-            ';\n' +
-            '    const a = [\n' +
-            '        "world",\n' +
-            '    ];\n' +
-            '    \n' +
-            '    return;\n' +
-            '});',
+        output: montag`
+            test('hello: world', (t) => {
+                hello();
+                ;
+                const a = [
+                    "world",
+                ];
+                
+                return;
+            });
+        `,
         errors: [{
             message: 'Add newline after function call',
         }],

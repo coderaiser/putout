@@ -1,4 +1,5 @@
 import {types} from 'putout';
+import {getIndent} from '../common.js';
 
 const {isObjectExpression} = types;
 
@@ -29,11 +30,26 @@ export const filter = ({node, text}) => {
     return isStart || isEnd || isBadMiddle;
 };
 
-export const fix = ({text}) => {
-    return text
+export const fix = ({text, node, getText}) => {
+    const indent = getIndent({
+        node,
+        getText,
+    });
+    
+    return dedent(text, indent)
         .replace('[\n', '[')
         .replace(/\[\s+{/, '[{')
         .replace(badNewlineEnd, '$1]')
         .replace(RegExp(badMiddle, 'gm'), '$1}, {')
         .replace(badEndReg, '$1}]');
 };
+
+function dedent(text, indent) {
+    const [, braceIndent = indent] = text.match(/^\[\n([ \t]*){/) || [];
+    const extra = braceIndent.length - indent.length;
+    
+    if (extra <= 0)
+        return text;
+    
+    return text.replace(RegExp(`\n[ \t]{${extra}}`, 'g'), '\n');
+}
