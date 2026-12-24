@@ -15,7 +15,7 @@ const fix = ({sortedPath}) => {
 
 const createTraverse = (name) => ({push}) => ({
     [__json]: (path) => {
-        const [sortedPath] = traverseProperties(path, 'rules');
+        const [sortedPath] = traverseProperties(path, name);
         
         if (!sortedPath)
             return;

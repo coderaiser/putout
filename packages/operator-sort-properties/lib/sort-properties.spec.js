@@ -76,3 +76,25 @@ test('putout: operator: sortProperties: __json: no property', (t) => {
     t.deepEqual(result, expected);
     t.end();
 });
+
+test('putout: operator: sortProperties: __json: name', (t) => {
+    const source = toJS(stringify({
+        scripts: {
+            test: 'tape',
+            lint: 'putout',
+        },
+    }));
+    
+    const {places} = putout(source, {
+        fix: false,
+        plugins: [
+            ['coverage', sortProperties('scripts')],
+        ],
+    });
+    
+    const result = places.map(getMessage);
+    const expected = [`Sort 'scripts'`];
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
