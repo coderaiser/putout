@@ -16,6 +16,10 @@ const fix = ({sortedPath}) => {
 const createTraverse = (name) => ({push}) => ({
     [__json]: (path) => {
         const [sortedPath] = traverseProperties(path, 'rules');
+        
+        if (!sortedPath)
+            return;
+        
         const names = sortedPath.node.value.properties.map(getName);
         const sortedNames = names.toSorted(asc);
         

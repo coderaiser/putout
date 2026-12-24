@@ -57,3 +57,22 @@ test('putout: operator: sortProperties: __json', (t) => {
     t.deepEqual(result, expected);
     t.end();
 });
+
+test('putout: operator: sortProperties: __json: no property', (t) => {
+    const source = toJS(stringify({
+        plugins: ['vue'],
+    }));
+    
+    const {places} = putout(source, {
+        fix: false,
+        plugins: [
+            ['coverage', sortProperties('rules')],
+        ],
+    });
+    
+    const result = places;
+    const expected = [];
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
