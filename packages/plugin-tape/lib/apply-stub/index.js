@@ -24,6 +24,18 @@ const isMatch = createTypeChecker([
     ['+: node.body.0 -> ThrowStatement'],
 ]);
 
+const isTestCall = createTypeChecker([
+    ['-: -> !CallExpression'],
+    ['+: node.callee ->', isTestCallee],
+]);
+
+const isStubDeclaration = createTypeChecker([
+    ['-: node.body.body.length', '!=', 0],
+    ['-: node.body.directives.length', '!=', 0],
+    ['-', isReferencedBefore],
+    ['+', isInsideTest],
+]);
+
 export const report = () => `Use 'stub()' instead of creating a function`;
 
 export const match = () => ({
@@ -31,9 +43,11 @@ export const match = () => ({
         const bodyPath = path.get('body');
         return isMatch(bodyPath);
     },
+    'function __a() {}': (vars, path) => isStubDeclaration(path),
 });
 
 export const replace = () => ({
+    'function __a() {}': 'const __a = stub()',
     'async () => __a': ({__a}) => {
         if (isUnaryExpression(__a, {operator: 'throw'}))
             return REJECTS({
@@ -51,6 +65,26 @@ export const replace = () => ({
         return 'stub().resolves(__a)';
     },
 });
+
+function isTestCallee(callee) {
+    const {name = ''} = callee.object || callee;
+    
+    return name.startsWith('test');
+}
+
+function isInsideTest(path) {
+    return Boolean(path.findParent(isTestCall));
+}
+
+function isReferencedBefore({node, scope}) {
+    const {referencePaths} = scope.parent.getBinding(node.id.name);
+    
+    return referencePaths.some(isBefore(node));
+}
+
+function isBefore(node) {
+    return (path) => path.node.start < node.start;
+}
 
 function isUsedBeforeDeclaration(path) {
     const declaratorPath = path.findParent(isVariableDeclarator);

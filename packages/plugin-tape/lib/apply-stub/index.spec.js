@@ -47,3 +47,53 @@ test('plugin-tape: apply-stub: no report: array-await', (t) => {
     t.noReport('array-await');
     t.end();
 });
+
+test('plugin-tape: apply-stub: transform: declaration', (t) => {
+    t.transform('declaration');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-body', (t) => {
+    t.noReport('declaration-body');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-params', (t) => {
+    t.noReport('declaration-params');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-async', (t) => {
+    t.noReport('declaration-async');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-generator', (t) => {
+    t.noReport('declaration-generator');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-export', (t) => {
+    t.noReport('declaration-export');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-export-default', (t) => {
+    t.noReport('declaration-export-default');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-used-before', (t) => {
+    t.noReport('declaration-used-before');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-outside-test', (t) => {
+    t.noReport('declaration-outside-test');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: declaration-directive', (t) => {
+    t.noReport('declaration-directive');
+    t.end();
+});

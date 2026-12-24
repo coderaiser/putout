@@ -236,6 +236,11 @@ const c = async () => throwError('hello');
 const d = async () => {
     throw Error('hello');
 };
+
+test('hello', (t) => {
+    function e() {}
+    t.end();
+});
 ```
 
 ### ✅ Example of correct code
@@ -245,6 +250,11 @@ const a = stub().resolves(true);
 const b = stub().resolves();
 const c = stub().rejects(Error('hello'));
 const d = stub().rejects(Error('hello'));
+
+test('hello', (t) => {
+    const e = stub();
+    t.end();
+});
 ```
 
 ## apply-with-name
