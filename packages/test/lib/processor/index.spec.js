@@ -216,5 +216,5 @@ test('putout: test: processor: process: plugins', async ({process}) => {
 });
 
 test('putout: test: processor: no process: plugins', async ({noProcess}) => {
-    await noProcess('with-options', ['eslint']);
+    await noProcess('with-options-eslint', ['eslint']);
 });

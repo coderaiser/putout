@@ -21,8 +21,8 @@ test('plugin-pyproject: set-version: transform with options', (t) => {
     t.end();
 });
 
-test('plugin-pyproject: set-version: no report: no options', (t) => {
-    t.noReport('set-version');
+test('plugin-pyproject: set-version: no report: no-options', (t) => {
+    t.noReport('no-options');
     t.end();
 });
 

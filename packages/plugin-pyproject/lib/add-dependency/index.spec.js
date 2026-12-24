@@ -56,8 +56,8 @@ test('plugin-pyproject: add-dependency: transform with options: add-dependency-e
     t.end();
 });
 
-test('plugin-pyproject: add-dependency: no report: no options', (t) => {
-    t.noReport('add-dependency');
+test('plugin-pyproject: add-dependency: no report: no-options', (t) => {
+    t.noReport('no-options');
     t.end();
 });
 

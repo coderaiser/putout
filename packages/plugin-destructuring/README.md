@@ -275,9 +275,7 @@ console.log('hello');
 ### ❌ Example of incorrect code
 
 ```js
-const {
-    user: {name} = {},
-} = overrides;
+const {user: {name} = {}} = overrides;
 
 const {
     a: {

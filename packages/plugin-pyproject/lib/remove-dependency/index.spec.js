@@ -21,8 +21,8 @@ test('plugin-pyproject: remove-dependency: transform with options', (t) => {
     t.end();
 });
 
-test('plugin-pyproject: remove-dependency: no report: no options', (t) => {
-    t.noReport('remove-dependency');
+test('plugin-pyproject: remove-dependency: no report: no-options', (t) => {
+    t.noReport('no-options');
     t.end();
 });
 

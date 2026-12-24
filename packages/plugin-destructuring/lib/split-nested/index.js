@@ -4,10 +4,14 @@ import {
     operator,
 } from 'putout';
 
+const hasNestedDefaultAttribute = (a) => !isRestElement(a) && isNestedDefault(a);
+const isNonBindingIdentifierKey = (bindings) => ({key}) => isIdentifier(key) && !bindings[key.name];
+
 const {
     insertAfter,
     createTypeChecker,
 } = operator;
+
 const {
     objectProperty,
     isObjectPattern,
@@ -90,8 +94,8 @@ function matchNestedDefault({__a}, path) {
     const bindings = path.scope.getAllBindings();
     
     return properties
-        .filter((a) => !isRestElement(a) && isNestedDefault(a))
-        .every(({key}) => isIdentifier(key) && !bindings[key.name]);
+        .filter(hasNestedDefaultAttribute)
+        .every(isNonBindingIdentifierKey(bindings));
 }
 
 function replaceNestedDefault({__a}, path) {

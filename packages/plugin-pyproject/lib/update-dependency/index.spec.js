@@ -30,8 +30,8 @@ test('plugin-pyproject: update-dependency: transform with options: exact', (t) =
     t.end();
 });
 
-test('plugin-pyproject: update-dependency: no report: no options', (t) => {
-    t.noReport('update-dependency');
+test('plugin-pyproject: update-dependency: no report: no-options', (t) => {
+    t.noReport('no-options');
     t.end();
 });
 
