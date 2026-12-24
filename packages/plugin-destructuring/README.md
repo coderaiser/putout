@@ -276,6 +276,10 @@ console.log('hello');
 
 ```js
 const {
+    user: {name} = {},
+} = overrides;
+
+const {
     a: {
         b,
     },
@@ -293,6 +297,9 @@ function f({a}) {
 ### ✅ Example of correct code
 
 ```js
+const {user = {}} = overrides;
+const {name} = user;
+
 const {a} = c;
 const {b, b: x} = a;
 

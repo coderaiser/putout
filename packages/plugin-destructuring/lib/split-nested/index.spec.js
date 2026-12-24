@@ -51,3 +51,38 @@ test('plugin-destructuring: split-nested: no transform: computed', (t) => {
     t.noTransform('computed');
     t.end();
 });
+
+test('plugin-destructuring: split-nested: transform: nested-default', (t) => {
+    t.transform('nested-default');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: no transform: default-declared', (t) => {
+    t.noTransform('default-declared');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: no transform: default-used', (t) => {
+    t.noTransform('default-used');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: no transform: default-export', (t) => {
+    t.noTransform('default-export');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: transform: nested-default-rest', (t) => {
+    t.transform('nested-default-rest');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: no transform: default-computed', (t) => {
+    t.noTransform('default-computed');
+    t.end();
+});
+
+test('plugin-destructuring: split-nested: no transform: default-object', (t) => {
+    t.noTransform('default-object');
+    t.end();
+});
