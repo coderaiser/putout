@@ -239,6 +239,7 @@ const d = async () => {
 
 test('hello', (t) => {
     function e() {}
+    
     t.end();
 });
 ```

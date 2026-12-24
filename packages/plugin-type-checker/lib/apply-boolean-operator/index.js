@@ -73,5 +73,7 @@ const isNotZeroLength = (first, checker, value) => {
     if (!value || !isStringLiteral(checker.node, {value: '!='}))
         return false;
     
-    return isNumericLiteral(value.node, {value: 0}) && LENGTH.test(first.node.value);
+    return isNumericLiteral(value.node, {
+        value: 0,
+    }) && LENGTH.test(first.node.value);
 };

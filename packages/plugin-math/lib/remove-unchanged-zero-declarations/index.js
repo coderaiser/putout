@@ -17,7 +17,7 @@ const isZeroDeclarator = createTypeChecker([
 
 const isSupportedBinding = createTypeChecker([
     ['-: constantViolations.length', '>', 0],
-    ['+: referencePaths.length', '!=', 0],
+    ['+: referencePaths.length -> +'],
 ]);
 
 const isSupportedReference = createTypeChecker([
