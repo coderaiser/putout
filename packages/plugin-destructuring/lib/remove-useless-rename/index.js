@@ -4,6 +4,7 @@ const {
     isIdentifier,
     isObjectProperty,
 } = types;
+
 const {rename, getBinding} = operator;
 
 export const report = () => `Avoid useless destructuring rename`;
