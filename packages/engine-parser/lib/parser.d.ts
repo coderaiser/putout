@@ -53,4 +53,5 @@ export namespace template {
     }
     export namespace program {
         export function ast(source: string, options?: Record<string, unknown>): Node;
-    }}
+    }
+}

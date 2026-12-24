@@ -5,20 +5,20 @@ export function compare(path: string | Node | {
 }, template: string | Node | {
     node: Node;
 }, options?: {
-        findUp?: boolean;
-    }, equal?: (a: Node, b: Node) => void): boolean;
+    findUp?: boolean;
+}, equal?: (a: Node, b: Node) => void): boolean;
 
 export function compareAny(path: string | Node | {
     node: Node;
 }, templateNodes: string | Node | (string | Node)[], options?: {
-        findUp?: boolean;
-    }): boolean;
+    findUp?: boolean;
+}): boolean;
 
 export function compareAll(path: string | Node | {
     node: Node;
 }, templateNodes: string | Node | (string | Node)[], options?: {
-        findUp?: boolean;
-    }): boolean;
+    findUp?: boolean;
+}): boolean;
 
 export function getTemplateValues(node: Node | {
     node: Node;

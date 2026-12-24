@@ -139,13 +139,13 @@ if (a > 3) {
 
 if (a > 3)
     b = 5;
-else {
+ else {
     b = 6;
 }
 
 if (a > 3)
     b = 5;
-else {
+ else {
     b = 6;
     fn();
 }
@@ -220,7 +220,7 @@ return a.b === c;
 
 ```js
 if (2 > 3)
-    ;
+;
 
 alert();
 ```
