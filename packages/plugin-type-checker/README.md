@@ -196,6 +196,7 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/053946bd01
 const isNotMarked = createTypeChecker([
     ['-: node.async', not(Boolean)],
     ['-: __putout_promises_add_missing_async', Boolean],
+    ['-: node.body.length', '!=', 0],
     ['+', Boolean],
 ]);
 ```
@@ -206,6 +207,7 @@ const isNotMarked = createTypeChecker([
 const isNotMarked = createTypeChecker([
     ['-: node.async -> -'],
     ['-: __putout_promises_add_missing_async -> +'],
+    ['-: node.body.length -> +'],
     ['+ -> +'],
 ]);
 ```

@@ -9,6 +9,8 @@ const {
     isArrayExpression,
     isIdentifier,
     isCallExpression,
+    isStringLiteral,
+    isNumericLiteral,
 } = types;
 
 export const report = ({operator}) => `Apply boolean operator: '${operator}'`;
@@ -18,7 +20,7 @@ export const fix = ({path, operator}) => {
     const {value} = first;
     
     setLiteralValue(first, `${value} -> ${operator}`);
-    path.node.elements.pop();
+    path.node.elements.splice(1);
 };
 
 export const traverse = ({push}) => ({
@@ -39,10 +41,16 @@ export const traverse = ({push}) => ({
             if (!isArrayExpression(element))
                 continue;
             
-            const [, checker] = element.get('elements');
+            const [first, checker, value] = element.get('elements');
             
             if (!checker)
                 return;
+            
+            if (isNotZeroLength(first, checker, value))
+                push({
+                    operator: '+',
+                    path: element,
+                });
             
             if (isIdentifier(checker.node, {name: 'Boolean'}))
                 push({
@@ -58,3 +66,12 @@ export const traverse = ({push}) => ({
         }
     },
 });
+
+const LENGTH = /[:.\s]length$/;
+
+const isNotZeroLength = (first, checker, value) => {
+    if (!value || !isStringLiteral(checker.node, {value: '!='}))
+        return false;
+    
+    return isNumericLiteral(value.node, {value: 0}) && LENGTH.test(first.node.value);
+};

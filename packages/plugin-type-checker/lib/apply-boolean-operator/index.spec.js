@@ -16,3 +16,13 @@ test('printer: apply-boolean-operator: transform', (t) => {
     t.transform('apply-boolean-operator');
     t.end();
 });
+
+test('type-checker: apply-boolean-operator: transform: length', (t) => {
+    t.transform('length');
+    t.end();
+});
+
+test('type-checker: apply-boolean-operator: no report: not-length', (t) => {
+    t.noReport('not-length');
+    t.end();
+});

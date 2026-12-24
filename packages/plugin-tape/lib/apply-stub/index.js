@@ -30,8 +30,8 @@ const isTestCall = createTypeChecker([
 ]);
 
 const isStubDeclaration = createTypeChecker([
-    ['-: node.body.body.length', '!=', 0],
-    ['-: node.body.directives.length', '!=', 0],
+    ['-: node.body.body.length -> +'],
+    ['-: node.body.directives.length -> +'],
     ['-', isReferencedBefore],
     ['+', isInsideTest],
 ]);
