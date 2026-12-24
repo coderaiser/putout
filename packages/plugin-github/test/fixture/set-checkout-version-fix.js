@@ -36,6 +36,9 @@ __putout_processor_yaml({
                 "name": "Bootstrap",
                 "run": "redrun bootstrap"
             }, {
+                "name": "Lint AI",
+                "uses": "coderaiser/ningen@v1"
+            }, {
                 "name": "Lint",
                 "run": "redrun lint"
             }, {

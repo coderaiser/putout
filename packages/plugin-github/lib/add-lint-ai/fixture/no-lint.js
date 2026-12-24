@@ -1,0 +1,14 @@
+__putout_processor_yaml({
+    "name": "Node CI",
+    "on": ["push"],
+    "jobs": {
+        "build": {
+            "runs-on": "ubuntu-latest",
+            "steps": [
+            {
+                "uses": "actions/checkout@v7"
+            }
+            ]
+        }
+    }
+});

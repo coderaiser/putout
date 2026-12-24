@@ -19,6 +19,7 @@ npm i @putout/plugin-github -D
 
 - ✅ [add-continue-on-error-to-add-and-commit](#add-continue-on-error-to-add-and-commit);
 - ✅ [add-continue-on-error-to-coveralls](#add-continue-on-error-to-coveralls);
+- ✅ [add-lint-ai](#add-lint-ai);
 - ✅ [add-madrun-init](#add-madrun-init);
 - ✅ [convert-npm-to-bun](#convert-npm-to-bun);
 - ✅ [convert-typos-to-typos-ai](#convert-typos-to-typos-ai);
@@ -38,6 +39,7 @@ npm i @putout/plugin-github -D
     "rules": {
         "github/add-continue-on-error-to-add-and-commit": "on",
         "github/add-continue-on-error-to-coveralls": "on",
+        "github/add-lint-ai": "on",
         "github/add-madrun-init": "on",
         "github/convert-npm-to-bun": "on",
         "github/convert-typos-to-typos-ai": "on",
@@ -391,6 +393,18 @@ You can override versions with:
   steps:
 -      uses: oven-sh/setup-bun@v1
 +      uses: oven-sh/setup-bun@v2
+```
+
+## add-lint-ai
+
+Add [ningen](https://github.com/coderaiser/ningen) action before `Lint` step.
+
+```diff
+  steps:
++   - name: Lint AI
++     uses: coderaiser/ningen@v1
+    - name: Lint
+      run: redrun fix:lint
 ```
 
 ## License

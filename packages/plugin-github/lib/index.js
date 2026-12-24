@@ -1,6 +1,7 @@
 import * as removeUselessWithFromTyposStep from './remove-useless-with-from-typos-step/index.js';
 import * as removeEmptyNeeds from './remove-empty-needs/index.js';
 import * as setContentsPermissions from './set-contents-permissions/index.js';
+import * as addLintAi from './add-lint-ai/index.js';
 import * as addMadrunInit from './add-madrun-init/index.js';
 import * as convertTyposToTyposAi from './convert-typos-to-typos-ai/index.js';
 import * as setMessageOfCommitFixes from './set-message-of-commit-fixes/index.js';
@@ -23,6 +24,7 @@ export const rules = {
     'set-message-of-commit-fixes': setMessageOfCommitFixes,
     'convert-typos-to-typos-ai': convertTyposToTyposAi,
     'add-madrun-init': addMadrunInit,
+    'add-lint-ai': addLintAi,
     'set-contents-permissions': setContentsPermissions,
     'remove-empty-needs': removeEmptyNeeds,
     'remove-useless-with-from-typos-step': removeUselessWithFromTyposStep,
