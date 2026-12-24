@@ -69,3 +69,8 @@ test('putout: plugin-variables: remove-useless: no report: increment', (t) => {
     t.noReport('increment');
     t.end();
 });
+
+test('putout: plugin-variables: remove-useless: transform: global-init', (t) => {
+    t.transform('global-init');
+    t.end();
+});
