@@ -6,17 +6,8 @@ const TYPES_EXISTS = new Set([
     '-',
 ]);
 
-const TYPES_NOT_EXISTS = new Set([
-    'ExportDeclaration',
-    'Loop',
-    'Function',
-]);
-
 export function isTypeExists(type) {
-    if (TYPES_NOT_EXISTS.has(type))
-        return false;
-    
-    if (types[`is${type}`])
+    if (types.VISITOR_KEYS[type])
         return true;
     
     return TYPES_EXISTS.has(type);

@@ -51,3 +51,8 @@ test('printer: merge-tuples: no report: loop', (t) => {
     t.noReport('loop');
     t.end();
 });
+
+test('printer: merge-tuples: transform: alias', (t) => {
+    t.transform('alias');
+    t.end();
+});
