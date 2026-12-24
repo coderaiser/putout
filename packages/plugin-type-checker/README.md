@@ -64,9 +64,11 @@ npm i @putout/plugin-type-checker -D
 
 ## apply
 
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/a49f9b255cbf082fc226b4e04d6737dd/6980f0e1519d7e565b2556d351dc8a305c908d10).
+
 Use a type checker instead of a top level predicate function made of `if` conditions or a boolean expression.
 
-A function is converted only when every condition and every returned value can be written as a tuple, and the result stays a boolean. A function with comments, several arguments or other statements stays as is.
+A function is converted only when every condition and every returned value can be written as a tuple, and the result stays a boolean. Local `const` declarations before the conditions are followed. A function with comments, several arguments or other statements stays as is.
 
 ☝️ *When a selector finds nothing, `-: selector -> !` fails the check without calling the function, and a selector does not throw where reading a property of `undefined` would.*
 
