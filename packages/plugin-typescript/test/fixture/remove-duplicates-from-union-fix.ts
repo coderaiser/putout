@@ -1,4 +1,4 @@
-type X = 
+type X =
     | boolean[]
     | A
     | string

@@ -28,13 +28,13 @@ const {code, places} = await processFile({
 
 // returns
 ['const {a} = b;', [{
-    rule: 'no-undef (eslint)',
-    message: '\'b\' is not defined.',
-    position: {
-        line: 2,
-        column: 13,
-    },
-}]];
+        rule: 'no-undef (eslint)',
+        message: '\'b\' is not defined.',
+        position: {
+            line: 2,
+            column: 13,
+        },
+    }]];
 ```
 
 ## configurePrinter
