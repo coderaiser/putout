@@ -59,3 +59,13 @@ test('putout: plugin-variables: remove-useless: transform: reuse-duplicate-init'
     });
     t.end();
 });
+
+test('putout: plugin-variables: remove-useless: no report: swap-variables', (t) => {
+    t.noReport('swap-variables');
+    t.end();
+});
+
+test('putout: plugin-variables: remove-useless: no report: increment', (t) => {
+    t.noReport('increment');
+    t.end();
+});

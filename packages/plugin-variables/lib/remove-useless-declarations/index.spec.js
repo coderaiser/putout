@@ -123,3 +123,8 @@ test('remove useless variables: declaration: no report: no-body', (t) => {
     t.noReport('no-body');
     t.end();
 });
+
+test('putout: plugin-variables: remove-useless-declarations: no report: swap-variables', (t) => {
+    t.noReport('swap-variables');
+    t.end();
+});
