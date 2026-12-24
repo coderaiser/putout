@@ -1,4 +1,5 @@
 import {types, operator} from 'putout';
+import {isInitReassigned} from '../is-init-reassigned.js';
 
 const {
     compare,
@@ -67,6 +68,9 @@ export const match = ({options}) => ({
             return false;
         
         if (!isSingleUse(binding.path))
+            return false;
+        
+        if (isInitReassigned({declarationPath: binding.path, referencePath: path.get('right')}))
             return false;
         
         if (compare(__a, 'module.exports'))

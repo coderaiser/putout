@@ -1,4 +1,5 @@
 import {types, operator} from 'putout';
+import {isInitReassigned} from '../is-init-reassigned.js';
 
 const {
     remove,
@@ -81,6 +82,9 @@ function check({mainPath, leftPath, rightPath, push}) {
         return;
     
     if (compare(leftPath, binding.path.node.init))
+        return;
+    
+    if (isInitReassigned({declarationPath: binding.path, referencePath: rightPath}))
         return;
     
     if (mainPath.isAssignmentExpression()) {
