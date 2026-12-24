@@ -31,3 +31,13 @@ test('destructuring: remove-useless-rename: transform', (t) => {
     t.transform('remove-useless-rename');
     t.end();
 });
+
+test('destructuring: remove-useless-rename: no report: nested', (t) => {
+    t.noReport('nested');
+    t.end();
+});
+
+test('destructuring: remove-useless-rename: no report: member', (t) => {
+    t.noReport('member');
+    t.end();
+});
