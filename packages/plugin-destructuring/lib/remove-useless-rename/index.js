@@ -1,6 +1,9 @@
 import {operator, types} from 'putout';
 
-const {isObjectProperty} = types;
+const {
+    isIdentifier,
+    isObjectProperty,
+} = types;
 const {rename, getBinding} = operator;
 
 export const report = () => `Avoid useless destructuring rename`;
@@ -18,6 +21,9 @@ export const include = () => [
 ];
 export const filter = (path) => {
     if (!isObjectProperty(path.parentPath))
+        return false;
+    
+    if (!isIdentifier(path.node.left))
         return false;
     
     if (path.parentPath.node.shorthand)
