@@ -82,6 +82,10 @@ test('eslint-config: no-prototype-builtins', async ({comparePlaces}) => {
     await comparePlaces('no-prototype-builtins', []);
 });
 
+test('eslint-config: no-indent', async ({comparePlaces}) => {
+    await comparePlaces('no-indent', []);
+});
+
 test('eslint-config: indent-switch', async ({comparePlaces}) => {
     await comparePlaces('indent-switch', []);
 });
