@@ -557,3 +557,18 @@ test('@putout/type-checker: not: not "!"', (t) => {
     t.equal(error.message, `☝️Looks like not: 'node.callee.name', it must be empty or '!' in checker: '+: -> node.callee.name'`);
     t.end();
 });
+
+test('@putout/type-checker: function as input', (t) => {
+    const isPrinter = createTypeChecker([
+        '+: printLeadingCommentLine -> +',
+    ]);
+    
+    const fn = stub();
+    
+    fn.printLeadingCommentLine = true;
+    
+    const result = isPrinter(fn);
+    
+    t.ok(result);
+    t.end();
+});

@@ -69,3 +69,28 @@ testWithDeclare('type-checker: apply: transform: declare-before-reference keeps 
     t.transform('declared-before');
     t.end();
 });
+
+const removeLoc = {
+    report: () => 'Remove loc',
+    fix: (path) => {
+        delete path.node.loc;
+    },
+    traverse: ({push}) => ({
+        FunctionDeclaration(path) {
+            if (path.node.loc)
+                push(path);
+        },
+    }),
+};
+
+const testWithoutLoc = createTest(import.meta.url, {
+    plugins: [
+        ['remove-loc', removeLoc],
+        ['apply', plugin],
+    ],
+});
+
+testWithoutLoc('type-checker: apply: transform: no loc', (t) => {
+    t.transform('no-loc');
+    t.end();
+});
