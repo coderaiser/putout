@@ -41,3 +41,8 @@ test('plugin-tape: convert-throws-to-try-catch: quotes', (t) => {
     t.transform('quotes');
     t.end();
 });
+
+test('plugin-tape: convert-throws-to-try-catch: expected-error', (t) => {
+    t.transform('expected-error');
+    t.end();
+});
