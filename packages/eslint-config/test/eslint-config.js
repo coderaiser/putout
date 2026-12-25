@@ -247,5 +247,16 @@ test('eslint-config: no-loop-test', async ({comparePlaces}) => {
 });
 
 test('eslint-config: loop-inside-test', async ({comparePlaces}) => {
-    await comparePlaces('loop-inside-test', []);
+    await comparePlaces('loop-inside-test', [{
+        message: 'Write each assertion separately instead of using a loop in test()',
+        position: {
+            column: 5,
+            line: 6,
+        },
+        rule: 'no-restricted-syntax (eslint)',
+    }]);
+});
+
+test('eslint-config: loop-inside-plugin', async ({comparePlaces}) => {
+    await comparePlaces('loop-inside-plugin', []);
 });

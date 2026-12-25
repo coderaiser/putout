@@ -212,6 +212,9 @@ export default [{
         'no-restricted-syntax': ['error', {
             selector: `Program > ${LOOPS} ${TEST_CALL}`,
             message: 'Write each test separately instead of calling test() in a loop',
+        }, {
+            selector: `${TEST_CALL} > :function > BlockStatement > ${LOOPS}`,
+            message: 'Write each assertion separately instead of using a loop in test()',
         }],
     },
 }];
