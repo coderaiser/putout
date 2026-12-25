@@ -667,3 +667,26 @@ test('putout: cli: cache: setInfo: fix', async (t) => {
     t.ok(meta.data.fix);
     t.end();
 });
+
+test('putout: cli: cache: changed: drop loaded entries', async (t) => {
+    const createEmpty = () => ({
+        getFileDescriptor: stub(),
+        reconcile: stub(),
+    });
+    
+    const loaded = createEmpty();
+    const empty = createEmpty();
+    let count = 0;
+    
+    const createFromFile = () => [loaded, empty][count++];
+    
+    const fileCache = await createCache({
+        cache: true,
+        createFromFile,
+        isChanged: stub().returns(true),
+        unlink: stub(),
+    });
+    
+    t.equal(fileCache, empty);
+    t.end();
+});

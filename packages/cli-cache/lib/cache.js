@@ -75,28 +75,36 @@ export const createCache = async (overrides = {}) => {
         murmur,
     });
     
-    assign(fileCache, {
-        getPlaces: getPlaces({
-            fileCache,
-        }),
-        getOptionsHash,
-        setInfo: setInfo({
-            fileCache,
-            getOptionsHash,
-        }),
-        canUseCache: canUseCache({
-            fileCache,
-            getOptionsHash,
-        }),
+    const {findUp} = await import('./find-up.js');
+    const extendedCache = extendCache(fileCache, getOptionsHash);
+    
+    if (!await isChanged(extendedCache, {findUp}))
+        return extendedCache;
+    
+    await tryToCatch(unlink, name);
+    
+    const emptyCache = extendCache(createFromFile(name), getOptionsHash);
+    await isChanged(emptyCache, {
+        findUp,
     });
     
-    const {findUp} = await import('./find-up.js');
-    
-    if (await isChanged(fileCache, {findUp}))
-        await tryToCatch(unlink, name);
-    
-    return fileCache;
+    return emptyCache;
 };
+
+const extendCache = (fileCache, getOptionsHash) => assign(fileCache, {
+    getPlaces: getPlaces({
+        fileCache,
+    }),
+    getOptionsHash,
+    setInfo: setInfo({
+        fileCache,
+        getOptionsHash,
+    }),
+    canUseCache: canUseCache({
+        fileCache,
+        getOptionsHash,
+    }),
+});
 
 export const _defaultCache = defaultCache;
 
