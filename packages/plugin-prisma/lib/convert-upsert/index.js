@@ -12,6 +12,8 @@ import {
     stringLiteral,
 } from '../ast.js';
 
+const getKey = ([key]) => stringLiteral(key);
+
 export const {
     report,
     include,
@@ -42,7 +44,7 @@ export const {
                 if (!isFlat(args.create) || !isFlat(args.update))
                     return null;
                 
-                const conflictOn = arrayExpression(where.plain.map(([key]) => stringLiteral(key)));
+                const conflictOn = arrayExpression(where.plain.map(getKey));
                 
                 return join(selectSteps(args.select), includeSteps(args.include), [
                     ['upsert', [

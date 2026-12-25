@@ -2,6 +2,8 @@ import {createTest} from '@putout/test/processor';
 import {montag} from 'montag';
 import {branch, merge} from '../lib/yaml.js';
 
+const getSource = ({source}) => source;
+
 const test = createTest(import.meta.url, {
     extension: 'yml',
     processors: ['yaml'],
@@ -97,7 +99,7 @@ test('putout: processor: yaml: multiple: branch and merge', (t) => {
         kind: Deployment
     ` + '\n';
     
-    const list = branch(rawSource).map(({source}) => source);
+    const list = branch(rawSource).map(getSource);
     const result = merge(rawSource, list);
     
     t.equal(result, rawSource);
@@ -105,7 +107,7 @@ test('putout: processor: yaml: multiple: branch and merge', (t) => {
 });
 
 test('putout: processor: yaml: empty', (t) => {
-    const result = branch('').map(({source}) => source);
+    const result = branch('').map(getSource);
     const expected = ['__putout_processor_yaml(null);\n'];
     
     t.deepEqual(result, expected);
@@ -121,7 +123,7 @@ test('putout: processor: yaml: multiple: empty document', (t) => {
         ---
     ` + '\n';
     
-    const list = branch(rawSource).map(({source}) => source);
+    const list = branch(rawSource).map(getSource);
     const result = merge(rawSource, list);
     
     t.equal(result, rawSource);
@@ -135,7 +137,7 @@ test('putout: processor: yaml: multiple: explicit null', (t) => {
         null
     ` + '\n';
     
-    const list = branch(rawSource).map(({source}) => source);
+    const list = branch(rawSource).map(getSource);
     const result = merge(rawSource, list);
     
     t.equal(result, rawSource);

@@ -22,6 +22,7 @@ import {
     setType,
 } from '#time';
 
+const getRule = ({rule}) => rule;
 const isUndefined = (a) => typeof a === 'undefined';
 
 const reset = () => {
@@ -37,7 +38,7 @@ const first = () => {
     return rule;
 };
 
-const getRules = ({rules}) => rules.map(({rule}) => rule);
+const getRules = ({rules}) => rules.map(getRule);
 
 test('putout: runner: time: parseTime: off', (t) => {
     const result = [

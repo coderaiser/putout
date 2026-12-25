@@ -8,6 +8,8 @@ import {
     setTime,
 } from '#time';
 
+const getPass = ({pass}) => pass;
+
 const sleep = (ms) => {
     const end = performance.now() + ms;
     
@@ -45,7 +47,7 @@ const identifiers = {
     }),
 };
 
-const getPasses = (passes) => passes.map(({pass}) => pass);
+const getPasses = (passes) => passes.map(getPass);
 
 test('putout: runner: time: setup', (t) => {
     const plugin = {

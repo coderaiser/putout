@@ -8,6 +8,7 @@ import {
     fromJS,
 } from '@putout/operator-json';
 
+const getStringifyDocumentCode = (documents) => (code, i) => stringifyDocument(code, documents[i]);
 const isYaml = (a) => !a.indexOf(__yaml_name);
 const parseRule = (a) => justKebabCase(a.replace('YAML', 'Yaml'));
 const {stringify, parse} = JSON;
@@ -40,7 +41,7 @@ export const merge = (rawSource, list) => {
     
     return list
         .filter(isYaml)
-        .map((code, i) => stringifyDocument(code, documents[i]))
+        .map(getStringifyDocumentCode(documents))
         .join('---\n');
 };
 

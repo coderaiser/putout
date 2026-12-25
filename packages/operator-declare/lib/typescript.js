@@ -2,6 +2,7 @@ import {types} from '@putout/babel';
 import {compare} from '@putout/compare';
 import {createTypeChecker} from '@putout/type-checker';
 
+const isTypeName = (name) => ({node}) => hasTypeName(name, node);
 const {isTSParameterProperty} = types;
 const {isArray} = Array;
 
@@ -41,7 +42,7 @@ export function getDecoratorCallees(path) {
     return callees;
 }
 
-export const isDeclaredType = (name, path) => Boolean(path.find(({node}) => hasTypeName(name, node)));
+export const isDeclaredType = (name, path) => Boolean(path.find(isTypeName(name)));
 
 function hasTypeName(name, {body, typeParameters}) {
     if (typeParameters)

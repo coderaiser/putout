@@ -4,6 +4,12 @@ import {
     getOtsuThreshold,
 } from './time-threshold.js';
 
+const getSize = ({size}) => size;
+
+const addSetElements = (set) => [
+    ...set,
+];
+
 // The expected value comes from an independent Python implementation.
 const MATCH = [
     0.038,
@@ -48,11 +54,9 @@ const MATCH = [
     0.215,
 ];
 
-const toArrays = (flags) => flags.map((set) => [
-    ...set,
-]);
+const toArrays = (flags) => flags.map(addSetElements);
 
-const getSizes = (flags) => flags.map(({size}) => size);
+const getSizes = (flags) => flags.map(getSize);
 
 test('putout: cli: time-threshold: fewer than 3 values', (t) => {
     const result = getOtsuThreshold([1, 2]);

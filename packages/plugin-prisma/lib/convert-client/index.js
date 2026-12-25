@@ -1,5 +1,7 @@
 import {template, operator} from 'putout';
 
+const getRule = (a) => template.ast.fresh(a);
+
 const {
     getBinding,
     replaceWith,
@@ -56,5 +58,5 @@ export const fix = (path) => {
         })`));
     }
     
-    replaceWithMultiple(path, IMPORTS.map((a) => template.ast.fresh(a)));
+    replaceWithMultiple(path, IMPORTS.map(getRule));
 };

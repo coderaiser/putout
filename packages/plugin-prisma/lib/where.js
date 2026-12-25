@@ -12,6 +12,7 @@ import {
     stringLiteral,
 } from './ast.js';
 
+const getName = ([name]) => name;
 const {createTypeChecker} = operator;
 
 const hasWildcard = ({value}) => /[%_\\]/.test(value);
@@ -69,7 +70,7 @@ const OPERATORS = {
 const getCompound = (key, value) => {
     const entries = getEntries(value);
     
-    if (!entries || entries.map(([name]) => name).join('_') !== key)
+    if (!entries || entries.map(getName).join('_') !== key)
         return null;
     
     for (const [, a] of entries) {

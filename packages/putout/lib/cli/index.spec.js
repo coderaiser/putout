@@ -33,6 +33,7 @@ const {
     STAGE,
 } = require('./exit-codes');
 
+const getTypeExtractor = ([type]) => type;
 const __filename = import.meta.filename;
 const __dirname = import.meta.dirname;
 const isLogTime = ([type, message]) => type === 'log' && String(message).startsWith('time:');
@@ -2113,7 +2114,7 @@ test('putout: cli: time: printed when places found', async (t) => {
     
     const result = order
         .slice(-2)
-        .map(([type]) => type);
+        .map(getTypeExtractor);
     
     const expected = [
         'log',
