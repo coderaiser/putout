@@ -19,6 +19,7 @@ npm i putout @putout/plugin-prisma -D
 
 - ✅ [convert-client](#convert-client);
 - ✅ [convert-connection](#convert-connection);
+- ✅ [convert-find-many](#convert-find-many);
 
 ## Config
 
@@ -26,7 +27,8 @@ npm i putout @putout/plugin-prisma -D
 {
     "rules": {
         "prisma/convert-client": "on",
-        "prisma/convert-connection": "on"
+        "prisma/convert-connection": "on",
+        "prisma/convert-find-many": "on"
     }
 }
 ```
@@ -86,6 +88,45 @@ await prisma.$disconnect();
 ```js
 await prisma.connect();
 await prisma.close();
+```
+
+## convert-find-many
+
+> A query is a chain of calls that you `await` as a whole.
+>
+> (c) [Queries](https://www.prisma.io/docs/orm/coming-from-prisma-orm-7#queries)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/81bc4fe1502b433f96615f986fc142e3/65c12e09ac35eabb94e30ae9a7efc981d4d14337).
+
+A filter value of `undefined` is an error in **Prisma 8**, check [Optional filters](https://www.prisma.io/docs/orm/fundamentals/optional-filters).
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.findMany({
+    where: {
+        age: {
+            gt: 18,
+        },
+    },
+    orderBy: {
+        createdAt: 'desc',
+    },
+    take: 10,
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma
+    .orm
+    .public
+    .User
+    .where((u) => u.age.gt(18))
+    .orderBy((u) => u.createdAt.desc())
+    .limit(10)
+    .all();
 ```
 
 ## License
