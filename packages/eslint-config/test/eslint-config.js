@@ -113,6 +113,22 @@ test('eslint-config: indent-interface-type-parameters', async ({comparePlaces}) 
     await comparePlaces('indent-interface-type-parameters', []);
 });
 
+test('eslint-config: indent-constructor-type', async ({comparePlaces}) => {
+    await comparePlaces('indent-constructor-type', []);
+});
+
+test('eslint-config: indent-call-signature', async ({comparePlaces}) => {
+    await comparePlaces('indent-call-signature', []);
+});
+
+test('eslint-config: indent-construct-signature', async ({comparePlaces}) => {
+    await comparePlaces('indent-construct-signature', []);
+});
+
+test('eslint-config: indent-empty-body-method', async ({comparePlaces}) => {
+    await comparePlaces('indent-empty-body-method', []);
+});
+
 test('eslint-config: indent-switch', async ({comparePlaces}) => {
     await comparePlaces('indent-switch', []);
 });
