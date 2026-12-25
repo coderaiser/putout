@@ -1,5 +1,7 @@
 import {types, operator} from 'putout';
 
+const isNotRemoved = (node) => (a) => compare(node, a);
+
 const {
     isIdentifier,
     isCallExpression,
@@ -62,4 +64,4 @@ const isObjectArray = (node) => {
     return false;
 };
 
-const isIterator = (node) => !isObjectArray(node) && ITERATORS.some((a) => compare(node, a));
+const isIterator = (node) => !isObjectArray(node) && ITERATORS.some(isNotRemoved(node));
