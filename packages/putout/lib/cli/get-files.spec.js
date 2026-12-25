@@ -1,4 +1,4 @@
-import {join} from 'node:path';
+import {join, normalize} from 'node:path';
 import {test, stub} from 'supertape';
 import {getFiles} from './get-files.js';
 
@@ -121,7 +121,7 @@ test('putout: getFiles: dir', async (t) => {
     const result = files.map(rmStart);
     
     const expected = [
-        'bin/putout.js',
+        normalize('bin/putout.js'),
     ];
     
     t.deepEqual(result, expected);

@@ -1,3 +1,5 @@
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {tryToCatch} from 'try-to-catch';
 import {test, stub} from 'supertape';
 import formatter from '@putout/formatter-json';
@@ -5,7 +7,7 @@ import * as processorJavaScript from '@putout/processor-javascript';
 import {simpleImport} from '../simple-import.js';
 
 test('putout: cli: runner: processor throw: raw', async (t) => {
-    const name = new URL('fixture/processor.throw', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/processor.throw', import.meta.url));
     const throwProcessor = await import('./fixture/processor-throw.js');
     
     const getOptions = stub().returns({
@@ -49,7 +51,7 @@ test('putout: cli: runner: getOptions: resolve called', async (t) => {
     
     const [args] = getOptions.args[0];
     
-    t.match(args.name, '/');
+    t.equal(args.name, resolve('1.js'));
     t.end();
 });
 
@@ -74,7 +76,7 @@ test('putout: cli: runner: ignores', async (t) => {
 });
 
 test('putout: cli: runner: processor: load', async (t) => {
-    const name = new URL('fixture/processor.throw', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/processor.throw', import.meta.url));
     const getOptions = stub().returns({
         formatter,
         dir: '.',
