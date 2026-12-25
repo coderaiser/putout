@@ -43,7 +43,7 @@ export const traverse = ({push}) => ({
         if (parentPath.isMemberExpression())
             return;
         
-        if (parentPath.isConditionalExpression())
+        if (!parentPath.isExpressionStatement())
             return;
         
         const {name} = path.node.left;

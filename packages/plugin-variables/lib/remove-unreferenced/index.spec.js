@@ -99,3 +99,8 @@ test('putout: plugin-variables: remove-unreferenced: no transform: marked-by-red
     });
     t.end();
 });
+
+test('putout: plugin-variables: remove-unreferenced: no transform: value-used', (t) => {
+    t.noTransform('value-used');
+    t.end();
+});
