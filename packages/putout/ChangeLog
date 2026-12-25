@@ -1,3 +1,32 @@
+2026.12.25, v42.32.0
+
+fix:
+- 35cd3ecfb @putout/formatter-stream: print last file errors and summary when last file is clean
+- c0398a418 @putout/formatter-stream: summary: use singular for one error and one file
+- 79b06da2a @putout/formatter-codeframe: summary: use singular for one error and one file
+- 566053932 @putout/plugin-tape: convert-throws-to-try-catch: keep assertion
+- 13864166a @putout/plugin-apply-to-sorted: iterators: use Array.from
+- 6a32a66f5 @putout/plugin-destructuring: remove-useless-rename: skip nested patterns and member expressions (#255)
+- 3bb3df516 @putout/plugin-math: apply-exponentiation: skip operands with side effects (#256)
+- 1daa55dd3 @putout/plugin-variables: remove-useless: keep value saved before reassign (#254)
+- c77c4977b @putout/operator-sort-properties: name
+- d436dbe89 @putout/operator-sort-properties: no rules
+- f917c9091 @putout/plugin-type-checker: merge-tuples: don't convert type aliases
+- ff0549482 @putout/plugin-type-checker: apply: keep line of checker, so declare-before-reference keeps order
+
+feature:
+- cd5fed382 putout: @putout/plugin-remove-unreachable-code v4.0.0
+- c90dbb46e putout: @putout/plugin-apply-arrow v4.0.0
+- 23111b20c putout: @putout/formatter-codeframe v11.0.0
+- c48ba2fc7 @putout/formatter-codeframe: drop support of 🐊 < 42
+- d0ad8eddd @putout/plugin-destructuring: split-nested: nested pattern with default
+- a03cc10b0 @putout/eslint-config: indent: off
+- f3afb8aa7 eslint-plugin-puotut: jsx-parens: off
+- 8c3952f87 @putout/plugin-github: add-lint-ai
+- acb46ee95 @putout/plugin-type-checker: apply-boolean-operator: length != 0
+- cfa10822d @putout/plugin-tape: apply-stub: function declaration
+- d371d4b34 @putout/plugin-printer: declare: add createTypeChecker
+
 2026.12.24, v42.31.0
 
 feature:
