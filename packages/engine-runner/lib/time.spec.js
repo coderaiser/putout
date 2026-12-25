@@ -37,6 +37,8 @@ const first = () => {
     return rule;
 };
 
+const getRules = ({rules}) => rules.map(({rule}) => rule);
+
 test('putout: runner: time: parseTime: off', (t) => {
     const result = [
         undefined,
@@ -611,14 +613,9 @@ test('putout: runner: time: getTime: sort by total, descending', (t) => {
     addVisit('slow', 9_000_000_000n, 0n);
     addVisit('fast', 1_000_000_000n, 0n);
     addVisit('middle', 5_000_000_000n, 0n);
-    const names = [];
-    
-    for (const {rule} of getTime().rules) {
-        names.push(rule);
-    }
+    const result = getRules(getTime());
     
     reset();
-    const result = names;
     
     const expected = [
         'slow',

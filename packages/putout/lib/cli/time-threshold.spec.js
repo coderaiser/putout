@@ -48,6 +48,12 @@ const MATCH = [
     0.215,
 ];
 
+const toArrays = (flags) => flags.map((set) => [
+    ...set,
+]);
+
+const getSizes = (flags) => flags.map(({size}) => size);
+
 test('putout: cli: time-threshold: fewer than 3 values', (t) => {
     const result = getOtsuThreshold([1, 2]);
     
@@ -208,11 +214,7 @@ test('putout: cli: time-threshold: getAnomalies: flags', (t) => {
     }];
     
     const {flags} = getAnomalies(rules);
-    const result = [];
-    
-    for (const set of flags) {
-        result.push([...set]);
-    }
+    const result = toArrays(flags);
     
     const expected = [
         ['match'],
@@ -241,11 +243,7 @@ test('putout: cli: time-threshold: getAnomalies: value that shows as 0.000s is n
     }];
     
     const {flags} = getAnomalies(rules);
-    const result = [];
-    
-    for (const set of flags) {
-        result.push(set.size);
-    }
+    const result = getSizes(flags);
     
     const expected = [
         0,

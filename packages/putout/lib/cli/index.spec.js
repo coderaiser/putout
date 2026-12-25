@@ -2111,13 +2111,9 @@ test('putout: cli: time: printed when places found', async (t) => {
         getOptions,
     });
     
-    const types = [];
-    
-    for (const [type] of order) {
-        types.push(type);
-    }
-    
-    const result = types.slice(-2);
+    const result = order
+        .slice(-2)
+        .map(([type]) => type);
     
     const expected = [
         'log',

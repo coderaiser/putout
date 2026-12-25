@@ -45,6 +45,8 @@ const identifiers = {
     }),
 };
 
+const getPasses = (passes) => passes.map(({pass}) => pass);
+
 test('putout: runner: time: setup', (t) => {
     const plugin = {
         ...identifiers,
@@ -117,11 +119,7 @@ test('putout: runner: time: passes: no fix', (t) => {
     const {passes} = run('const a = 5', identifiers);
     
     const expected = [1];
-    const result = [];
-    
-    for (const {pass} of passes) {
-        result.push(pass);
-    }
+    const result = getPasses(passes);
     
     t.deepEqual(result, expected);
     t.end();
@@ -138,11 +136,7 @@ test('putout: runner: time: passes: fix', (t) => {
     });
     
     const expected = [1, 2];
-    const result = [];
-    
-    for (const {pass} of passes) {
-        result.push(pass);
-    }
+    const result = getPasses(passes);
     
     t.deepEqual(result, expected);
     t.end();
@@ -152,14 +146,19 @@ test('putout: runner: time: files', (t) => {
     resetTime();
     setTime(true);
     
-    for (const source of ['a', 'b']) {
-        putout(source, {
-            runPlugins,
-            plugins: [
-                ['exp', identifiers],
-            ],
-        });
-    }
+    putout('a', {
+        runPlugins,
+        plugins: [
+            ['exp', identifiers],
+        ],
+    });
+    
+    putout('b', {
+        runPlugins,
+        plugins: [
+            ['exp', identifiers],
+        ],
+    });
     
     const {files} = getTime();
     
