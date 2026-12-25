@@ -52,7 +52,7 @@ Check out in 🐊[Putout Editor](https://putout.cloudcmd.io/#/gist/261a315b2f166
 import Link from 'next/link';
 
 export default function Nav() {
-        <Link href="/about">
+    <Link href="/about">
         <a>
             About
         </a>
@@ -66,7 +66,7 @@ export default function Nav() {
 import Link from 'next/link';
 
 export default function Nav() {
-        <Link href="/about">
+    <Link href="/about">
         About
     </Link>;
 }
@@ -87,10 +87,10 @@ export default function Page() {
     return (
         <>
             <Head>
-            <title>
+                <title>
                     My page title
                 </title>
-        </Head>
+            </Head>
         </>
     );
 }

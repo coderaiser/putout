@@ -92,7 +92,12 @@ export const rules = {
     '@stylistic/space-infix-ops': ['error', {
         int32Hint: false,
     }],
-    '@stylistic/indent': 'off',
+    '@stylistic/indent': ['error', 4, {
+        SwitchCase: 0,
+        ignoredNodes: [
+            'TSDeclareFunction TSTypeLiteral',
+        ],
+    }],
     '@stylistic/space-in-parens': 'error',
     '@stylistic/space-before-blocks': 'error',
     '@stylistic/space-before-function-paren': ['error', {

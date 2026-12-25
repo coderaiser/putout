@@ -173,12 +173,12 @@ test('eslint-plugin-putout: jsx-parens: ts: off', async ({noProcess}) => {
     await noProcess('jsx-parens-ts', jsx);
 });
 
-test('eslint-plugin-putout: indent: jsx: off', async ({noProcess}) => {
-    await noProcess('indent-jsx', jsx);
+test('eslint-plugin-putout: indent: jsx', async ({process}) => {
+    await process('indent-jsx', jsx);
 });
 
-test('eslint-plugin-putout: ts: indent: off', async ({noProcess}) => {
-    await noProcess('indent');
+test('eslint-plugin-putout: ts: indent', async ({process}) => {
+    await process('indent');
 });
 
 test('eslint-plugin-putout: jsx: semi', async ({noProcess}) => {

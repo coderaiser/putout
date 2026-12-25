@@ -82,8 +82,37 @@ test('eslint-config: no-prototype-builtins', async ({comparePlaces}) => {
     await comparePlaces('no-prototype-builtins', []);
 });
 
-test('eslint-config: no-indent', async ({comparePlaces}) => {
-    await comparePlaces('no-indent', []);
+test('eslint-config: indent', async ({comparePlaces}) => {
+    await comparePlaces('indent', [{
+        message: 'Expected indentation of 4 spaces but found 10.',
+        position: {
+            column: 1,
+            line: 2,
+        },
+        rule: '@stylistic/indent (eslint)',
+    }]);
+});
+
+test('eslint-config: indent-declare-function', async ({comparePlaces}) => {
+    await comparePlaces('indent-declare-function', []);
+});
+
+test('eslint-config: indent-method-signature', async ({comparePlaces}) => {
+    await comparePlaces('indent-method-signature', [{
+        message: 'Expected indentation of 12 spaces but found 8.',
+        position: {
+            column: 1,
+            line: 5,
+        },
+        rule: '@stylistic/indent (eslint)',
+    }, {
+        message: 'Expected indentation of 8 spaces but found 4.',
+        position: {
+            column: 1,
+            line: 6,
+        },
+        rule: '@stylistic/indent (eslint)',
+    }]);
 });
 
 test('eslint-config: indent-switch', async ({comparePlaces}) => {
