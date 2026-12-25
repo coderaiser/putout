@@ -86,3 +86,13 @@ test('plugin-simplify-logical-expression: no transform: jsx', (t) => {
     t.noTransform('jsx');
     t.end();
 });
+
+test('plugin-simplify-logical-expression: no transform: boolean-value', (t) => {
+    t.noTransform('boolean-value');
+    t.end();
+});
+
+test('plugin-simplify-logical-expression: transform: boolean-condition', (t) => {
+    t.transform('boolean-condition');
+    t.end();
+});

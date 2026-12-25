@@ -1,17 +1,38 @@
 import {operator} from 'putout';
 
-const {isSimple, replaceWith} = operator;
+const {
+    isSimple,
+    replaceWith,
+    createTypeChecker,
+} = operator;
+
+const is = (name) => (a) => a === name;
+
+const isUnusedRoot = createTypeChecker([
+    ['+: parentPath -> ExpressionStatement'],
+    ['+: parentPath.node.operator', '=', '!'],
+    ['-: key -> !', is('test')],
+    ['+: parentPath -> IfStatement'],
+    ['+: parentPath -> WhileStatement'],
+    ['+: parentPath -> DoWhileStatement'],
+    ['+: parentPath -> ForStatement'],
+    ['+: parentPath -> ConditionalExpression'],
+]);
+
+const isNotInsideLogical = ({parentPath}) => !parentPath.isLogicalExpression();
+
+const isValueUnused = (path) => isUnusedRoot(path.find(isNotInsideLogical));
 
 export const report = () => 'Simplify logical expression';
 
 export const match = () => ({
-    'Boolean(__a) || __b': (vars, path) => !path.parentPath.isJSXExpressionContainer(),
+    'Boolean(__a) || __b': (vars, path) => isValueUnused(path),
     '__a(__args) && __b': ({__a, __b}, path) => {
         if (path.parentPath.isJSXExpressionContainer())
             return false;
         
         if (__a.name === 'Boolean')
-            return true;
+            return isValueUnused(path);
         
         if (!path.parentPath.isExpressionStatement())
             return false;
