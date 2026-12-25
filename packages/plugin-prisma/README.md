@@ -23,6 +23,7 @@ npm i putout @putout/plugin-prisma -D
 - ✅ [convert-find-first](#convert-find-first);
 - ✅ [convert-find-many](#convert-find-many);
 - ✅ [convert-find-unique](#convert-find-unique);
+- ✅ [convert-transaction](#convert-transaction);
 
 ## Config
 
@@ -34,7 +35,8 @@ npm i putout @putout/plugin-prisma -D
         "prisma/convert-create": "on",
         "prisma/convert-find-first": "on",
         "prisma/convert-find-many": "on",
-        "prisma/convert-find-unique": "on"
+        "prisma/convert-find-unique": "on",
+        "prisma/convert-transaction": "on"
     }
 }
 ```
@@ -233,6 +235,32 @@ await prisma
         voterId,
     })
     .first();
+```
+
+## convert-transaction
+
+> Run several writes as one unit with `db.transaction(...)`: they all commit together, or they all roll back.
+>
+> (c) [Transactions](https://www.prisma.io/docs/orm/fundamentals/transactions)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/752950a34ac62271d66817c3ba77d80f/eafd317d55d7d8c9e80383d0df7d1468e7dc3c49).
+
+The array form of `$transaction()` is left as is.
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.$transaction(async (tx) => {
+    await run(tx);
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma.transaction(async (tx) => {
+    await run(tx);
+});
 ```
 
 ## License
