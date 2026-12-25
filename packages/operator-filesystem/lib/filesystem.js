@@ -2,7 +2,7 @@ import {
     join,
     basename,
     dirname,
-} from 'node:path';
+} from 'node:path/posix';
 import {types} from '@putout/babel';
 import {tryCatch} from 'try-catch';
 import {
