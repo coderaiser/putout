@@ -16,3 +16,13 @@ test('putout: apply-to-sorted: transform', (t) => {
     t.transform('apply-to-sorted');
     t.end();
 });
+
+test('putout: apply-to-sorted: transform: iterator', (t) => {
+    t.transform('iterator');
+    t.end();
+});
+
+test('putout: apply-to-sorted: transform: array', (t) => {
+    t.transform('array');
+    t.end();
+});
