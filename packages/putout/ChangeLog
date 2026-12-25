@@ -1,3 +1,10 @@
+2026.12.25, v42.32.1
+
+feature:
+- 2f4a38a28 putout: @putout/formatter-frame v10.0.0
+- a0a369ac1 @putout/formatter-frame: drop support of 🐊 < 42
+- 04da56219 @putout/formatter-frame: @putout/formatter-codeframe v11.0.0
+
 2026.12.25, v42.32.0
 
 fix:
