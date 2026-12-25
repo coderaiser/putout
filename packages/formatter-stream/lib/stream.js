@@ -37,9 +37,12 @@ export default ({name, places, index, count, filesCount, errorsCount}) => {
         return '';
     
     if (index === count - 1) {
+        const maybeErrors = errorsCount === 1 ? 'error' : 'errors';
+        const maybeFiles = filesCount === 1 ? 'file' : 'files';
+        
         const result = [
             count === 1 ? output : '',
-            bold(redBright(`✖ ${errorsCount} errors in ${filesCount} files`)),
+            bold(redBright(`✖ ${errorsCount} ${maybeErrors} in ${filesCount} ${maybeFiles}`)),
             bold(redBright('  fixable with the `--fix` option')),
         ].filter(Boolean);
         
