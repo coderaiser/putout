@@ -170,6 +170,9 @@ export const rules = {
     'yoda': 'off',
 };
 
+const LOOPS = ':matches(ForStatement, ForInStatement, ForOfStatement, WhileStatement, DoWhileStatement)';
+const TEST_CALL = ':matches(CallExpression[callee.name="test"], CallExpression[callee.object.name="test"])';
+
 export default [{
     name: '@putout/eslint-config',
     rules,
@@ -198,6 +201,18 @@ export default [{
                 globalReturn: true,
             },
         },
+    },
+}, {
+    name: '@putout/eslint-config: tests',
+    files: [
+        '**/test/**/*.{js,cjs,mjs,ts}',
+        '**/*.spec.{js,cjs,mjs,ts}',
+    ],
+    rules: {
+        'no-restricted-syntax': ['error', {
+            selector: `Program > ${LOOPS} ${TEST_CALL}`,
+            message: 'Write each test separately instead of calling test() in a loop',
+        }],
     },
 }];
 

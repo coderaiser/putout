@@ -234,3 +234,18 @@ test('eslint-config: global-return: global-return-ts', async ({comparePlaces}) =
 test('eslint-config: operator-linebreak-type-alias', async ({comparePlaces}) => {
     await comparePlaces('operator-linebreak-type-alias', []);
 });
+
+test('eslint-config: no-loop-test', async ({comparePlaces}) => {
+    await comparePlaces('no-loop-test', [{
+        message: 'Write each test separately instead of calling test() in a loop',
+        position: {
+            column: 5,
+            line: 6,
+        },
+        rule: 'no-restricted-syntax (eslint)',
+    }]);
+});
+
+test('eslint-config: loop-inside-test', async ({comparePlaces}) => {
+    await comparePlaces('loop-inside-test', []);
+});
