@@ -40,10 +40,7 @@ export const traverse = ({push}) => ({
     '__identifier = __a'(path) {
         const {parentPath} = path;
         
-        if (parentPath.isMemberExpression())
-            return;
-        
-        if (!parentPath.isExpressionStatement())
+        if (!isValueUnused(parentPath))
             return;
         
         const {name} = path.node.left;
@@ -103,4 +100,8 @@ function getPropertyPath(path, name) {
 const isInsideForOf = createTypeChecker([
     '+: -> ForOfStatement',
     '+: __putout_for_of_reduce -> +',
+]);
+
+const isValueUnused = createTypeChecker([
+    '+: -> ExpressionStatement',
 ]);
