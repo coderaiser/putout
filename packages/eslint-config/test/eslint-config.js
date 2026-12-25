@@ -98,21 +98,19 @@ test('eslint-config: indent-declare-function', async ({comparePlaces}) => {
 });
 
 test('eslint-config: indent-method-signature', async ({comparePlaces}) => {
-    await comparePlaces('indent-method-signature', [{
-        message: 'Expected indentation of 12 spaces but found 8.',
-        position: {
-            column: 1,
-            line: 5,
-        },
-        rule: '@stylistic/indent (eslint)',
-    }, {
-        message: 'Expected indentation of 8 spaces but found 4.',
-        position: {
-            column: 1,
-            line: 6,
-        },
-        rule: '@stylistic/indent (eslint)',
-    }]);
+    await comparePlaces('indent-method-signature', []);
+});
+
+test('eslint-config: indent-function-type', async ({comparePlaces}) => {
+    await comparePlaces('indent-function-type', []);
+});
+
+test('eslint-config: indent-conditional-type', async ({comparePlaces}) => {
+    await comparePlaces('indent-conditional-type', []);
+});
+
+test('eslint-config: indent-interface-type-parameters', async ({comparePlaces}) => {
+    await comparePlaces('indent-interface-type-parameters', []);
 });
 
 test('eslint-config: indent-switch', async ({comparePlaces}) => {

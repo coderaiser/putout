@@ -96,6 +96,11 @@ export const rules = {
         SwitchCase: 0,
         ignoredNodes: [
             'TSDeclareFunction TSTypeLiteral',
+            'TSMethodSignature TSTypeLiteral',
+            'TSFunctionType TSTypeLiteral',
+            'TSConditionalType',
+            'TSConditionalType > *',
+            'TSInterfaceDeclaration',
         ],
     }],
     '@stylistic/space-in-parens': 'error',
