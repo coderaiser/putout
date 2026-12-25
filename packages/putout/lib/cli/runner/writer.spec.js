@@ -165,13 +165,100 @@ function getFileCache() {
     const getPlaces = stub().returns([]);
     const reconcile = stub();
     const setInfo = stub();
+    const removeEntry = stub();
     
     const fileCache = {
         canUseCache,
         getPlaces,
         reconcile,
+        removeEntry,
         setInfo,
     };
     
     return fileCache;
 }
+
+test('putout: runner: writer: fileCache: canUseCache: fix', async (t) => {
+    const fileCache = getFileCache();
+    const options = {
+        dir: '.',
+    };
+    
+    await runWriter({
+        fix: true,
+        name: 'hello.js',
+        fileCache,
+        getOptions: stub().returns(options),
+        runProcessors: stub().returns({
+            isProcessed: true,
+            places: [],
+            processedSource: '',
+        }),
+    });
+    const args = ['hello.js', options, {
+        fix: true,
+    }];
+    
+    t.calledWith(fileCache.canUseCache, args);
+    t.end();
+});
+
+test('putout: runner: writer: fileCache: setInfo: fix: not changed', async (t) => {
+    const fileCache = getFileCache();
+    const options = {
+        dir: '.',
+    };
+    
+    await runWriter({
+        fix: true,
+        name: 'hello.js',
+        readFile: stub().returns('a'),
+        fileCache,
+        getOptions: stub().returns(options),
+        runProcessors: stub().returns({
+            isProcessed: true,
+            places: [],
+            rawSource: 'a',
+            processedSource: 'a',
+        }),
+    });
+    const args = [
+        'hello.js',
+        [],
+        options, {
+            fix: true,
+        }];
+    
+    t.calledWith(fileCache.setInfo, args);
+    t.end();
+});
+
+test('putout: runner: writer: fileCache: setInfo: fix: changed', async (t) => {
+    const fileCache = getFileCache();
+    const options = {
+        dir: '.',
+    };
+    
+    await runWriter({
+        fix: true,
+        name: 'hello.js',
+        readFile: stub().returns('a'),
+        fileCache,
+        getOptions: stub().returns(options),
+        runProcessors: stub().returns({
+            isProcessed: true,
+            places: [],
+            rawSource: 'a',
+            processedSource: 'b',
+        }),
+    });
+    const args = [
+        'hello.js',
+        [],
+        options, {
+            fix: false,
+        }];
+    
+    t.calledWith(fileCache.setInfo, args);
+    t.end();
+});

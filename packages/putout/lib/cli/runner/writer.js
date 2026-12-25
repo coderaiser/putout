@@ -72,6 +72,7 @@ export const runWriter = async (overrides = {}) => {
     
     const success = await runCache({
         trace,
+        fix,
         options,
         fileCache,
         report,
@@ -132,7 +133,9 @@ export const runWriter = async (overrides = {}) => {
     const fixable = !places.filter(isParsingError).length;
     
     if (fixable)
-        fileCache.setInfo(name, places, options);
+        fileCache.setInfo(name, places, options, {
+            fix: fix && rawSource === processedSource,
+        });
     
     return {
         places,
@@ -140,8 +143,12 @@ export const runWriter = async (overrides = {}) => {
     };
 };
 
-async function runCache({fileCache, report, write, formatterOptions, currentFormat, name, resolvedName, index, count, options, trace}) {
-    if (!fileCache.canUseCache(name, options))
+async function runCache({fileCache, report, write, formatterOptions, currentFormat, name, resolvedName, index, count, options, trace, fix}) {
+    const isCached = fileCache.canUseCache(name, options, {
+        fix,
+    });
+    
+    if (!isCached)
         return false;
     
     const places = fileCache.getPlaces(name);

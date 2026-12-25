@@ -1480,7 +1480,12 @@ test('putout: cli: fileCache: canUseCache', async (t) => {
         simpleImport,
     });
     
-    const expected = [__filename, options];
+    const expected = [
+        __filename,
+        options, {
+            fix: false,
+        },
+    ];
     
     t.calledWith(canUseCache, expected);
     t.end();
