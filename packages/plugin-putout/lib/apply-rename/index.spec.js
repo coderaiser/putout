@@ -16,3 +16,8 @@ test('packages: apply-rename: transform', (t) => {
     t.transform('apply-rename');
     t.end();
 });
+
+test('packages: apply-rename: no transform: binding', (t) => {
+    t.noTransform('binding');
+    t.end();
+});
