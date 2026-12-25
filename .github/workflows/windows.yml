@@ -1,4 +1,6 @@
 name: Windows CI
+permissions:
+  contents: write
 on:
   push:
     branches: master
