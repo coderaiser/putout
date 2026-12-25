@@ -19,6 +19,7 @@ npm i putout @putout/plugin-prisma -D
 
 - ✅ [convert-client](#convert-client);
 - ✅ [convert-connection](#convert-connection);
+- ✅ [convert-find-first](#convert-find-first);
 - ✅ [convert-find-many](#convert-find-many);
 
 ## Config
@@ -28,6 +29,7 @@ npm i putout @putout/plugin-prisma -D
     "rules": {
         "prisma/convert-client": "on",
         "prisma/convert-connection": "on",
+        "prisma/convert-find-first": "on",
         "prisma/convert-find-many": "on"
     }
 }
@@ -88,6 +90,37 @@ await prisma.$disconnect();
 ```js
 await prisma.connect();
 await prisma.close();
+```
+
+## convert-find-first
+
+> Resolve the query to the first matching row, or `null` if none matches.
+>
+> (c) [first()](https://www.prisma.io/docs/orm/reference/orm-client#first)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/4bf192df6c445d87832a7c0ca79495fd/95e1052824611451354c883712dacb0bdffb293e).
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.findFirst({
+    where: {
+        email,
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma
+    .orm
+    .public
+    .User
+    .where({
+        email,
+    })
+    .first();
 ```
 
 ## convert-find-many
