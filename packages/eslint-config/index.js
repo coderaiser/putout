@@ -104,7 +104,6 @@ export const rules = {
             'TSEmptyBodyFunctionExpression TSTypeLiteral',
             'TSConditionalType',
             'TSConditionalType > *',
-            'TSInterfaceDeclaration',
         ],
     }],
     '@stylistic/space-in-parens': 'error',

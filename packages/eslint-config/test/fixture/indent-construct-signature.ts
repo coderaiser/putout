@@ -1,5 +1,5 @@
 interface A {
-    new (a: {
+    new(a: {
         n: N;
     }, o?: {
         f: B;
