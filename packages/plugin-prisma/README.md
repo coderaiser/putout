@@ -24,6 +24,7 @@ npm i putout @putout/plugin-prisma -D
 - ✅ [convert-find-many](#convert-find-many);
 - ✅ [convert-find-unique](#convert-find-unique);
 - ✅ [convert-transaction](#convert-transaction);
+- ✅ [convert-update](#convert-update);
 
 ## Config
 
@@ -36,7 +37,8 @@ npm i putout @putout/plugin-prisma -D
         "prisma/convert-find-first": "on",
         "prisma/convert-find-many": "on",
         "prisma/convert-find-unique": "on",
-        "prisma/convert-transaction": "on"
+        "prisma/convert-transaction": "on",
+        "prisma/convert-update": "on"
     }
 }
 ```
@@ -261,6 +263,44 @@ await prisma.$transaction(async (tx) => {
 await prisma.transaction(async (tx) => {
     await run(tx);
 });
+```
+
+## convert-update
+
+> Update the first row the filter matches and return it, or `null` if none matches.
+>
+> (c) [updateFirst()](https://www.prisma.io/docs/orm/reference/orm-client#updatefirst)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/d0a50a849fb94b326f7470b57f9acbbd/f33c58ef742fa94d53b4582681ad3c09140641d6).
+
+`update()` of **Prisma 7** throws when nothing matches, `updateFirst()` returns `null`.
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.update({
+    where: {
+        id,
+    },
+    data: {
+        name,
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma
+    .orm
+    .public
+    .User
+    .where({
+        id,
+    })
+    .updateFirst({
+        name,
+    });
 ```
 
 ## License

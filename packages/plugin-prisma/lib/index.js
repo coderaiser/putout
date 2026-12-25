@@ -5,6 +5,7 @@ import * as convertFindFirst from './convert-find-first/index.js';
 import * as convertFindMany from './convert-find-many/index.js';
 import * as convertFindUnique from './convert-find-unique/index.js';
 import * as convertTransaction from './convert-transaction/index.js';
+import * as convertUpdate from './convert-update/index.js';
 
 export const rules = {
     'convert-client': convertClient,
@@ -14,4 +15,5 @@ export const rules = {
     'convert-find-many': convertFindMany,
     'convert-find-unique': convertFindUnique,
     'convert-transaction': convertTransaction,
+    'convert-update': convertUpdate,
 };
