@@ -80,9 +80,13 @@ export const replace = () => ({
         const a = path.get('callee.object');
         const b = path.get('arguments.0.params.0');
         
+        delete b.node.typeAnnotation;
+        
         return `for (const ${b} of ${a}) __c`;
     },
     'const __a = __b.map((__c) => __d)': ({__a, __b, __c, __d}, path) => {
+        delete __c.typeAnnotation;
+        
         if (isBlockStatement(__d))
             path.traverse(createVisitor(__a, __d));
         
@@ -94,7 +98,9 @@ export const replace = () => ({
         
         return 'const __a = []';
     },
-    '__a = __b.map((__c) => __d)': ({__a, __d}, path) => {
+    '__a = __b.map((__c) => __d)': ({__a, __c, __d}, path) => {
+        delete __c.typeAnnotation;
+        
         if (isBlockStatement(__d)) {
             path.traverse(createVisitor(__a, __d));
             return `{

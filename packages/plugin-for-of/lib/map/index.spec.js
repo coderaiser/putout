@@ -79,3 +79,18 @@ test('plugin-for-of: map: transform: export', (t) => {
     t.transform('export');
     t.end();
 });
+
+test('plugin-for-of: map: transform: typed', (t) => {
+    t.transform('typed');
+    t.end();
+});
+
+test('plugin-for-of: map: transform: typed-statement', (t) => {
+    t.transform('typed-statement');
+    t.end();
+});
+
+test('plugin-for-of: map: transform: typed-assign', (t) => {
+    t.transform('typed-assign');
+    t.end();
+});
