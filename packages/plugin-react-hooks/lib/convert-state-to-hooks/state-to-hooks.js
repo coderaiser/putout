@@ -14,7 +14,7 @@ export default (path) => {
         const {name} = key;
         const NAME = name;
         const SETTER = getSetter(name);
-        const VALUE = String(value.value);
+        const VALUE = value;
         
         nodes.push(buildHooks({
             NAME,

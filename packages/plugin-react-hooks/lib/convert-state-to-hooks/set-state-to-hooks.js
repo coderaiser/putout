@@ -13,7 +13,7 @@ export default (path) => {
     for (const {key, value} of properties) {
         const {name} = key;
         const SETTER = getSetter(name);
-        const VALUE = String(value.value);
+        const VALUE = value;
         
         nodes.push(buildHooks({
             SETTER,
