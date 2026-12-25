@@ -33,21 +33,18 @@ export default ({name, places, index, count, filesCount, errorsCount}) => {
             }),
         ].join('\n'));
     
-    if (!output.length)
-        return '';
+    const isLast = index === count - 1;
     
-    if (index === count - 1) {
+    if (isLast && errorsCount) {
         const maybeErrors = errorsCount === 1 ? 'error' : 'errors';
         const maybeFiles = filesCount === 1 ? 'file' : 'files';
         
-        const result = [
-            count === 1 ? output : '',
-            bold(redBright(`✖ ${errorsCount} ${maybeErrors} in ${filesCount} ${maybeFiles}`)),
-            bold(redBright('  fixable with the `--fix` option')),
-        ].filter(Boolean);
-        
-        return result.join('\n') + '\n';
+        output.push(bold(redBright(`✖ ${errorsCount} ${maybeErrors} in ${filesCount} ${maybeFiles}`)));
+        output.push(bold(redBright('  fixable with the `--fix` option')));
     }
+    
+    if (!output.length)
+        return '';
     
     return output.join('\n') + '\n';
 };

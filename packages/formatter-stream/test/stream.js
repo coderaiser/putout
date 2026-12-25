@@ -19,3 +19,7 @@ test('formatter: stream: no', async ({noFormat}) => {
 test('formatter: stream: many', async ({formatMany}) => {
     await formatMany(stream, ['var', 'var']);
 });
+
+test('formatter: stream: last is clean', async ({formatMany}) => {
+    await formatMany(stream, ['var', 'no']);
+});
