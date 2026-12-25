@@ -20,6 +20,7 @@ npm i putout @putout/plugin-prisma -D
 - ✅ [convert-client](#convert-client);
 - ✅ [convert-connection](#convert-connection);
 - ✅ [convert-create](#convert-create);
+- ✅ [convert-delete](#convert-delete);
 - ✅ [convert-find-first](#convert-find-first);
 - ✅ [convert-find-many](#convert-find-many);
 - ✅ [convert-find-unique](#convert-find-unique);
@@ -34,6 +35,7 @@ npm i putout @putout/plugin-prisma -D
         "prisma/convert-client": "on",
         "prisma/convert-connection": "on",
         "prisma/convert-create": "on",
+        "prisma/convert-delete": "on",
         "prisma/convert-find-first": "on",
         "prisma/convert-find-many": "on",
         "prisma/convert-find-unique": "on",
@@ -132,6 +134,39 @@ await prisma.orm.public.User.create({
 });
 
 await prisma.orm.public.User.createAndCount(users);
+```
+
+## convert-delete
+
+> Remove the first row the filter matches and return it, or `null` if none matches.
+>
+> (c) [deleteFirst()](https://www.prisma.io/docs/orm/reference/orm-client#deletefirst)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/d7233f4539237067a246fa90757a19dc/2feb0f05ce22b9f066bcfb069bd9e187d9c53a5a).
+
+`delete()` of **Prisma 7** throws when nothing matches, `deleteFirst()` returns `null`.
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.delete({
+    where: {
+        id,
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma
+    .orm
+    .public
+    .User
+    .where({
+        id,
+    })
+    .deleteFirst();
 ```
 
 ## convert-find-first
