@@ -24,6 +24,7 @@
     "report": "madrun report"
   },
   "dependencies": {
+    "@putout/type-checker": "^1.0.1",
     "escalade": "^3.2.0",
     "file-entry-cache": "^11.1.0",
     "find-cache-dir": "^5.0.0",

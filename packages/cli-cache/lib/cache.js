@@ -1,6 +1,7 @@
 import process from 'node:process';
 import {unlink as _unlink} from 'node:fs/promises';
 import {createFromFile as _createFromFile} from 'file-entry-cache';
+import {createTypeChecker} from '@putout/type-checker';
 import _murmur from 'imurmurhash';
 import stringify from 'json-stable-stringify-without-jsonify';
 import {tryCatch} from 'try-catch';
@@ -121,34 +122,28 @@ const setInfo = ({fileCache, getOptionsHash}) => (name, places, options, {fix} =
     meta.data.mtime = meta.mtime;
 };
 
+const isOutdated = ({meta}) => meta.mtime !== meta.data.mtime;
+const isUnfixed = ({meta}, {fix}) => fix && !meta.data.fix;
+const isOtherOptions = ({meta}, {options, getOptionsHash}) => meta.data.optionsHash !== getOptionsHash(options);
+
+const isClean = createTypeChecker([
+    ['-: -> !', Boolean],
+    ['-: changed', Boolean],
+    ['-: meta.data -> !', Boolean],
+    ['-', isOutdated],
+    ['-', isUnfixed],
+    ['-', isOtherOptions],
+    ['+: meta.data.places.length -> !', Boolean],
+]);
+
 const canUseCache = ({fileCache, getOptionsHash}) => (name, options, {fix} = {}) => {
     const descriptor = fileCache.getFileDescriptor(name);
     
-    if (!descriptor)
-        return false;
-    
-    const {changed, meta} = descriptor;
-    
-    if (changed)
-        return false;
-    
-    const {data} = meta;
-    
-    if (!data)
-        return false;
-    
-    if (meta.mtime !== data.mtime)
-        return false;
-    
-    if (fix && !data.fix)
-        return false;
-    
-    const {places, optionsHash} = data;
-    
-    if (optionsHash !== getOptionsHash(options))
-        return false;
-    
-    return !places.length;
+    return isClean(descriptor, {
+        fix,
+        options,
+        getOptionsHash,
+    });
 };
 
 const hash = (a, murmur) => murmur(a)
