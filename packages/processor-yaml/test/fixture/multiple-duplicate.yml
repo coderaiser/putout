@@ -1,0 +1,4 @@
+kind: Service
+---
+kind: Deployment
+kind: Deployment

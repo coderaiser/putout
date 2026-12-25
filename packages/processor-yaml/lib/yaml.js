@@ -18,25 +18,16 @@ export const files = [
 ];
 
 export const branch = (rawSource) => {
-    const list = [];
-    const [error, value] = tryCatch(yaml.parse, rawSource);
+    const [error, values] = tryCatch(parseAll, rawSource);
     
     if (error)
         return [];
     
-    const stringified = stringify(value, null, 2);
-    const source = toJS(stringified, __yaml);
-    
-    list.push({
-        source,
-        extension: 'json',
-    });
-    
-    return list;
+    return values.map(createBranch);
 };
 
 export const find = (rawSource) => {
-    const [error] = tryCatch(yaml.parse, rawSource);
+    const [error] = tryCatch(parseAll, rawSource);
     const places = parsePlaces({
         error,
     });
@@ -45,14 +36,54 @@ export const find = (rawSource) => {
 };
 
 export const merge = (rawSource, list) => {
-    const [first] = list.filter(isYaml);
-    const source = fromJS(first, __yaml);
+    const documents = yaml.parseAllDocuments(rawSource);
     
-    return yaml.stringify(parse(source), null, {
+    return list
+        .filter(isYaml)
+        .map((code, i) => stringifyDocument(code, documents[i]))
+        .join('---\n');
+};
+
+function parseAll(rawSource) {
+    const documents = yaml.parseAllDocuments(rawSource);
+    
+    if (!documents.length)
+        return [null];
+    
+    return documents.map(parseDocument);
+}
+
+function parseDocument(document) {
+    const [error] = document.errors;
+    
+    if (error)
+        throw error;
+    
+    return document.toJS();
+}
+
+function createBranch(value) {
+    const stringified = stringify(value, null, 2);
+    const source = toJS(stringified, __yaml);
+    
+    return {
+        source,
+        extension: 'json',
+    };
+}
+
+function stringifyDocument(code, document) {
+    const source = fromJS(code, __yaml);
+    const value = parse(source);
+    
+    if (value === null && !document?.contents?.source)
+        return '';
+    
+    return yaml.stringify(value, null, {
         indent: 2,
         lineWidth: Infinity,
     });
-};
+}
 
 function parseMessage(message) {
     const [first] = message.split('\n');
