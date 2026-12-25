@@ -1,0 +1,69 @@
+# @putout/plugin-prisma [![NPM version][NPMIMGURL]][NPMURL]
+
+[NPMIMGURL]: https://img.shields.io/npm/v/@putout/plugin-prisma.svg?style=flat&longCache=true
+[NPMURL]: https://npmjs.org/package/@putout/plugin-prisma "npm"
+
+> Prisma 8 describes your models as a contract.
+>
+> (c) [Upgrade to Prisma 8](https://www.prisma.io/docs/guides/upgrade-prisma-orm/postgresql#2-create-the-contract-from-your-schema)
+
+🐊[**Putout**](https://github.com/coderaiser/putout) plugin adds ability to migrate code from **Prisma** 6 and 7 to [**Prisma 8**](https://www.prisma.io/docs/guides/upgrade-prisma-orm/postgresql) with **PostgreSQL**.
+
+## Install
+
+```
+npm i putout @putout/plugin-prisma -D
+```
+
+## Rules
+
+- ✅ [convert-client](#convert-client);
+
+## Config
+
+```json
+{
+    "rules": {
+        "prisma/convert-client": "on"
+    }
+}
+```
+
+Queries are converted when the client is called `prisma`, `this.prisma`, or `tx` inside a transaction. Models are expected in the `public` schema. Code that reshapes a result, like `_count`, is left as is.
+
+## convert-client
+
+> Create a client with `postgres(...)` or `mongo(...)`, then read and write your models through `db.orm`.
+>
+> (c) [Setting up the client](https://www.prisma.io/docs/orm/reference/orm-client#setting-up-the-client)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/7904b8868ef6fd9c854090b6a746de0b/f64c3acc276e7ed189ad557953f25dff0b376949).
+
+Works when `PrismaClient` is created without options. The contract is read from `./prisma/contract.json`, so run `prisma contract emit` first. In **TypeScript** add the type: `contractFromJson<Contract>(contractJson)`.
+
+### ❌ Example of incorrect code
+
+```js
+import {PrismaClient} from '@prisma/client';
+
+const prisma = new PrismaClient();
+```
+
+### ✅ Example of correct code
+
+```js
+import postgres from '@prisma/orm-postgres/runtime';
+import {contractFromJson} from '@prisma/orm-postgres/static';
+import contractJson from './prisma/contract.json' with {
+    type: 'json',
+};
+
+const prisma = postgres({
+    contract: contractFromJson(contractJson),
+    url: process.env.DATABASE_URL,
+});
+```
+
+## License
+
+MIT

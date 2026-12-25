@@ -1,0 +1,11 @@
+*.spec.js
+*.config.*
+*.log
+*.lock
+
+.*
+
+test
+fixture
+scripts
+coverage
