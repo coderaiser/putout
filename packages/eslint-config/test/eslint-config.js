@@ -230,3 +230,7 @@ test('eslint-config: global-return: js: parser still rejects return in module', 
 test('eslint-config: global-return: global-return-ts', async ({comparePlaces}) => {
     await comparePlaces('global-return-ts', []);
 });
+
+test('eslint-config: operator-linebreak-type-alias', async ({comparePlaces}) => {
+    await comparePlaces('operator-linebreak-type-alias', []);
+});
