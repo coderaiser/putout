@@ -1,3 +1,45 @@
+2026.12.26, v42.33.0
+
+fix:
+- a3e370fea @putout/cli-cache: find eslint flat config without leading dot
+- f2bc42cd6 @putout/cli-cache: drop loaded entries when node_modules changed
+- bb9a4c4a8 putout: --fix: skip cache of files checked without --fix
+- 594da6cf7 @putout/cli-cache: do not trust entries checked without --fix
+- 7dbbb900f @putout/plugin-react-hooks: convert-state-to-hooks: literal values
+- 4fd583eb6 @putout/plugin-variables: remove-unreferenced: keep assignment when value is used
+- bb36a71dd @putout/plugin-logical-expressions: simplify: keep Boolean when value is used
+- 8bd923143 @putout/plugin-for-of: map: TypeScript: remove type annotation of loop variable
+- 606e243bc @putout/processor-yaml: multiple documents
+- 2160c61a6 @putout/operator-declare: TypeScript: do not declare names of local types
+
+feature:
+- 393cb6f1d putout: @putout/cli-cache v7.0.0
+- 942b7b3ed putout: @putout/plugin-labels v4.0.0
+- f4b25d376 @putout/plugin-label: drop support of 🐊 < 42
+- 18151770b putout: @putout/plugin-generators v3.0.0
+- cd1a715c7 putout: @putout/plugin-apply-dot-notation v4.0.0
+- 23ce1839e @putout/plugin-generators: drop support of 🐊 < 42
+- 40062037d @putout/plugin-apply-dot-notation: drop support of 🐊 < 42
+- 8162d2ddc @putout/plugin-type-checker: apply: convert guards with bare return
+- 914c1e2f6 @putout/eslint-config: tests: forbid loops inside test()
+- 00c8fc932 @putout/eslint-config: tests: forbid test() inside top level loops
+- 73340c3a1 @putout/plugin-prisma: add convert-count
+- 59e81efd5 @putout/plugin-prisma: add convert-upsert
+- 11dfedeb2 @putout/plugin-prisma: add convert-delete
+- d3598fd56 @putout/plugin-prisma: add convert-update
+- fceea7c6d @putout/plugin-prisma: add convert-transaction
+- d95f011da @putout/plugin-prisma: add convert-create
+- fb7689d97 @putout/plugin-prisma: add convert-find-unique
+- d57e84998 @putout/plugin-prisma: add convert-find-first
+- 295961445 @putout/plugin-prisma: add convert-find-many
+- e0d638911 @putout/plugin-prisma: add convert-connection
+- 687c029fa @putout/plugin-prisma: add convert-client
+- b0902ec72 eslint-config: indent: check TypeScript interface declaration
+- 3c9cdd312 eslint-config: indent: ignore TypeScript signatures without body
+- cdc3bbf4c eslint-config: indent: ignore TypeScript nodes printed by @putout/printer
+- dff60e0d3 eslint-config: indent: ignore nodes: TSDeclareFunction TSTypeLiteral
+- 1c4154604 @putout/operator-filesystem: windows: always use forward slashes (#257)
+
 2026.12.25, v42.32.1
 
 feature:
