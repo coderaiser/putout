@@ -1,4 +1,8 @@
 import {operator, types} from 'putout';
+import {
+    createGuardsTraverse,
+    fixGuards,
+} from './guards.js';
 
 const isLogicalType = (logical) => (item) => item.logical === logical ? item.items : item;
 const buildChainOrNegate = (isOr) => (item) => buildChain(isOr ? '+' : '-', isOr ? item : negate(item));
@@ -69,7 +73,16 @@ const getMultilineLoc = (line) => ({
 
 export const report = ({name}) => `Apply type checker to '${name}'`;
 
-export const fix = ({path, name, tuples}) => {
+export const fix = (place) => {
+    if (place.guards)
+        return fixGuards(place);
+    
+    const {
+        path,
+        name,
+        tuples,
+    } = place;
+    
     const array = arrayExpression(createElements(tuples));
     
     array.loc = getMultilineLoc(path.node.loc?.start.line || 1);
@@ -84,7 +97,20 @@ export const fix = ({path, name, tuples}) => {
     ]));
 };
 
-export const traverse = ({push}) => ({
+export const traverse = (options) => {
+    const traverseGuards = createGuardsTraverse({
+        analyzeGuards,
+        createElements,
+        hasComments,
+    });
+    
+    return {
+        ...traverseFunctions(options),
+        ...traverseGuards(options),
+    };
+};
+
+const traverseFunctions = ({push}) => ({
     'FunctionDeclaration|VariableDeclarator'(path) {
         const fnPath = path.isVariableDeclarator() ? path.get('init') : path;
         
@@ -170,6 +196,75 @@ function analyze(path, {body, params}) {
         return null;
     
     return tuples;
+}
+
+function analyzeGuards(guards, {top, param, body}) {
+    const context = {
+        path: top,
+        roots: new Map([
+            [
+                param.name,
+                [],
+            ],
+        ]),
+        literals: new Map(),
+        paths: new Set(),
+    };
+    
+    for (const statement of body.body) {
+        if (isVariableDeclaration(statement))
+            addAliases(statement, context);
+    }
+    
+    const tuples = [];
+    
+    for (const [index, guard] of guards.entries()) {
+        const tree = parseCondition(guard.node.test, context);
+        const isLast = index === guards.length - 1;
+        const branch = tree && buildGuard(tree, isLast);
+        
+        if (!branch || !isReachable(guard, branch))
+            return null;
+        
+        tuples.push(...branch);
+    }
+    
+    return tuples;
+}
+
+function buildGuard(tree, isLast) {
+    if (!isLast)
+        return buildChain('-', tree);
+    
+    const negated = negate(tree);
+    
+    if (negated && !negated.logical)
+        return buildChain('+', negated);
+    
+    const chain = buildChain('-', tree);
+    
+    return chain && [
+        ...chain,
+        [
+            toElement('+: -> +'),
+        ],
+    ];
+}
+
+function isReachable(guard, branch) {
+    for (const tuple of branch) {
+        for (const {type, value} of tuple) {
+            if (type !== 'reference')
+                continue;
+            
+            const binding = guard.scope.getBinding(value);
+            
+            if (binding && !binding.scope.path.isProgram())
+                return false;
+        }
+    }
+    
+    return true;
 }
 
 function analyzeExpression(node, context) {
@@ -610,7 +705,7 @@ function parseCall({callee, arguments: args}, context) {
         allowPath: isTypeCheck,
     });
     
-    if (selector === null || name === path.node.id.name)
+    if (selector === null || name === path.node.id?.name)
         return null;
     
     if (isTypeCheck)

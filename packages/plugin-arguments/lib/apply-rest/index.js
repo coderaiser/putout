@@ -1,4 +1,6 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
+
+const {createTypeChecker} = operator;
 
 const {
     identifier,
@@ -18,14 +20,14 @@ export const fix = ({path, paths}) => {
     }
 };
 
+const isMatch = createTypeChecker([
+    '-: node.params.length -> +',
+    '+: node.body.directives.length -> -',
+]);
+
 export const traverse = ({push}) => ({
     'FunctionExpression|FunctionDeclaration': (path) => {
-        const {directives} = path.node.body;
-        
-        if (path.node.params.length)
-            return;
-        
-        if (directives.length)
+        if (!isMatch(path))
             return;
         
         const paths = [];

@@ -26,3 +26,8 @@ test('printer: remove-useless-tuples: no report: comparison', (t) => {
     t.noReport('comparison');
     t.end();
 });
+
+test('printer: remove-useless-tuples: no report: member-callee', (t) => {
+    t.noReport('member-callee');
+    t.end();
+});

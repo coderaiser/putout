@@ -4,6 +4,7 @@ const {
     insertAfter,
     replaceWith,
     getTemplateValues,
+    createTypeChecker,
 } = operator;
 
 const {isStatement} = types;
@@ -20,14 +21,14 @@ export const fix = (path) => {
     __b.generator = true;
 };
 
+const isMatch = createTypeChecker([
+    '-: node.right -> !FunctionExpression',
+    '+: node.right.id -> +',
+]);
+
 export const traverse = ({push}) => ({
     [MULTIPLY]: (path) => {
-        const rightPath = path.get('right');
-        
-        if (!rightPath.isFunctionExpression())
-            return;
-        
-        if (!rightPath.node.id)
+        if (!isMatch(path))
             return;
         
         push(path);

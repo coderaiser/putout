@@ -46,3 +46,8 @@ test('printer: add-missing-tuples: no report: strings', (t) => {
     t.noReport('strings');
     t.end();
 });
+
+test('printer: add-missing-tuples: no report: member-callee', (t) => {
+    t.noReport('member-callee');
+    t.end();
+});

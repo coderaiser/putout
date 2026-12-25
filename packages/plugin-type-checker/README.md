@@ -92,6 +92,42 @@ const isOneImport = createTypeChecker([
 ]);
 ```
 
+Two or more guards with a bare `return` at the start of a function are converted too.
+
+### ❌ Example of incorrect code
+
+```js
+export const fix = (path) => {
+    const {parentPath} = path;
+    
+    if (parentPath.isMemberExpression())
+        return;
+    
+    if (!parentPath.isExpressionStatement())
+        return;
+    
+    path.remove();
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const isMatch = createTypeChecker([
+    '-: parentPath -> MemberExpression',
+    '+: parentPath -> ExpressionStatement',
+]);
+
+export const fix = (path) => {
+    const {parentPath} = path;
+    
+    if (!isMatch(path))
+        return;
+    
+    path.remove();
+};
+```
+
 ## add-missing-arrow
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/445ad139750e34f61ea228a6d9acde51/6b1806a6d3c05c03bbf55642672a1a2009e4e7b9).

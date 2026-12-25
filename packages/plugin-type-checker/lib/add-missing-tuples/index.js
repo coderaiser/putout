@@ -55,14 +55,15 @@ export const fix = (path) => {
     replaceWith(path, arrayExpression([node]));
 };
 
+const isMatch = createTypeChecker([
+    ['-: parentPath -> !CallExpression'],
+    ['-: parentPath.node.callee -> !Identifier'],
+    ['+: parentPath.node.callee.name', '=', 'createTypeChecker'],
+]);
+
 export const traverse = ({push}) => ({
     ArrayExpression(path) {
-        const {parentPath} = path;
-        
-        if (!isCallExpression(parentPath))
-            return;
-        
-        if (!isIdentifier(parentPath.node.callee, {name: 'createTypeChecker'}))
+        if (!isMatch(path))
             return;
         
         const elements = path.get('elements');

@@ -5,7 +5,10 @@ const {
     isIdentifier,
 } = types;
 
-const {replaceWith} = operator;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 
 export const report = ({name}) => `Label '${name}' is defined but never used`;
 
@@ -13,15 +16,17 @@ export const fix = ({path}) => {
     replaceWith(path, path.node.body);
 };
 
+const isMatch = createTypeChecker([
+    ['-', isPrevReturnWithoutArg],
+    ['+: -> !', isPrevImportAssert],
+]);
+
 export const traverse = ({push}) => ({
     LabeledStatement(path) {
         const {label} = path.node;
         const {name} = label;
         
-        if (isPrevReturnWithoutArg(path))
-            return;
-        
-        if (isPrevImportAssert(path))
+        if (!isMatch(path))
             return;
         
         if (!usedLabel({path, name}))

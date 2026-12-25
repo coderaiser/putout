@@ -1,6 +1,9 @@
 import {operator} from 'putout';
 
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Avoid 'overrides' with empty 'rules'`;
 
@@ -8,14 +11,14 @@ export const fix = (path) => {
     remove(path);
 };
 
+const isMatch = createTypeChecker([
+    ['-: node.key.value', '!=', 'rules'],
+    ['+: node.value.properties.length -> -'],
+]);
+
 export const traverse = ({push}) => ({
     ObjectProperty(path) {
-        const {key, value} = path.node;
-        
-        if (key.value !== 'rules')
-            return;
-        
-        if (value.properties.length)
+        if (!isMatch(path))
             return;
         
         const {parentPath: overridesPath} = path.parentPath.parentPath;

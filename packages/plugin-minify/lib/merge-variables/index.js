@@ -5,7 +5,11 @@ const {
     isCallExpression,
 } = types;
 
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
+
 const getNode = (a) => a.node;
 const maybeStartLine = (a) => a.node.loc?.start.line || 0;
 
@@ -19,12 +23,14 @@ export const fix = ({path, vars}) => {
     }
 };
 
+const isMatch = createTypeChecker([
+    ['-', hasAssign],
+    ['+: parentPath.node.declarations.length', '=', 1],
+]);
+
 export const traverse = ({push, uplist}) => ({
     VariableDeclarator: (path) => {
-        if (hasAssign(path))
-            return;
-        
-        if (path.parentPath.node.declarations.length !== 1)
+        if (!isMatch(path))
             return;
         
         const initPath = path.get('init');

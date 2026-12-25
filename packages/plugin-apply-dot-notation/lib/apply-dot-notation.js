@@ -1,7 +1,8 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
+
+const {createTypeChecker} = operator;
 
 const {
-    isStringLiteral,
     isValidIdentifier,
     identifier,
 } = types;
@@ -17,16 +18,18 @@ export const fix = ({value, path}) => {
     node.computed = false;
 };
 
+const isMatch = createTypeChecker([
+    ['-: node.property -> !StringLiteral'],
+    ['+: node.property.value ->', isValidIdentifier],
+]);
+
 export const traverse = ({push}) => ({
     MemberExpression(path) {
         const {node} = path;
         const {property} = node;
         const {value} = property;
         
-        if (!isStringLiteral(property))
-            return;
-        
-        if (!isValidIdentifier(value))
+        if (!isMatch(path))
             return;
         
         push({

@@ -19,6 +19,7 @@ const {
     remove,
     getProperties,
     __json,
+    createTypeChecker,
 } = operator;
 
 export const report = () => `Apply 'matchToFlat()'`;
@@ -57,12 +58,14 @@ export const fix = ({objects}) => {
     }));
 };
 
+const isMatch = createTypeChecker([
+    ['-: parentPath -> !ArrayExpression'],
+    ['+: node.properties.length', '=', 2],
+]);
+
 export const traverse = ({push, pathStore, store}) => ({
     ObjectExpression(path) {
-        if (!path.parentPath.isArrayExpression())
-            return;
-        
-        if (path.node.properties.length !== 2)
+        if (!isMatch(path))
             return;
         
         const {filesPath, rulesPath} = getProperties(path, ['files', 'rules']);

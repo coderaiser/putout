@@ -21,12 +21,14 @@ export const fix = (path) => {
     remove(path);
 };
 
+const isMatch = createTypeChecker([
+    ['-: node.value', '=', 'use strict'],
+    ['+: node.value', '!=', 'use client'],
+]);
+
 export const traverse = ({push}) => ({
     DirectiveLiteral(path) {
-        if (path.node.value === 'use strict')
-            return;
-        
-        if (path.node.value === 'use client')
+        if (!isMatch(path))
             return;
         
         push(path.parentPath);

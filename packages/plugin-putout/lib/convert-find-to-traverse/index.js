@@ -1,6 +1,9 @@
 import {types, operator} from 'putout';
 
-const {replaceWith} = operator;
+const {
+    replaceWith,
+    createTypeChecker,
+} = operator;
 
 const {
     isCallExpression,
@@ -31,15 +34,17 @@ export const fix = fixType({
     },
 });
 
+const isMatch = createTypeChecker([
+    ['-: node.right.params.length', '!=', 2],
+    ['+: node.right.body.body ->', isTraverseLastExpression],
+]);
+
 export const traverse = ({push}) => ({
     'module.exports.find = (__args) => __'(path) {
         const leftPath = path.get('left');
         const rightPath = path.get('right');
         
-        if (rightPath.node.params.length !== 2)
-            return;
-        
-        if (!isTraverseLastExpression(rightPath.node.body.body))
+        if (!isMatch(path))
             return;
         
         const traverseCallPath = getTraverseCall(rightPath);

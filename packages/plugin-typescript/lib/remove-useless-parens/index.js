@@ -1,12 +1,21 @@
 import {operator} from 'putout';
 
-const {hasParens, removeParens} = operator;
+const {
+    hasParens,
+    removeParens,
+    createTypeChecker,
+} = operator;
 
 export const report = () => 'Avoid useless parens';
 
 export const fix = (path) => {
     removeParens(path);
 };
+
+const isMatch = createTypeChecker([
+    ['-: -> !', hasParens],
+    ['+: parentPath -> !TSArrayType'],
+]);
 
 export const traverse = ({push}) => ({
     TSTypeReference(path) {
@@ -16,10 +25,7 @@ export const traverse = ({push}) => ({
         push(path);
     },
     TSUnionType(path) {
-        if (!hasParens(path))
-            return;
-        
-        if (path.parentPath.isTSArrayType())
+        if (!isMatch(path))
             return;
         
         push(path);

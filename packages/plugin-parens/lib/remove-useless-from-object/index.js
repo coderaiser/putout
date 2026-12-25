@@ -1,3 +1,7 @@
+import {operator} from 'putout';
+
+const {createTypeChecker} = operator;
+
 export const report = () => `Avoid useless parens around '{}'`;
 
 export const fix = (path) => {
@@ -6,12 +10,14 @@ export const fix = (path) => {
     };
 };
 
+const isMatch = createTypeChecker([
+    '-: node.extra -> -',
+    '+: node.extra.parenthesized -> +',
+]);
+
 export const traverse = ({push}) => ({
     ObjectExpression(path) {
-        if (!path.node.extra)
-            return;
-        
-        if (!path.node.extra.parenthesized)
+        if (!isMatch(path))
             return;
         
         if (path.parentPath.isTSAsExpression())

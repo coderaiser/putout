@@ -1,6 +1,10 @@
 import {operator} from 'putout';
 
-const {remove, insertAfter} = operator;
+const {
+    remove,
+    insertAfter,
+    createTypeChecker,
+} = operator;
 
 export const report = () => `Remove useless nested spread`;
 
@@ -13,15 +17,16 @@ export const fix = ({path, argPath}) => {
     remove(path);
 };
 
+const isMatch = createTypeChecker([
+    '-: parentPath -> CallExpression',
+    '+: node.argument -> ArrayExpression',
+]);
+
 export const traverse = ({push}) => ({
     SpreadElement(path) {
-        const {parentPath} = path;
         const argPath = path.get('argument');
         
-        if (parentPath.isCallExpression())
-            return;
-        
-        if (!argPath.isArrayExpression())
+        if (!isMatch(path))
             return;
         
         push({

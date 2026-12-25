@@ -1,9 +1,12 @@
 import {types, operator} from 'putout';
 
-const {remove} = operator;
+const {
+    remove,
+    createTypeChecker,
+} = operator;
+
 const {
     isExportNamedDeclaration,
-    isTSModuleBlock,
     isTSDeclareFunction,
 } = types;
 
@@ -13,16 +16,18 @@ export const fix = (path) => {
     remove(path);
 };
 
+const isMatch = createTypeChecker([
+    '-: parentPath.parentPath -> TSModuleBlock',
+    '+: parentPath.node.source -> -',
+]);
+
 export const traverse = ({push}) => ({
     ExportSpecifier(path) {
         const {node, scope} = path;
         const {local} = node;
         const {name} = local;
         
-        if (isTSModuleBlock(path.parentPath.parentPath))
-            return;
-        
-        if (path.parentPath.node.source)
+        if (!isMatch(path))
             return;
         
         const prev = path.parentPath.getPrevSibling();

@@ -16,3 +16,8 @@ test('putout: set-column-one: transform', (t) => {
     t.transform('set-column-one');
     t.end();
 });
+
+test('putout: set-column-one: no report: string-key', (t) => {
+    t.noReport('string-key');
+    t.end();
+});

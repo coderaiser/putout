@@ -1,7 +1,10 @@
-import {operator, types} from 'putout';
+import {operator} from 'putout';
 
-const {remove, rename} = operator;
-const {isIdentifier} = types;
+const {
+    remove,
+    rename,
+    createTypeChecker,
+} = operator;
 
 export const report = ({idName}) => `Avoid useless variable declaration with name '${idName}'`;
 
@@ -10,19 +13,19 @@ export const fix = ({path, bindingPath, initName, idName}) => {
     remove(path);
 };
 
+const isMatch = createTypeChecker([
+    '-: parentPath.parentPath -> ExportNamedDeclaration',
+    '-: node.init -> !Identifier',
+    '+: node.id -> Identifier',
+]);
+
 export const traverse = ({push}) => ({
     VariableDeclarator(path) {
-        const {node, parentPath} = path;
+        const {node} = path;
         
         const {id, init} = node;
         
-        if (parentPath.parentPath.isExportNamedDeclaration())
-            return;
-        
-        if (!isIdentifier(init))
-            return;
-        
-        if (!isIdentifier(id))
+        if (!isMatch(path))
             return;
         
         const {name} = init;

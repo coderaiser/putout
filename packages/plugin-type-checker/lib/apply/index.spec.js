@@ -94,3 +94,33 @@ testWithoutLoc('type-checker: apply: transform: no loc', (t) => {
     t.transform('no-loc');
     t.end();
 });
+
+test('type-checker: apply: transform: guards', (t) => {
+    t.transform('guards');
+    t.end();
+});
+
+test('type-checker: apply: transform: guards: guards-last', (t) => {
+    t.transform('guards-last');
+    t.end();
+});
+
+test('type-checker: apply: no report: guards: guards-skipped', (t) => {
+    t.noReport('guards-skipped');
+    t.end();
+});
+
+test('type-checker: apply: no report: guards: guards-declared', (t) => {
+    t.noReport('guards-declared');
+    t.end();
+});
+
+test('type-checker: apply: transform: guards: guards-fallback', (t) => {
+    t.transform('guards-fallback');
+    t.end();
+});
+
+testWithoutLoc('type-checker: apply: transform: guards: no loc', (t) => {
+    t.transform('guards-no-loc');
+    t.end();
+});

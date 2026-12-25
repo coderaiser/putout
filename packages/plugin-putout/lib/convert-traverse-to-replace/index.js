@@ -1,6 +1,10 @@
 import {operator} from 'putout';
 
-const {contains, superTraverse} = operator;
+const {
+    contains,
+    superTraverse,
+    createTypeChecker,
+} = operator;
 
 export const report = () => 'Replacer should be used instead of Traverser (https://git.io/JqcMn)';
 
@@ -34,18 +38,18 @@ export const replace = () => ({
     'module.exports.traverse = (__args) => __a': 'module.exports.replace = (__args) => __a',
 });
 
+const isMatch = createTypeChecker([
+    '-: parentPath -> !ObjectExpression',
+    '+: node.key -> Identifier',
+]);
+
 function check(path) {
     let hasPushCall = false;
     let hasTraverseMethod = false;
     
     superTraverse(path, {
         'ObjectMethod|ObjectProperty': (path) => {
-            const keyPath = path.get('key');
-            
-            if (!path.parentPath.isObjectExpression())
-                return;
-            
-            if (!keyPath.isIdentifier())
+            if (!isMatch(path))
                 return;
             
             hasTraverseMethod = true;
