@@ -19,6 +19,7 @@ npm i putout @putout/plugin-prisma -D
 
 - ✅ [convert-client](#convert-client);
 - ✅ [convert-connection](#convert-connection);
+- ✅ [convert-create](#convert-create);
 - ✅ [convert-find-first](#convert-find-first);
 - ✅ [convert-find-many](#convert-find-many);
 - ✅ [convert-find-unique](#convert-find-unique);
@@ -30,6 +31,7 @@ npm i putout @putout/plugin-prisma -D
     "rules": {
         "prisma/convert-client": "on",
         "prisma/convert-connection": "on",
+        "prisma/convert-create": "on",
         "prisma/convert-find-first": "on",
         "prisma/convert-find-many": "on",
         "prisma/convert-find-unique": "on"
@@ -92,6 +94,40 @@ await prisma.$disconnect();
 ```js
 await prisma.connect();
 await prisma.close();
+```
+
+## convert-create
+
+> `create(...)` takes the fields of the record directly, with no `data:` wrapper
+>
+> (c) [Transactions](https://www.prisma.io/docs/orm/fundamentals/transactions)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/ab6e534b245d32b9c28ad4cae068f37d/c2bed6427e291a21232227dd810eb43e1dd6bbca).
+
+Nested writes are left as is.
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.create({
+    data: {
+        email,
+    },
+});
+
+await prisma.user.createMany({
+    data: users,
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma.orm.public.User.create({
+    email,
+});
+
+await prisma.orm.public.User.createAndCount(users);
 ```
 
 ## convert-find-first
