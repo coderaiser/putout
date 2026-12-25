@@ -21,6 +21,7 @@ npm i putout @putout/plugin-prisma -D
 - ✅ [convert-connection](#convert-connection);
 - ✅ [convert-find-first](#convert-find-first);
 - ✅ [convert-find-many](#convert-find-many);
+- ✅ [convert-find-unique](#convert-find-unique);
 
 ## Config
 
@@ -30,7 +31,8 @@ npm i putout @putout/plugin-prisma -D
         "prisma/convert-client": "on",
         "prisma/convert-connection": "on",
         "prisma/convert-find-first": "on",
-        "prisma/convert-find-many": "on"
+        "prisma/convert-find-many": "on",
+        "prisma/convert-find-unique": "on"
     }
 }
 ```
@@ -160,6 +162,41 @@ await prisma
     .orderBy((u) => u.createdAt.desc())
     .limit(10)
     .all();
+```
+
+## convert-find-unique
+
+> Restrict a query to rows matching a filter.
+>
+> (c) [where()](https://www.prisma.io/docs/orm/reference/orm-client#where)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/98af304dc1dcd2a2a28f80c426b69f0d/3311b45ec4ec9e7dd37712b551cfee16992ec9af).
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.vote.findUnique({
+    where: {
+        postId_voterId: {
+            postId,
+            voterId,
+        },
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma
+    .orm
+    .public
+    .Vote
+    .where({
+        postId,
+        voterId,
+    })
+    .first();
 ```
 
 ## License
