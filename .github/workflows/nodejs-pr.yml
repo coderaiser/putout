@@ -38,3 +38,19 @@ jobs:
         uses: coderaiser/typos.ai@v2.0.0
       - name: Coverage
         run: redrun coverage report
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Use Node.js 26.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.x
+      - name: Install
+        run: bun install -f
+      - name: Test
+        shell: bash
+        run: npx tape 'packages/{putout,operator-filesystem}/test/*.js' 'packages/{putout,operator-filesystem}/{bin,lib}/**/*.spec.js' -f fail
