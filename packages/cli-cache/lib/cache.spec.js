@@ -588,3 +588,82 @@ test('putout: cli: cache: throws: unlink', async (t) => {
     t.calledWith(unlink, [name]);
     t.end();
 });
+
+const createFixCache = async (data) => {
+    const getFileDescriptor = stub().returns({
+        meta: {
+            data,
+        },
+        changed: false,
+    });
+    
+    const createFromFile = stub().returns({
+        getFileDescriptor,
+        reconcile: stub(),
+    });
+    
+    const murmur = stub().returns({
+        result: stub().returns('1cnbekx'),
+    });
+    
+    return await createCache({
+        cache: true,
+        isChanged: stub(),
+        createFromFile,
+        murmur,
+    });
+};
+
+test('putout: cli: cache: canUseCache: fix: checked without fix', async (t) => {
+    const fileCache = await createFixCache({
+        optionsHash: '1cnbekx',
+        places: [],
+    });
+    
+    const result = fileCache.canUseCache('hello', {}, {
+        fix: true,
+    });
+    
+    t.notOk(result);
+    t.end();
+});
+
+test('putout: cli: cache: canUseCache: fix: checked with fix', async (t) => {
+    const fileCache = await createFixCache({
+        optionsHash: '1cnbekx',
+        places: [],
+        fix: true,
+    });
+    
+    const result = fileCache.canUseCache('hello', {}, {
+        fix: true,
+    });
+    
+    t.ok(result);
+    t.end();
+});
+
+test('putout: cli: cache: setInfo: fix', async (t) => {
+    const meta = {};
+    const getFileDescriptor = stub().returns({
+        meta,
+    });
+    
+    const createFromFile = stub().returns({
+        getFileDescriptor,
+        reconcile: stub(),
+    });
+    
+    const fileCache = await createCache({
+        cache: true,
+        isChanged: stub(),
+        createFromFile,
+    });
+    
+    fileCache.setInfo('hello', [], {}, {
+        fix: true,
+    });
+    
+    t.ok(meta.data.fix);
+    t.end();
+});

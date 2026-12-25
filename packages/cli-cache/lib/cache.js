@@ -101,7 +101,7 @@ export const _defaultCache = defaultCache;
 
 const getPlaces = ({fileCache}) => (name) => fileCache.getFileDescriptor(name).meta.data.places;
 
-const setInfo = ({fileCache, getOptionsHash}) => (name, places, options) => {
+const setInfo = ({fileCache, getOptionsHash}) => (name, places, options, {fix} = {}) => {
     if (containEslintPlugin(places))
         return;
     
@@ -117,10 +117,11 @@ const setInfo = ({fileCache, getOptionsHash}) => (name, places, options) => {
     
     meta.data.optionsHash = getOptionsHash(options);
     meta.data.places = places;
+    meta.data.fix = fix;
     meta.data.mtime = meta.mtime;
 };
 
-const canUseCache = ({fileCache, getOptionsHash}) => (name, options) => {
+const canUseCache = ({fileCache, getOptionsHash}) => (name, options, {fix} = {}) => {
     const descriptor = fileCache.getFileDescriptor(name);
     
     if (!descriptor)
@@ -137,6 +138,9 @@ const canUseCache = ({fileCache, getOptionsHash}) => (name, options) => {
         return false;
     
     if (meta.mtime !== data.mtime)
+        return false;
+    
+    if (fix && !data.fix)
         return false;
     
     const {places, optionsHash} = data;
