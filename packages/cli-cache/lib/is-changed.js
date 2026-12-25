@@ -30,10 +30,12 @@ export async function isEslintChanged(fileCache, {findUp}) {
         '.eslintrc.cjs',
         '.eslintrc.yaml',
         '.eslintrc.yml',
-        '.eslint.config.js',
-        '.eslint.config.mjs',
-        '.eslint.config.cjs',
-        '.eslint.config.ts',
+        'eslint.config.js',
+        'eslint.config.mjs',
+        'eslint.config.cjs',
+        'eslint.config.ts',
+        'eslint.config.mts',
+        'eslint.config.cts',
     ]);
     
     if (!name)

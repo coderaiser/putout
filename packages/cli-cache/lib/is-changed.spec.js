@@ -88,3 +88,22 @@ test('putout: cli: cache files: is changed', async (t) => {
     t.notOk(result);
     t.end();
 });
+
+test('putout: cli: cache files: is changed: isEslintChanged: flat config', async (t) => {
+    const fileCache = {
+        canUseCache: stub(),
+        setInfo: stub(),
+        reconcile: stub(),
+    };
+    
+    const findUp = stub();
+    
+    await isEslintChanged(fileCache, {
+        findUp,
+    });
+    
+    const [names] = findUp.args[0];
+    
+    t.match(names, 'eslint.config.js');
+    t.end();
+});
