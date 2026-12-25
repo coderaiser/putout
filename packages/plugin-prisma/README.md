@@ -19,6 +19,7 @@ npm i putout @putout/plugin-prisma -D
 
 - ✅ [convert-client](#convert-client);
 - ✅ [convert-connection](#convert-connection);
+- ✅ [convert-count](#convert-count);
 - ✅ [convert-create](#convert-create);
 - ✅ [convert-delete](#convert-delete);
 - ✅ [convert-find-first](#convert-find-first);
@@ -35,6 +36,7 @@ npm i putout @putout/plugin-prisma -D
     "rules": {
         "prisma/convert-client": "on",
         "prisma/convert-connection": "on",
+        "prisma/convert-count": "on",
         "prisma/convert-create": "on",
         "prisma/convert-delete": "on",
         "prisma/convert-find-first": "on",
@@ -102,6 +104,28 @@ await prisma.$disconnect();
 ```js
 await prisma.connect();
 await prisma.close();
+```
+
+## convert-count
+
+> `count()` counts rows and returns a number, `0` when no rows match.
+>
+> (c) [aggregate()](https://www.prisma.io/docs/orm/reference/orm-client#aggregate)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/dbef792482293519a3522bac77b51717/8ede03232f6ac75269de224bb5f5dc55bfa1cb6b).
+
+### ❌ Example of incorrect code
+
+```js
+const total = await prisma.user.count();
+```
+
+### ✅ Example of correct code
+
+```js
+const {total} = await prisma.orm.public.User.aggregate((u) => ({
+    total: u.count(),
+}));
 ```
 
 ## convert-create
