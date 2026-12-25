@@ -28,9 +28,7 @@ The main target is **JavaScript**, but:
 - ✅ Ignore;
 - ✅ Dockerfile;
 
-are also supported. Here is how it looks like:
-
-[![putout](https://asciinema.org/a/0akg9gkJdbmbGl6BbpaycgKZm.svg)](https://asciinema.org/a/0akg9gkJdbmbGl6BbpaycgKZm)
+are also supported.
 
 ## Table of contents
 
