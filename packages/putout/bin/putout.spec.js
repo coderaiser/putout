@@ -1,3 +1,5 @@
+import {execPath} from 'node:process';
+import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {stripVTControlCharacters} from 'node:util';
 import {test} from 'supertape';
@@ -5,11 +7,11 @@ import info from '../package.json' with {
     type: 'json',
 };
 
-const cliPath = new URL('putout.js', import.meta.url).pathname;
+const cliPath = fileURLToPath(new URL('putout.js', import.meta.url));
 
 test('putout: bin: cli: -v', (t) => {
     const {version} = info;
-    const {stdout} = spawnSync(cliPath, ['-v'], {
+    const {stdout} = spawnSync(execPath, [cliPath, '-v'], {
         encoding: 'utf8',
     });
     
@@ -19,7 +21,7 @@ test('putout: bin: cli: -v', (t) => {
 
 test('putout: bin: cli: -h', async (t) => {
     const {help} = await import('../lib/cli/help.js');
-    const {stdout} = spawnSync(cliPath, ['-h'], {
+    const {stdout} = spawnSync(execPath, [cliPath, '-h'], {
         encoding: 'utf8',
     });
     
@@ -28,7 +30,7 @@ test('putout: bin: cli: -h', async (t) => {
 });
 
 test('putout: bin: cli: -f: object', (t) => {
-    const {stderr} = spawnSync(cliPath, ['-f', '{}'], {
+    const {stderr} = spawnSync(execPath, [cliPath, '-f', '{}'], {
         encoding: 'utf8',
     });
     

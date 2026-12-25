@@ -1,3 +1,4 @@
+import {normalize} from 'node:path';
 import test from 'supertape';
 import {
     add,
@@ -55,7 +56,7 @@ test('putout: supported files isSupported: no', (t) => {
 });
 
 test('putout: supported files: getSupportedGlob: mjs, tsx', (t) => {
-    const expected = 'get-files/**/{*.js,*.mjs,*.cjs,*.jsx,*.ts,*.tsx}';
+    const expected = normalize('get-files/**/{*.js,*.mjs,*.cjs,*.jsx,*.ts,*.tsx}');
     
     add([
         '*.js',
@@ -89,7 +90,7 @@ test('putout: supported files: add: multiple', (t) => {
 });
 
 test('putout: supported files: getSupportedGlob: path with slash', (t) => {
-    const expected = 'get-files/**/{*.js,*.mjs,*.cjs,*.jsx,*.ts,*.tsx}';
+    const expected = normalize('get-files/**/{*.js,*.mjs,*.cjs,*.jsx,*.ts,*.tsx}');
     
     add([
         '*.js',

@@ -1,5 +1,7 @@
+import {fileURLToPath} from 'node:url';
 import process from 'node:process';
 import fs from 'node:fs';
+import {join} from 'node:path';
 import {test, stub} from 'supertape';
 import {tryCatch} from 'try-catch';
 import {parseOptions} from '#parse-options';
@@ -16,7 +18,7 @@ test('putout: parse-options: custom options rules overrides default match', (t) 
     };
     
     const readOptions = stub().returns([
-        new URL('..', import.meta.url).pathname,
+        fileURLToPath(new URL('..', import.meta.url)),
         customOptions,
     ]);
     
@@ -44,7 +46,7 @@ test('putout: parse-options: options rules overrides default match', (t) => {
     };
     
     const readOptions = stub().returns([
-        new URL('..', import.meta.url).pathname,
+        fileURLToPath(new URL('..', import.meta.url)),
         customOptions,
     ]);
     
@@ -332,7 +334,7 @@ test('putout: parseOptions: read rules: putout-plugin', (t) => {
         rules: {
             'remove-only': 'on',
         },
-        plugins: [`import:${CWD}/putout-plugin-hello`],
+        plugins: [`import:${join(CWD, 'putout-plugin-hello')}`],
     };
     
     t.deepEqual(result, expected);
@@ -381,7 +383,7 @@ test('putout: parseOptions: read rules', (t) => {
         rules: {
             'remove-only': 'on',
         },
-        plugins: [`import:${CWD}/hello`],
+        plugins: [`import:${join(CWD, 'hello')}`],
     };
     
     t.deepEqual(result, expected);
@@ -431,7 +433,7 @@ test('putout: parseOptions: read rules: not-rule-', (t) => {
         rules: {
             'remove-only': 'on',
         },
-        plugins: [`import:${CWD}/hello`],
+        plugins: [`import:${join(CWD, 'hello')}`],
     };
     
     t.deepEqual(result, expected);
@@ -481,7 +483,7 @@ test('putout: parseOptions: read rules: *.md', (t) => {
         rules: {
             'remove-only': 'on',
         },
-        plugins: [`import:${CWD}/hello`],
+        plugins: [`import:${join(CWD, 'hello')}`],
     };
     
     t.deepEqual(result, expected);
@@ -530,7 +532,7 @@ test('putout: parseOptions: read rules: .', (t) => {
         rules: {
             'remove-only': 'on',
         },
-        plugins: [`import:${CWD}/hello`],
+        plugins: [`import:${join(CWD, 'hello')}`],
     };
     
     t.deepEqual(result, expected);

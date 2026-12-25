@@ -1,10 +1,11 @@
+import {fileURLToPath} from 'node:url';
 import {stub, test} from 'supertape';
 import {tryCatch} from 'try-catch';
 import read from './recursive-read.js';
 
 test('putout: parse-options: recursive read: dir', (t) => {
     const [result] = read(import.meta.filename, '.putout.json');
-    const expected = new URL('../..', import.meta.url).pathname.slice(0, -1);
+    const expected = fileURLToPath(new URL('../..', import.meta.url)).slice(0, -1);
     
     t.equal(result, expected);
     t.end();

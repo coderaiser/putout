@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import {stripVTControlCharacters} from 'node:util';
 import process from 'node:process';
 import {join, basename} from 'node:path';
@@ -88,7 +89,7 @@ test('putout: cli: --raw: PUTOUT_FILES', async (t) => {
 test('putout: cli: --raw: parse error', async (t) => {
     const logError = stub();
     const argv = [
-        new URL('fixture/parse-error.js', import.meta.url).pathname,
+        fileURLToPath(new URL('fixture/parse-error.js', import.meta.url)),
         '--raw',
         '--no-config',
         '--format',
@@ -594,7 +595,7 @@ test('putout: cli: no ide: cache', async (t) => {
 });
 
 test('putout: cli: --fresh', async (t) => {
-    const file = new URL('fixture/parse-error.js', import.meta.url).pathname;
+    const file = fileURLToPath(new URL('fixture/parse-error.js', import.meta.url));
     const argv = [
         file,
         '--no-config',
@@ -940,7 +941,7 @@ test('putout: cli: ruler: --enable-all', async (t) => {
 });
 
 test('putout: cli: ruler processor: --disable-all', async (t) => {
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const logError = stub();
     
     const argv = ['--disable-all', name];
@@ -993,7 +994,7 @@ test('putout: cli: ruler processor: --enable-all: no path', async (t) => {
 });
 
 test('putout: cli: ruler processor: --enable-all: no path: code', async (t) => {
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const logError = stub();
     
     const argv = [
@@ -1016,7 +1017,7 @@ test('putout: cli: ruler processor: --enable-all: no path: code', async (t) => {
 });
 
 test('putout: cli: ruler processor: --enable-all --fix: code', async (t) => {
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const logError = stub();
     
     const argv = [
@@ -1039,7 +1040,7 @@ test('putout: cli: ruler processor: --enable-all --fix: code', async (t) => {
 });
 
 test('putout: cli: ruler processor: --enable --fix: log', async (t) => {
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const logError = stub();
     
     const argv = [
@@ -1062,7 +1063,7 @@ test('putout: cli: ruler processor: --enable --fix: log', async (t) => {
 });
 
 test('putout: cli: ruler processor: --enable-all --fix', async (t) => {
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const logError = stub();
     
     const argv = [
@@ -1174,7 +1175,7 @@ test('putout: cli: d.ts', async (t) => {
 test('putout: cli: --transform', async (t) => {
     const write = stub();
     
-    const name = new URL('fixture/transform.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/transform.js', import.meta.url));
     const source = await readFile(name, 'utf8');
     const transform = 'const __a = __b -> const __b = __a';
     
@@ -1223,7 +1224,7 @@ test('putout: cli: --transform', async (t) => {
 test('putout: cli: --plugins', async (t) => {
     const write = stub();
     
-    const name = new URL('fixture/plugins.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('fixture/plugins.js', import.meta.url));
     const source = await readFile(name, 'utf8');
     
     const argv = [
@@ -1499,7 +1500,7 @@ test('putout: cli: exit code: PLACE', async (t) => {
         formatter: 'dump',
     });
     
-    const name = new URL('./fixture/parse-error.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('./fixture/parse-error.js', import.meta.url));
     const source = await readFile(name, 'utf8');
     
     const readFileStub = stub().returns(source);
@@ -1890,7 +1891,7 @@ test('putout: cli: addOnce', (t) => {
 });
 
 test('putout: processor throw', async (t) => {
-    const file = new URL('fixture/processor.throw', import.meta.url).pathname;
+    const file = fileURLToPath(new URL('fixture/processor.throw', import.meta.url));
     const throwProcessor = require('./fixture/processor-throw');
     
     const argv = [
@@ -1926,7 +1927,7 @@ test('putout: processor throw', async (t) => {
 });
 
 test('putout: processor throw: raw', async (t) => {
-    const file = new URL('fixture/processor.throw', import.meta.url).pathname;
+    const file = fileURLToPath(new URL('fixture/processor.throw', import.meta.url));
     const throwProcessor = require('./fixture/processor-throw');
     
     const argv = [
@@ -2098,7 +2099,7 @@ test('putout: cli: time: printed when places found', async (t) => {
         formatter: 'dump',
     });
     
-    const name = new URL('./fixture/parse-error.js', import.meta.url).pathname;
+    const name = fileURLToPath(new URL('./fixture/parse-error.js', import.meta.url));
     const source = await readFile(name, 'utf8');
     
     const order = await runWithTime({

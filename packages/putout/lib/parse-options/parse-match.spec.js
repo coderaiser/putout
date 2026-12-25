@@ -83,15 +83,16 @@ test('putout: parse-match: linux', (t) => {
         bin: rules,
     };
     
-    const {platform} = process;
+    const {platform} = navigator;
     
-    defineProperty(process, 'platform', {
+    defineProperty(navigator, 'platform', {
+        configurable: true,
         value: 'linux',
     });
     
     const result = parseMatch(name, match);
     
-    defineProperty(process, 'platform', {
+    defineProperty(navigator, 'platform', {
         value: platform,
     });
     
