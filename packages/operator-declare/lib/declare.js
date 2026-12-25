@@ -9,12 +9,17 @@ import {
     getModuleType,
     setModuleType,
 } from './record.js';
+import {
+    isExcludedTS,
+    isDecoratedProperty,
+    getDecoratorCallees,
+    isDeclaredType,
+} from './typescript.js';
 
 const {
     isImportDeclaration,
     isVariableDeclaration,
     isFunction,
-    isTSParameterProperty,
 } = types;
 
 const {keys} = Object;
@@ -33,16 +38,6 @@ const cutName = (a) => a
     .shift();
 
 const parseType = (path) => isESM(path) ? 'esm' : 'commonjs';
-
-const TS_EXCLUDE = [
-    'TSMethodSignature',
-    'TSFunctionType',
-    'TSDeclareMethod',
-    'TSDeclareFunction',
-    'TSParameterProperty',
-    'TSTypeAliasDeclaration',
-    'TSQualifiedName',
-];
 
 export const declare = (declarations) => ({
     report,
@@ -75,15 +70,9 @@ const createTraverse = (declarations) => ({push, options}) => {
                 node,
             } = path;
             
-            if (isTSParameterProperty(parentPath) && parentPath.node.decorators) {
-                const decorators = parentPath.get('decorators');
-                
-                for (const decorator of decorators) {
-                    const expression = decorator.get('expression');
-                    
-                    if (compare(expression, '__a(__b)'))
-                        traverseAgain(expression.get('callee'));
-                }
+            if (isDecoratedProperty(parentPath)) {
+                for (const callee of getDecoratorCallees(parentPath))
+                    traverseAgain(callee);
                 
                 return;
             }
@@ -93,13 +82,16 @@ const createTraverse = (declarations) => ({push, options}) => {
             if (!names.has(name))
                 return false;
             
-            if (TS_EXCLUDE.includes(parentPath.type))
+            if (isExcludedTS(parentPath))
                 return false;
             
             if (dismiss.includes(name))
                 return false;
             
             if (scope.hasBinding(name) || checkDeclarationForESLint(name, path))
+                return false;
+            
+            if (isDeclaredType(name, path))
                 return false;
             
             const type = computeType(path, typeOverride);
