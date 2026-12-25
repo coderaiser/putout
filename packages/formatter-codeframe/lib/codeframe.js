@@ -42,7 +42,10 @@ export default ({name, source, places, index, count, filesCount, errorsCount}) =
         }
     }
     
-    output.push(styleText(['bold', 'redBright'], `✖ ${errorsCount} errors in ${filesCount} files`));
+    const maybeErrors = errorsCount === 1 ? 'error' : 'errors';
+    const maybeFiles = filesCount === 1 ? 'file' : 'files';
+    
+    output.push(styleText(['bold', 'redBright'], `✖ ${errorsCount} ${maybeErrors} in ${filesCount} ${maybeFiles}`));
     output.push(styleText(['bold', 'redBright'], '  fixable with the `--fix` option'));
     
     return output.join('\n') + '\n';

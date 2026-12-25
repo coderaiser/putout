@@ -5,5 +5,5 @@ strict:1:0
  [90m 3 |[39m
  [90m 4 |[39m[0m
 
-[1m[91m✖ 1 errors in 1 files[39m[22m
+[1m[91m✖ 1 error in 1 file[39m[22m
 [1m[91m  fixable with the `--fix` option[39m[22m

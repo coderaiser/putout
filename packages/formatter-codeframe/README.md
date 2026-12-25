@@ -29,7 +29,7 @@ Possible output:
   5 | const recast = require('recast');
   6 | const toBabel = require('estree-to-babel');
 
-✖ 1 errors in 1 files
+✖ 1 error in 1 file
   fixable with the `--fix` option
 ```
 
