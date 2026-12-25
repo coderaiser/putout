@@ -61,3 +61,13 @@ test('remove-useless-variables: rename: no transform: var', (t) => {
     t.noTransform('var');
     t.end();
 });
+
+test('remove-useless-variables: rename: transform: array-destructure', (t) => {
+    t.transform('array-destructure');
+    t.end();
+});
+
+test('remove-useless-variables: rename: transform: param-destructure', (t) => {
+    t.transform('param-destructure');
+    t.end();
+});

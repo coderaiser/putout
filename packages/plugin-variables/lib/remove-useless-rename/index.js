@@ -2,14 +2,13 @@ import {operator} from 'putout';
 
 const {
     remove,
-    rename,
     createTypeChecker,
 } = operator;
 
 export const report = ({idName}) => `Avoid useless variable declaration with name '${idName}'`;
 
-export const fix = ({path, bindingPath, initName, idName}) => {
-    rename(bindingPath, initName, idName);
+export const fix = ({path, binding, initName, idName}) => {
+    binding.scope.rename(initName, idName);
     remove(path);
 };
 
@@ -17,6 +16,12 @@ const isMatch = createTypeChecker([
     '-: parentPath.parentPath -> ExportNamedDeclaration',
     '-: node.init -> !Identifier',
     '+: node.id -> Identifier',
+]);
+
+const isSupportedBinding = createTypeChecker([
+    ['-: referencePaths.length', '>', 1],
+    ['-: path.node.id -> ObjectPattern'],
+    ['+: path -> !ObjectPattern'],
 ]);
 
 export const traverse = ({push}) => ({
@@ -41,20 +46,12 @@ export const traverse = ({push}) => ({
         if (!binding)
             return;
         
-        if (binding.referencePaths.length > 1)
-            return;
-        
-        const bindingPath = binding.path;
-        
-        if (bindingPath.isVariableDeclarator() && bindingPath.get('id').isObjectPattern())
-            return;
-        
-        if (bindingPath.isObjectPattern())
+        if (!isSupportedBinding(binding))
             return;
         
         push({
             path,
-            bindingPath,
+            binding,
             initName: init.name,
             idName: id.name,
         });
