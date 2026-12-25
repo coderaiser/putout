@@ -26,6 +26,7 @@ npm i putout @putout/plugin-prisma -D
 - ✅ [convert-find-unique](#convert-find-unique);
 - ✅ [convert-transaction](#convert-transaction);
 - ✅ [convert-update](#convert-update);
+- ✅ [convert-upsert](#convert-upsert);
 
 ## Config
 
@@ -40,7 +41,8 @@ npm i putout @putout/plugin-prisma -D
         "prisma/convert-find-many": "on",
         "prisma/convert-find-unique": "on",
         "prisma/convert-transaction": "on",
-        "prisma/convert-update": "on"
+        "prisma/convert-update": "on",
+        "prisma/convert-upsert": "on"
     }
 }
 ```
@@ -336,6 +338,44 @@ await prisma
     .updateFirst({
         name,
     });
+```
+
+## convert-upsert
+
+> On PostgreSQL, `conflictOn` decides which row counts as already existing.
+>
+> (c) [upsert()](https://www.prisma.io/docs/orm/reference/orm-client#upsert)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/3ac6262ad9e145bb67c19f128a0097d2/132d8d8b414bfb3d76c5d63a1f0ada11a85600de).
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.user.upsert({
+    where: {
+        email,
+    },
+    create: {
+        email,
+    },
+    update: {
+        name,
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma.orm.public.User.upsert({
+    create: {
+        email,
+    },
+    update: {
+        name,
+    },
+    conflictOn: ['email'],
+});
 ```
 
 ## License
