@@ -18,13 +18,15 @@ npm i putout @putout/plugin-prisma -D
 ## Rules
 
 - ✅ [convert-client](#convert-client);
+- ✅ [convert-connection](#convert-connection);
 
 ## Config
 
 ```json
 {
     "rules": {
-        "prisma/convert-client": "on"
+        "prisma/convert-client": "on",
+        "prisma/convert-connection": "on"
     }
 }
 ```
@@ -62,6 +64,28 @@ const prisma = postgres({
     contract: contractFromJson(contractJson),
     url: process.env.DATABASE_URL,
 });
+```
+
+## convert-connection
+
+> Create `db` once per process, and close it with `await db.close()` when the process shuts down.
+>
+> (c) [Setting up the client](https://www.prisma.io/docs/orm/reference/orm-client#setting-up-the-client)
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/549c79e556627fa774cd24bd16c0f991/50ecc9d678cdc1b20152163392cf1f43a8aea7fd).
+
+### ❌ Example of incorrect code
+
+```js
+await prisma.$connect();
+await prisma.$disconnect();
+```
+
+### ✅ Example of correct code
+
+```js
+await prisma.connect();
+await prisma.close();
 ```
 
 ## License
