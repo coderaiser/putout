@@ -33,6 +33,7 @@
     "memory": "madrun memory",
     "time": "madrun time",
     "fix:lint": "madrun fix:lint",
+    "fix:redlint": "madrun fix:redlint",
     "fix:lint:ai": "madrun fix:lint:ai",
     "fix:lint:fresh": "madrun fix:lint:fresh",
     "fix:lint:cache": "madrun fix:lint:cache",
