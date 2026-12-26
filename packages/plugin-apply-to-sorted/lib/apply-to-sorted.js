@@ -4,6 +4,7 @@ const {
     isIdentifier,
     isCallExpression,
     isNewExpression,
+    isTSStringKeyword,
 } = types;
 
 const {
@@ -17,6 +18,7 @@ const ITERATORS = [
     '__a.keys()',
     '__a.entries()',
     '__a.matchAll(__b)',
+    '__a.querySelectorAll(__b)',
 ];
 
 const OBJECT_ARRAYS = [
@@ -37,24 +39,40 @@ export const replace = () => ({
 });
 
 function isArray(node, path) {
+    if (isJoinedToString(path) || isString(node) || isNewExpression(node))
+        return false;
+    
     if (isCallExpression(node))
         return isObjectArray(node);
-    
-    if (isNewExpression(node))
-        return false;
     
     if (!isIdentifier(node))
         return true;
     
-    const init = getBinding(path, node.name)?.path.node.init;
+    const binding = getBinding(path, node.name);
     
-    return !isNotArrayInit(init);
+    if (isTSStringKeyword(binding?.identifier.typeAnnotation?.typeAnnotation))
+        return false;
+    
+    return !isNotArrayInit(binding?.path.node.init);
 }
+
+const isString = createTypeChecker([
+    '+: -> StringLiteral',
+    '+: -> TemplateLiteral',
+]);
+
+const isJoinedToString = ({parentPath}) => {
+    if (!parentPath.isMemberExpression())
+        return false;
+    
+    return compare(parentPath.parentPath, `__a.join('')`);
+};
 
 const isObjectArray = (node) => isMatch(node, OBJECT_ARRAYS);
 const isIterator = (node) => isMatch(node, ITERATORS);
 
 const isNotArrayInit = createTypeChecker([
+    ['+', isString],
     ['+: -> NewExpression'],
     ['-: -> !CallExpression'],
     ['-', isObjectArray],

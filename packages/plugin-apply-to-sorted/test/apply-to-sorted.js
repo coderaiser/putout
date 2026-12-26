@@ -26,3 +26,13 @@ test('putout: apply-to-sorted: transform: array', (t) => {
     t.transform('array');
     t.end();
 });
+
+test('putout: apply-to-sorted: transform: string', (t) => {
+    t.transform('string');
+    t.end();
+});
+
+test('putout: apply-to-sorted: transform: string-type', (t) => {
+    t.transform('string-type');
+    t.end();
+});

@@ -9,3 +9,6 @@ const set = new Set();
 
 const entries = g.entries();
 [...entries].sort(byLevel);
+
+const links = document.querySelectorAll('a');
+[...links].sort(byLevel);

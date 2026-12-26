@@ -21,3 +21,8 @@ const entries = g.entries();
 Array
     .from(entries)
     .toSorted(byLevel);
+
+const links = document.querySelectorAll('a');
+Array
+    .from(links)
+    .toSorted(byLevel);
