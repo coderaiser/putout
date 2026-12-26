@@ -1,0 +1,3 @@
+const get = async () => ({
+    ...a,
+});

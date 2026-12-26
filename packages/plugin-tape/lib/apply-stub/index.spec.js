@@ -97,3 +97,38 @@ test('plugin-tape: apply-stub: no report: declaration-directive', (t) => {
     t.noReport('declaration-directive');
     t.end();
 });
+
+test('plugin-tape: apply-stub: no report: await-member', (t) => {
+    t.noReport('await-member');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: member-call', (t) => {
+    t.noReport('member-call');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: identifier', (t) => {
+    t.noReport('identifier');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: array-call', (t) => {
+    t.noReport('array-call');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: object-call', (t) => {
+    t.noReport('object-call');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: no report: object-spread', (t) => {
+    t.noReport('object-spread');
+    t.end();
+});
+
+test('plugin-tape: apply-stub: transform: constants', (t) => {
+    t.transform('constants');
+    t.end();
+});

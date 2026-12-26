@@ -6,20 +6,36 @@ import {
 
 const {
     isUnaryExpression,
+    isArrayExpression,
+    isObjectExpression,
+    isIdentifier,
     isThrowStatement,
     isBlockStatement,
-    isVariableDeclarator,
+    isObjectProperty,
 } = types;
 
 const {createTypeChecker} = operator;
 
 const REJECTS = template('stub().rejects(A)');
 
+const isThrow = ({node}) => isUnaryExpression(node, {
+    operator: 'throw',
+});
+
+const isConstantNode = createTypeChecker([
+    ['+', 'NumericLiteral'],
+    ['+', 'StringLiteral'],
+    ['+', 'BooleanLiteral'],
+    ['+', 'NullLiteral'],
+    ['+', isUndefinedIdentifier],
+    ['+', isConstantArray],
+    ['+', isConstantObject],
+]);
+
 const isMatch = createTypeChecker([
-    ['-: -> CallExpression'],
-    ['-: -> AwaitExpression'],
-    ['-', isUsedBeforeDeclaration],
-    ['+: -> !BlockStatement'],
+    ['+', isThrow],
+    ['+: node', isConstantNode],
+    ['-: -> !BlockStatement'],
     ['+: node.body.length -> -'],
     ['+: node.body.0 -> ThrowStatement'],
 ]);
@@ -86,22 +102,30 @@ function isBefore(node) {
     return (path) => path.node.start < node.start;
 }
 
-function isUsedBeforeDeclaration(path) {
-    const declaratorPath = path.findParent(isVariableDeclarator);
-    
-    if (!declaratorPath)
+function isUndefinedIdentifier(node) {
+    return isIdentifier(node, {
+        name: 'undefined',
+    });
+}
+
+function isConstantArray(node) {
+    if (!isArrayExpression(node))
         return false;
     
-    let used = false;
+    return node.elements.every(isConstantNode);
+}
+
+function isConstantObject(node) {
+    if (!isObjectExpression(node))
+        return false;
     
-    path.traverse({
-        ReferencedIdentifier(identifierPath) {
-            const binding = identifierPath.scope.getBinding(identifierPath.node.name);
-            
-            if (binding && binding.path.node === declaratorPath.node)
-                used = true;
-        },
-    });
+    for (const property of node.properties) {
+        if (!isObjectProperty(property) || property.computed)
+            return false;
+        
+        if (!isConstantNode(property.value))
+            return false;
+    }
     
-    return used;
+    return true;
 }
