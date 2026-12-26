@@ -84,3 +84,13 @@ test('remove unused for-of-variables: transform: entries', (t) => {
     t.transform('entries');
     t.end();
 });
+
+test('remove unused for-of-variables: no transform: object-rest', (t) => {
+    t.noTransform('object-rest');
+    t.end();
+});
+
+test('remove unused for-of-variables: transform: array-rest', (t) => {
+    t.transform('array-rest');
+    t.end();
+});

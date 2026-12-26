@@ -3,6 +3,7 @@ import {types, operator} from 'putout';
 const {
     isIdentifier,
     isObjectProperty,
+    isRestElement,
 } = types;
 
 const {
@@ -42,10 +43,12 @@ function matchForOf(vars, path) {
 }
 
 const hasOneProperty = ({node}) => node.properties.length === 1;
+const hasRest = ({node}) => isRestElement(node.properties.at(-1));
 const isFullyUnreferenced = ({node}, {variables}) => variables.length === node.properties.length;
 
 const isSupportedForOf = createTypeChecker([
     ['+: -> !ObjectPattern'],
+    ['-', hasRest],
     ['+', hasOneProperty],
     ['-', isFullyUnreferenced],
     ['+: -> ObjectPattern'],
@@ -85,6 +88,9 @@ function isReferenced({scope}, path) {
     }
     
     if (path.isObjectPattern())
+        return true;
+    
+    if (path.isRestElement())
         return true;
     
     const {node} = path;
