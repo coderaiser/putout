@@ -4,7 +4,6 @@ const {
     isIdentifier,
     isCallExpression,
     isNewExpression,
-    isTSStringKeyword,
 } = types;
 
 const {
@@ -50,10 +49,10 @@ function isArray(node, path) {
     
     const binding = getBinding(path, node.name);
     
-    if (isTSStringKeyword(binding?.identifier.typeAnnotation?.typeAnnotation))
-        return false;
+    if (!binding)
+        return true;
     
-    return !isNotArrayInit(binding?.path.node.init);
+    return !isNotArrayBinding(binding);
 }
 
 const isString = createTypeChecker([
@@ -71,12 +70,13 @@ const isJoinedToString = ({parentPath}) => {
 const isObjectArray = (node) => isMatch(node, OBJECT_ARRAYS);
 const isIterator = (node) => isMatch(node, ITERATORS);
 
-const isNotArrayInit = createTypeChecker([
-    ['+', isString],
-    ['+: -> NewExpression'],
-    ['-: -> !CallExpression'],
-    ['-', isObjectArray],
-    ['+', isIterator],
+const isNotArrayBinding = createTypeChecker([
+    ['+: identifier.typeAnnotation.typeAnnotation -> TSStringKeyword'],
+    ['+: path.node.init ->', isString],
+    ['+: path.node.init -> NewExpression'],
+    ['-: path.node.init -> !CallExpression'],
+    ['-: path.node.init ->', isObjectArray],
+    ['+: path.node.init ->', isIterator],
 ]);
 
 function isMatch(node, templates) {
