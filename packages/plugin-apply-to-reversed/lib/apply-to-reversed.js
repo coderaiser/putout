@@ -53,15 +53,7 @@ function isArray(node, path) {
     if (isTSStringKeyword(binding?.identifier.typeAnnotation?.typeAnnotation))
         return false;
     
-    const init = binding?.path.node.init;
-    
-    if (isString(init) || isNewExpression(init))
-        return false;
-    
-    if (isCallExpression(init))
-        return !isIterable(init);
-    
-    return true;
+    return !isNotArrayInit(binding?.path.node.init);
 }
 
 const isString = createTypeChecker([
@@ -77,7 +69,15 @@ const isJoinedToString = ({parentPath}) => {
 };
 
 const isObjectArray = (node) => isMatch(node, OBJECT_ARRAYS);
-const isIterable = (node) => !isObjectArray(node) && isMatch(node, ITERABLES);
+const isIterable = (node) => isMatch(node, ITERABLES);
+
+const isNotArrayInit = createTypeChecker([
+    ['+', isString],
+    ['+: -> NewExpression'],
+    ['-: -> !CallExpression'],
+    ['-', isObjectArray],
+    ['+', isIterable],
+]);
 
 function isMatch(node, templates) {
     for (const template of templates) {
