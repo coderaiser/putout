@@ -1,3 +1,4 @@
+import * as removeUselessIsUndefined from './remove-useless-is-undefined/index.js';
 import * as applyIsNan from './apply-is-nan/index.js';
 import * as applyBoolean from './apply-boolean/index.js';
 import * as applyNumber from './apply-number/index.js';
@@ -20,4 +21,5 @@ export const rules = {
     'apply-number': applyNumber,
     'apply-boolean': applyBoolean,
     'apply-is-nan': applyIsNan,
+    'remove-useless-is-undefined': removeUselessIsUndefined,
 };

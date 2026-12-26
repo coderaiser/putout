@@ -2,7 +2,6 @@ import {template} from '@putout/engine-parser';
 import {types} from '@putout/babel';
 import {createTypeChecker} from '@putout/type-checker';
 
-const isUndefined = (a) => typeof a === 'undefined';
 const isString = (a) => typeof a === 'string';
 const {extractExpression} = template;
 const {keys} = Object;
@@ -60,7 +59,7 @@ const collect = (templateNode, ignore) => {
             ];
             
             if (!isObject(value)) {
-                if (!isUndefined(value) && !hasMarker(value))
+                if (value && !hasMarker(value))
                     leaves.push([next, value]);
                 
                 continue;

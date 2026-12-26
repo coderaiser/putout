@@ -56,3 +56,8 @@ test('plugin-types: transform: apply-is-nan', (t) => {
     t.transform('apply-is-nan');
     t.end();
 });
+
+test('plugin-types: transform: remove-useless-is-undefined', (t) => {
+    t.transform('remove-useless-is-undefined');
+    t.end();
+});

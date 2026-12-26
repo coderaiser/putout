@@ -22,6 +22,7 @@ npm i putout @putout/plugin-types -D
 - ✅ [remove-double-negations](#remove-double-negations);
 - ✅ [remove-useless-constructor](#remove-useless-constructor);
 - ✅ [remove-useless-conversion](#remove-useless-conversion);
+- ✅ [remove-useless-is-undefined](#remove-useless-is-undefined);
 - ✅ [remove-useless-typeof](#remove-useless-typeof);
 
 ## Config
@@ -30,18 +31,16 @@ npm i putout @putout/plugin-types -D
 {
     "rules": {
         "types/apply-boolean": "on",
-        
         "types/apply-is-array": "on",
         "types/apply-is-nan": "on",
         "types/apply-number": "on",
-        
         "types/convert-typeof-to-istype": "on",
         "types/declare": "on",
-        
         "types/remove-double-negations": "on",
         "types/remove-useless-constructor": "on",
         "types/remove-useless-conversion": "on",
         
+        "types/remove-useless-is-undefined": "on",
         "types/remove-useless-typeof": "on"
     }
 }
@@ -286,6 +285,43 @@ const b = Boolean([1].includes(1));
 const a = [1].includes(1);
 ```
 
+## remove-useless-is-undefined
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/53d5b7e858bb3bdd0c936fe2232e878f/6041bf8650e32d480c2609d998a8f904ae57bb1d).
+
+### ❌ Example of incorrect code
+
+```js
+this.session.enter(this.mode(), {
+    email,
+    password,
+    ...!isUndefined(consent) && {
+        consent,
+        name: this.name,
+    },
+});
+```
+
+### ✅ Example of correct code
+
+```js
+this.session.enter(this.mode(), {
+    email,
+    password,
+    ...consent && {
+        consent,
+        name: this.name,
+    },
+});
+```
+
+## Comparison
+
+| Linter        | Rule | Fix |
+|---------------|------|-----|
+| 🐊 **Putout** | [`types`](https://github.com/coderaiser/putout/tree/master/packages/plugin-types#readme) | ✅   |
+| ⏣ **ESLint**  | [`no-implicit-coercion`](https://eslint.org/docs/rules/no-implicit-coercion) | ✅   |
+
 ## remove-useless-typeof
 
 > The `typeof` operator returns a string indicating the type of the unevaluated operand.
@@ -303,13 +339,6 @@ typeof typeof 'hello';
 ```js
 typeof 'hello';
 ```
-
-## Comparison
-
-| Linter        | Rule | Fix |
-|---------------|------|-----|
-| 🐊 **Putout** | [`types`](https://github.com/coderaiser/putout/tree/master/packages/plugin-types#readme) | ✅   |
-| ⏣ **ESLint**  | [`no-implicit-coercion`](https://eslint.org/docs/rules/no-implicit-coercion) | ✅   |
 
 ## License
 
