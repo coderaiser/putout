@@ -33,6 +33,8 @@ jobs:
         run: bun i -f --no-save
       - name: Init Madrun
         run: madrun --init
+      - name: RedLint
+        run: redrun fix:redlint
       - name: Lint AI
         uses: coderaiser/ningen@v1
       - name: Lint
