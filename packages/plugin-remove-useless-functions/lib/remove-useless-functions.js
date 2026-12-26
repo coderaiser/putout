@@ -1,4 +1,9 @@
-import {types} from 'putout';
+import {operator, types} from 'putout';
+
+const {
+    createTypeChecker,
+    getBinding,
+} = operator;
 
 const {isIdentifier, isFunction} = types;
 
@@ -10,6 +15,26 @@ const NAMES = [
     'every',
 ];
 
+const isInitialized = (binding, {path}) => binding.path.node.end < path.node.start;
+const isOtherFunction = (binding, {path}) => binding.path.getFunctionParent() !== path.getFunctionParent();
+
+const isUninitialized = createTypeChecker([
+    ['-: -> -'],
+    ['-', isInitialized],
+    ['-', isOtherFunction],
+    ['+: kind', '=', 'const'],
+    ['+: kind', '=', 'let'],
+    ['+: kind', '=', 'var'],
+]);
+
+const isReady = ({name}, path) => {
+    const binding = getBinding(path, name);
+    
+    return !isUninitialized(binding, {
+        path,
+    });
+};
+
 export const report = () => 'Avoid useless functions';
 
 export const exclude = () => [
@@ -18,7 +43,15 @@ export const exclude = () => [
 ];
 
 export const match = () => ({
-    '(__a) => __b(__a)': (vars, path) => !isFunction(path.parentPath),
+    '(...__a) => __b(...__a)': ({__b}, path) => isReady(__b, path),
+    '(...__a) => {__b(...__a)}': ({__b}, path) => isReady(__b, path),
+    'async (__a, __b) => {return await __c(__a, __b);}': ({__c}, path) => isReady(__c, path),
+    '(__a) => __b(__a)': ({__b}, path) => {
+        if (isFunction(path.parentPath))
+            return false;
+        
+        return isReady(__b, path);
+    },
     '(__a) => __a': (vars, path) => {
         const {parentPath} = path;
         

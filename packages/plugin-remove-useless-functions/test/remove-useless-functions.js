@@ -66,3 +66,18 @@ test('remove useless functions: no transform: nested', (t) => {
     t.noTransform('nested');
     t.end();
 });
+
+test('remove useless functions: transform: initialized', (t) => {
+    t.transform('initialized');
+    t.end();
+});
+
+test('remove useless functions: no transform: self', (t) => {
+    t.noTransform('self');
+    t.end();
+});
+
+test('remove useless functions: no transform: declared-later', (t) => {
+    t.noTransform('declared-later');
+    t.end();
+});
