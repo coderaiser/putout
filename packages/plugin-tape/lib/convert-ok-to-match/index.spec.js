@@ -39,3 +39,48 @@ test('plugin-tape: convert-ok-to-match: no transform: keys', (t) => {
     t.noTransform('keys');
     t.end();
 });
+
+test('plugin-tape: convert-ok-to-match: no transform: array', (t) => {
+    t.noTransform('array');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: array-literal', (t) => {
+    t.noTransform('array-literal');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: array-map', (t) => {
+    t.noTransform('array-map');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: number', (t) => {
+    t.noTransform('number');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: boolean', (t) => {
+    t.noTransform('boolean');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: null', (t) => {
+    t.noTransform('null');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: object', (t) => {
+    t.noTransform('object');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: no transform: array-argument', (t) => {
+    t.noTransform('array-argument');
+    t.end();
+});
+
+test('plugin-tape: convert-ok-to-match: transform: call', (t) => {
+    t.transform('call');
+    t.end();
+});

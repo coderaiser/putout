@@ -1,0 +1,2 @@
+if (isOn() === false)
+    alert();
