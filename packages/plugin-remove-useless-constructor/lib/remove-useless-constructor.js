@@ -1,5 +1,9 @@
 import {operator, types} from 'putout';
 
+const isOnePassedArgument = (args) => (param, index) => isPassed(param, {
+    arg: args[index],
+});
+
 const {
     isIdentifier,
     isSpreadElement,
@@ -19,12 +23,14 @@ const isSameIdentifier = createTypeChecker([
     ['+', isSameName],
 ]);
 
+const isArgumentMatch = ({argument}, {arg}) => isSameIdentifier(argument, {
+    arg: arg.argument,
+});
+
 const isSameRest = createTypeChecker([
     ['-: -> !RestElement'],
     ['-', (param, {arg}) => !isSpreadElement(arg)],
-    ['+', ({argument}, {arg}) => isSameIdentifier(argument, {
-        arg: arg.argument,
-    })],
+    ['+', isArgumentMatch],
 ]);
 
 const isPassed = createTypeChecker([
@@ -54,9 +60,7 @@ const isDifferentCount = ({node}) => {
 const isEveryPassed = ({node}) => {
     const args = node.body.body[0].expression.arguments;
     
-    return node.params.every((param, index) => isPassed(param, {
-        arg: args[index],
-    }));
+    return node.params.every(isOnePassedArgument(args));
 };
 
 const isSameArguments = createTypeChecker([
