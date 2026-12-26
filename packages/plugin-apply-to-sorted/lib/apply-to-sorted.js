@@ -1,14 +1,16 @@
 import {types, operator} from 'putout';
 
-const isNotRemoved = (node) => (a) => compare(node, a);
-
 const {
     isIdentifier,
     isCallExpression,
     isNewExpression,
 } = types;
 
-const {compare, getBinding} = operator;
+const {
+    compare,
+    getBinding,
+    createTypeChecker,
+} = operator;
 
 const ITERATORS = [
     '__a.values()',
@@ -46,22 +48,24 @@ function isArray(node, path) {
     
     const init = getBinding(path, node.name)?.path.node.init;
     
-    if (isNewExpression(init))
-        return false;
-    
-    if (isCallExpression(init))
-        return !isIterator(init);
-    
-    return true;
+    return !isNotArrayInit(init);
 }
 
-const isObjectArray = (node) => {
-    for (const a of OBJECT_ARRAYS) {
-        if (compare(node, a))
+const isObjectArray = (node) => isMatch(node, OBJECT_ARRAYS);
+const isIterator = (node) => isMatch(node, ITERATORS);
+
+const isNotArrayInit = createTypeChecker([
+    ['+: -> NewExpression'],
+    ['-: -> !CallExpression'],
+    ['-', isObjectArray],
+    ['+', isIterator],
+]);
+
+function isMatch(node, templates) {
+    for (const template of templates) {
+        if (compare(node, template))
             return true;
     }
     
     return false;
-};
-
-const isIterator = (node) => !isObjectArray(node) && ITERATORS.some(isNotRemoved(node));
+}
