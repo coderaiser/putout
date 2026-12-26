@@ -13,11 +13,11 @@ npm i @putout/plugin-type-checker -D
 
 ## Rules
 
-- ✅ [apply](#apply);
 - ✅ [add-missing-arrow](#add-missing-arrow);
 - ✅ [add-missing-colon](#add-missing-colon);
 - ✅ [add-missing-spaces](#add-missing-spaces);
 - ✅ [add-missing-tuples](#add-missing-tuples);
+- ✅ [apply](#apply);
 - ✅ [apply-boolean-operator](#apply-boolean-operator);
 - ✅ [check-if-success-possible](#check-if-success-possible);
 - ✅ [check-type-passed](#check-type-passed);
@@ -38,11 +38,11 @@ npm i @putout/plugin-type-checker -D
 ```json
 {
     "rules": {
-        "type-checker/apply": "on",
         "type-checker/add-missing-arrow": "on",
         "type-checker/add-missing-colon": "on",
         "type-checker/add-missing-spaces": "on",
         "type-checker/add-missing-tuples": "on",
+        "type-checker/apply": "on",
         
         "type-checker/apply-boolean-operator": "on",
         "type-checker/check-if-success-possible": "on",
@@ -60,72 +60,6 @@ npm i @putout/plugin-type-checker -D
         "type-checker/reverse-comparison": "on"
     }
 }
-```
-
-## apply
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/a49f9b255cbf082fc226b4e04d6737dd/6980f0e1519d7e565b2556d351dc8a305c908d10).
-
-Use a type checker instead of a top level predicate function made of `if` conditions or a boolean expression.
-
-A function is converted only when every condition and every returned value can be written as a tuple, and the result stays a boolean. Local `const` declarations before the conditions are followed. A function with comments, several arguments or other statements stays as is.
-
-☝️ *When a selector finds nothing, `-: selector -> !` fails the check without calling the function, and a selector does not throw where reading a property of `undefined` would.*
-
-### ❌ Example of incorrect code
-
-```js
-const isOneImport = ({parentPath}) => {
-    if (!parentPath.isImportDeclaration())
-        return false;
-    
-    return parentPath.node.specifiers.length === 1;
-};
-```
-
-### ✅ Example of correct code
-
-```js
-const isOneImport = createTypeChecker([
-    ['-: parentPath -> !ImportDeclaration'],
-    ['+: parentPath.node.specifiers.length', '=', 1],
-]);
-```
-
-Two or more guards with a bare `return` at the start of a function are converted too.
-
-### ❌ Example of incorrect code
-
-```js
-export const fix = (path) => {
-    const {parentPath} = path;
-    
-    if (parentPath.isMemberExpression())
-        return;
-    
-    if (!parentPath.isExpressionStatement())
-        return;
-    
-    path.remove();
-};
-```
-
-### ✅ Example of correct code
-
-```js
-const isMatch = createTypeChecker([
-    '-: parentPath -> MemberExpression',
-    '+: parentPath -> ExpressionStatement',
-]);
-
-export const fix = (path) => {
-    const {parentPath} = path;
-    
-    if (!isMatch(path))
-        return;
-    
-    path.remove();
-};
 ```
 
 ## add-missing-arrow
@@ -220,6 +154,72 @@ export const beforeIf = createTypeChecker([
     ['- : ->', isBlockStatement],
     ['-', isBlockStatement],
 ]);
+```
+
+## apply
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/a49f9b255cbf082fc226b4e04d6737dd/6980f0e1519d7e565b2556d351dc8a305c908d10).
+
+Use a type checker instead of a top level predicate function made of `if` conditions or a boolean expression.
+
+A function is converted only when every condition and every returned value can be written as a tuple, and the result stays a boolean. Local `const` declarations before the conditions are followed. A function with comments, several arguments or other statements stays as is.
+
+☝️ *When a selector finds nothing, `-: selector -> !` fails the check without calling the function, and a selector does not throw where reading a property of `undefined` would.*
+
+### ❌ Example of incorrect code
+
+```js
+const isOneImport = ({parentPath}) => {
+    if (!parentPath.isImportDeclaration())
+        return false;
+    
+    return parentPath.node.specifiers.length === 1;
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const isOneImport = createTypeChecker([
+    ['-: parentPath -> !ImportDeclaration'],
+    ['+: parentPath.node.specifiers.length', '=', 1],
+]);
+```
+
+Two or more guards with a bare `return` at the start of a function are converted too.
+
+### ❌ Example of incorrect code
+
+```js
+export const fix = (path) => {
+    const {parentPath} = path;
+    
+    if (parentPath.isMemberExpression())
+        return;
+    
+    if (!parentPath.isExpressionStatement())
+        return;
+    
+    path.remove();
+};
+```
+
+### ✅ Example of correct code
+
+```js
+const isMatch = createTypeChecker([
+    '-: parentPath -> MemberExpression',
+    '+: parentPath -> ExpressionStatement',
+]);
+
+export const fix = (path) => {
+    const {parentPath} = path;
+    
+    if (!isMatch(path))
+        return;
+    
+    path.remove();
+};
 ```
 
 ## apply-boolean-operator

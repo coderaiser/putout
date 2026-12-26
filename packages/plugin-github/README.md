@@ -83,6 +83,18 @@ Add ability to continue when cannot submit coverage to Coveralls using [`continu
 +   continue-on-error: true
 ```
 
+## add-lint-ai
+
+Add [ningen](https://github.com/coderaiser/ningen) action before `Lint` step.
+
+```diff
+  steps:
++   - name: Lint AI
++     uses: coderaiser/ningen@v1
+    - name: Lint
+      run: redrun fix:lint
+```
+
 ## add-madrun-init
 
 Checkout int 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/9c9416fc9e68cb0d5d4c8c651585a150/0d0ddc337d20dd492e950a066c0f3d00ecda2eba).
@@ -175,17 +187,6 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e03cc6ff4d
 +    run: bun i --no-save
 ```
 
-## remove-empty-needs
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e861cfee107252f80025d4ccdab46be3/a96d306968b07edcf61e44ad9eddab1e0da94642).
-
-```diff
-jobs:
-  deploy-test:
-    runs-on: ubuntu-latest
--   needs: []
-```
-
 ## install-rust
 
 > A language empowering everyone to build reliable and efficient software.
@@ -201,6 +202,17 @@ steps:
       toolchain: stable
 +  - name: Install Rust
 +    run: runstup update
+```
+
+## remove-empty-needs
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/e861cfee107252f80025d4ccdab46be3/a96d306968b07edcf61e44ad9eddab1e0da94642).
+
+```diff
+jobs:
+  deploy-test:
+    runs-on: ubuntu-latest
+-   needs: []
 ```
 
 ## remove-useless-with-from-typos-step
@@ -393,18 +405,6 @@ You can override versions with:
   steps:
 -      uses: oven-sh/setup-bun@v1
 +      uses: oven-sh/setup-bun@v2
-```
-
-## add-lint-ai
-
-Add [ningen](https://github.com/coderaiser/ningen) action before `Lint` step.
-
-```diff
-  steps:
-+   - name: Lint AI
-+     uses: coderaiser/ningen@v1
-    - name: Lint
-      run: redrun fix:lint
 ```
 
 ## License
