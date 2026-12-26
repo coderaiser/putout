@@ -46,3 +46,8 @@ test('plugin-tape: convert-throws-to-try-catch: expected-error', (t) => {
     t.transform('expected-error');
     t.end();
 });
+
+test('plugin-tape: convert-throws-to-try-catch: transform: template-message', (t) => {
+    t.transform('template-message');
+    t.end();
+});
