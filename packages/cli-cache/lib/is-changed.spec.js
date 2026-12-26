@@ -107,3 +107,46 @@ test('putout: cli: cache files: is changed: isEslintChanged: flat config', async
     t.match(names, 'eslint.config.js');
     t.end();
 });
+
+test('putout: cli: cache files: is changed: isNodeModulesChanged: scope', async (t) => {
+    const fileCache = {
+        canUseCache: stub().returns(true),
+        setInfo: stub(),
+        reconcile: stub(),
+    };
+    
+    const findUp = stub().returns('/node_modules');
+    const readdir = stub().returns(['@putout', 'try-catch']);
+    
+    await isNodeModulesChanged(fileCache, {
+        findUp,
+        readdir,
+    });
+    
+    const expected = [
+        ['/node_modules', {}],
+        ['/node_modules/@putout', {}],
+    ];
+    
+    t.deepEqual(fileCache.canUseCache.args, expected);
+    t.end();
+});
+
+test('putout: cli: cache files: is changed: isNodeModulesChanged: scope: changed', async (t) => {
+    const fileCache = {
+        canUseCache: (name) => !name.endsWith('@putout'),
+        setInfo: stub(),
+        reconcile: stub(),
+    };
+    
+    const findUp = stub().returns('/node_modules');
+    const readdir = stub().returns(['@putout']);
+    
+    const result = await isNodeModulesChanged(fileCache, {
+        findUp,
+        readdir,
+    });
+    
+    t.ok(result);
+    t.end();
+});

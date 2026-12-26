@@ -1,3 +1,9 @@
+import {join} from 'node:path';
+import {readdir as _readdir} from 'node:fs/promises';
+import {tryToCatch} from 'try-to-catch';
+
+const isScope = (name) => name.startsWith('@');
+
 export default async (fileCache, {findUp}) => {
     const result = await Promise.all([
         isNodeModulesChanged(fileCache, {
@@ -13,13 +19,29 @@ export default async (fileCache, {findUp}) => {
     return Boolean(trueCount);
 };
 
-export async function isNodeModulesChanged(fileCache, {findUp}) {
+export async function isNodeModulesChanged(fileCache, {findUp, readdir = _readdir}) {
     const packagePath = await findUp('node_modules');
     
     if (!packagePath)
         return false;
     
-    return isChanged(packagePath, fileCache);
+    const [, names = []] = await tryToCatch(readdir, packagePath);
+    const paths = [packagePath];
+    
+    for (const name of names.filter(isScope)) {
+        paths.push(join(
+            packagePath,
+            name,
+        ));
+    }
+    
+    const changed = [];
+    
+    for (const path of paths) {
+        changed.push(isChanged(path, fileCache));
+    }
+    
+    return changed.includes(true);
 }
 
 // https://eslint.org/docs/user-guide/configuring#configuration-file-formats
