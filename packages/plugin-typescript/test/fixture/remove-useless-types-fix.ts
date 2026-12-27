@@ -1,1 +1,6 @@
-const x = 5;
+type oldType = {
+    a: number;
+    b: string;
+};
+
+const x: oldType = 5;

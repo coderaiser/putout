@@ -1,0 +1,1 @@
+const happy: 'happy' = 'happy';

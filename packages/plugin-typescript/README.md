@@ -374,12 +374,15 @@ export interface IParamsConstructor {
 
 ```ts
 const x: any = 5;
+const y: string = 'hello';
 ```
 
 #### ✅ Example of correct code
 
 ```ts
 const x = 5;
+const y = 'hello';
+const happy: Mood = 'happy';
 ```
 
 ## remove-unused-types
