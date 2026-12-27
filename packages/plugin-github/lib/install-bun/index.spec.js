@@ -46,3 +46,8 @@ test('packages: install-bun: transform: checkout-with-name', (t) => {
     t.transform('checkout-with-name');
     t.end();
 });
+
+test('packages: install-bun: no report: no-package-manager', (t) => {
+    t.noReport('no-package-manager');
+    t.end();
+});

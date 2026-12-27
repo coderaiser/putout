@@ -13,11 +13,6 @@ __putout_processor_yaml({
             "steps": [{
                 "uses": "actions/checkout@v7"
             }, {
-                "uses": "oven-sh/setup-bun@v2",
-                "with": {
-                    "bun-version": "latest"
-                }
-            }, {
                 "name": "Set up QEMU",
                 "uses": "docker/setup-qemu-action@v4",
                 "with": {

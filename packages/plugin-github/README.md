@@ -152,6 +152,8 @@ Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/05457ee0a0
 >
 > (c) [bun.sh](https://bun.sh).
 
+`Bun` is installed only when some step runs `npm`, `bun` or `bunx`.
+
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/2d10cb903c532df454a8dfd6de2780c3/ee6b347faef340f20b7c1aa53564f72572c493df).
 
 ```diff

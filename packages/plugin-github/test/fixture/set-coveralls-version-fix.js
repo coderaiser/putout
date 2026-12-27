@@ -13,11 +13,6 @@ __putout_processor_yaml({
             "steps": [{
                 "uses": "actions/checkout@v7"
             }, {
-                "uses": "oven-sh/setup-bun@v2",
-                "with": {
-                    "bun-version": "latest"
-                }
-            }, {
                 "name": "Use Node.js ${{ matrix.node-version }}",
                 "uses": "actions/setup-node@v7",
                 "with": {

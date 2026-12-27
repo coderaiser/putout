@@ -3,6 +3,7 @@ import {operator, template} from 'putout';
 const {
     traverseProperties,
     getTemplateValues,
+    createTypeChecker,
     __yaml,
 } = operator;
 
@@ -16,6 +17,22 @@ const BUN = template.ast(`({
 })`);
 
 delete BUN.extra;
+
+const usesPackageManager = (value) => /(^|[\s;&|(])(npm|bunx?)\s/.test(value);
+
+const isPackageManagerRun = createTypeChecker([
+    ['-: node.value -> !StringLiteral'],
+    ['+: node.value.value ->', usesPackageManager],
+]);
+
+function hasPackageManagerRun(stepsPathValue) {
+    for (const runPath of traverseProperties(stepsPathValue, 'run')) {
+        if (isPackageManagerRun(runPath))
+            return true;
+    }
+    
+    return false;
+}
 
 export const report = () => 'Install Bun';
 
@@ -32,6 +49,10 @@ export const traverse = ({push}) => ({
             return;
         
         const stepsPathValue = stepsPath.get('value');
+        
+        if (!hasPackageManagerRun(stepsPathValue))
+            return;
+        
         const steps = stepsPathValue.get('elements');
         
         for (const step of steps) {
