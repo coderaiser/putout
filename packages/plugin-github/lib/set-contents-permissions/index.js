@@ -2,6 +2,8 @@ import {types, operator} from 'putout';
 
 const {
     getProperties,
+    traverseProperties,
+    createTypeChecker,
     __yaml,
     setLiteralValue,
 } = operator;
@@ -14,6 +16,21 @@ const {
 
 const isContentsKey = ({key}) => key.value === 'contents';
 const isWriteValue = ({value}) => value.value === 'write';
+const isAddAndCommit = (value) => value.startsWith('EndBug/add-and-commit');
+
+const isAddAndCommitStep = createTypeChecker([
+    ['-: node.value -> !StringLiteral'],
+    ['+: node.value.value ->', isAddAndCommit],
+]);
+
+function hasAddAndCommit(objectPath) {
+    for (const usesPath of traverseProperties(objectPath, 'uses')) {
+        if (isAddAndCommitStep(usesPath))
+            return true;
+    }
+    
+    return false;
+}
 
 export const report = () => `'permissions.content = write'`;
 
@@ -45,6 +62,9 @@ export const traverse = ({push}) => ({
         } = getProperties(objectPath, ['name', 'permissions']);
         
         if (!namePath)
+            return;
+        
+        if (!hasAddAndCommit(objectPath))
             return;
         
         if (permissionsPath) {

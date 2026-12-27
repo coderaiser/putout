@@ -257,6 +257,7 @@ __putout_processor_yaml({
 ## set-contents-permissions
 
 To use [`EndBug/and-end-commit`](https://github.com/EndBug/add-and-commit) you need to set content permissions.
+Permissions are changed only in workflows that use this action.
 
 Checkout int 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/22f1abf3f448061e9e2d2bca6f5a612c/70a3b71c6445a8f3b3b8ee59ed9132e5edcb3eea).
 
@@ -264,6 +265,10 @@ Checkout int 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/22f1abf3f
 name: Node CI
 +permissions:
 +  contents: write
+jobs:
+  build:
+    steps:
+      - uses: EndBug/add-and-commit@v10
 ```
 
 ## set-message-of-commit-fixes

@@ -21,3 +21,8 @@ test('github: set-contents-permissions: transform: contents-none', (t) => {
     t.transform('contents-none');
     t.end();
 });
+
+test('github: set-contents-permissions: no report: no-add-and-commit', (t) => {
+    t.noReport('no-add-and-commit');
+    t.end();
+});
