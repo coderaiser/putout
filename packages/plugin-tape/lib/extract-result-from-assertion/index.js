@@ -7,15 +7,19 @@ const {
 
 const {
     isIdentifier,
-    isMemberExpression,
-    isOptionalMemberExpression,
     isObjectExpression,
     isArrayExpression,
 } = types;
 
-const isIncludes = createTypeChecker([
+const isExcluded = createTypeChecker([
     ['-: -> !MemberExpression'],
+    ['+: property.name', '=', 'calledWith'],
     ['+: property.name', '=', 'includes'],
+]);
+
+const isAnyMemberExpression = createTypeChecker([
+    '+: -> MemberExpression',
+    '+: -> OptionalMemberExpression',
 ]);
 
 export const report = () => `Extract result from assertion`;
@@ -24,19 +28,13 @@ export const match = () => ({
         if (getBinding(path, 'result'))
             return false;
         
-        return !isIncludes(__a);
+        return !isExcluded(__a);
     },
     't.__a(__b, __c)': ({__a, __b, __c}, path) => {
         if (!/equal/i.test(__a.name))
             return false;
         
-        if (isMemberExpression(__b) && __b.property.name === 'callCount')
-            return false;
-        
-        if (isMemberExpression(__b))
-            return false;
-        
-        if (isOptionalMemberExpression(__b))
+        if (isAnyMemberExpression(__b))
             return false;
         
         const resultBinding = getBinding(path, 'result');
