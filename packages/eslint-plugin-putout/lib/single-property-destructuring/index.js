@@ -13,8 +13,10 @@ const {
     createTypeChecker,
 } = operator;
 
+const isComputed = ({computed}) => computed;
+
 const isSupportedProperty = createTypeChecker([
-    ['-: computed'],
+    ['-', isComputed],
     ['-: key -> !Identifier'],
     ['+: value -> Identifier'],
 ]);

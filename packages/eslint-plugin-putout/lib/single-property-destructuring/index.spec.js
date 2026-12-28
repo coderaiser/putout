@@ -63,6 +63,11 @@ ruleTester.run('single-property-destructuring', rule, {
                 'a-b': a,
             } = y;
         `,
+        montag`
+            const {
+                [fnName]: fn,
+            } = await import(name);
+        `,
     ],
     
     invalid: [{
