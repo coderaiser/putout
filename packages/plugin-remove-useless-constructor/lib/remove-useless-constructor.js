@@ -27,9 +27,11 @@ const isArgumentMatch = ({argument}, {arg}) => isSameIdentifier(argument, {
     arg: arg.argument,
 });
 
+const hasNoSpreadArguments = (param, {arg}) => !isSpreadElement(arg);
+
 const isSameRest = createTypeChecker([
     ['-: -> !RestElement'],
-    ['-', (param, {arg}) => !isSpreadElement(arg)],
+    ['-', hasNoSpreadArguments],
     ['+', isArgumentMatch],
 ]);
 
