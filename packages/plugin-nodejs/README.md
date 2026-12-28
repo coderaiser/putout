@@ -19,6 +19,7 @@ npm i putout @putout/plugin-nodejs -D
 
 - ✅ [add-missing-strict-mode](#add-missing-strict-mode);
 - ✅ [add-node-prefix](#add-node-prefix);
+- ✅ [apply-await-to-set-timeout](#apply-await-to-set-timeout);
 - ✅ [apply-import-meta](#apply-import-meta);
 - ✅ [apply-inherit](#apply-inherit);
 - ✅ [apply-style-text](#apply-style-text);
@@ -59,6 +60,7 @@ npm i putout @putout/plugin-nodejs -D
         "nodejs/add-missing-strict-mode": "on",
         "nodejs/add-node-prefix": "on",
         
+        "nodejs/apply-await-to-set-timeout": "on",
         "nodejs/apply-import-meta": "off",
         "nodejs/apply-inherit": "on",
         
@@ -159,6 +161,33 @@ await import('node:path');
 |---------------|------|-----|
 | 🐊 **Putout** | [`add-node-prefix`](https://github.com/coderaiser/putout/tree/master/packages/plugin-nodejs/add-node-prefix#readme) | ✅   |
 | ⏣ **ESLint**  | [`prefer-node-protocol`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/prefer-node-protocol.md#readme) | ✅   |
+
+## apply-await-to-set-timeout
+
+> The `timers/promises` API provides an alternative set of timer functions that return `Promise` objects.
+>
+> (c) [nodejs.org](https://nodejs.org/api/timers.html#timers-promises-api)
+
+Check out in 🐊[Putout Editor](https://putout.cloudcmd.io/#/gist/3bac49ffe23c58ced9cae1c2febe2c0a/b382cb0129445915352495bae5c17f463480420c).
+
+Applied to **ESM** only, and skipped when global `setTimeout` is also used with a callback. The import is added by [declare-timers](#declare-timers).
+
+### ❌ Example of incorrect code
+
+```js
+import a from 'a';
+
+await new Promise((resolve) => setTimeout(resolve, 100));
+```
+
+### ✅ Example of correct code
+
+```js
+import {setTimeout} from 'node:timers/promises';
+import a from 'a';
+
+await setTimeout(100);
+```
 
 ## apply-import-meta
 

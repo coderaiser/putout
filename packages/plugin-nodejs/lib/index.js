@@ -24,6 +24,7 @@ import * as renameFileMjsToJs from './rename-file-mjs-to-js/index.js';
 import * as strictMode from './strict-mode/index.js';
 import * as removeUselessPromisify from './remove-useless-promisify/index.js';
 import * as groupRequireById from './group-require-by-id/index.js';
+import * as applyAwaitToSetTimeout from './apply-await-to-set-timeout/index.js';
 import * as applyImportMeta from './apply-import-meta/index.js';
 
 export const rules = {
@@ -60,6 +61,7 @@ export const rules = {
     'group-require-by-id': groupRequireById,
     'remove-top-level-process-exit': removeTopLevelProcessExit,
     'apply-style-text': applyStyleText,
+    'apply-await-to-set-timeout': applyAwaitToSetTimeout,
     'convert-default-export-to-default': convertDefaultExportToDefault,
     'convert-url-parse-to-new-url': convertUrlParseToNewUrl,
     'apply-inherit': applyInherit,
