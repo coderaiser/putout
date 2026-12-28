@@ -3,7 +3,6 @@ import getVars from './get-vars.js';
 import {
     useParamsBeforeLastUsed,
     useParamsBeforeAssign,
-    usePropertiesBeforeRest,
 } from './use-params.js';
 
 const {
@@ -41,9 +40,6 @@ export default (ast, opts) => {
         .map(useParamsBeforeLastUsed({
             use,
             isUsed,
-        }))
-        .map(usePropertiesBeforeRest({
-            use,
         }))
         .map(useParamsBeforeAssign({
             use,

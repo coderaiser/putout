@@ -3,6 +3,7 @@ import jsx from './jsx.js';
 import typescript from './typescript.js';
 import {createExportNamedDeclaration} from './visitors/export-named-declaration.js';
 import {createCallExpression} from './visitors/call-expression.js';
+import {createObjectPattern} from './visitors/object-pattern.js';
 import {
     traverseObjectExpression,
     processObjectPattern,
@@ -24,7 +25,6 @@ const {
     isObjectExpression,
     isFunctionDeclaration,
     isArrayExpression,
-    isRestElement,
     isArrayPattern,
 } = types;
 
@@ -135,9 +135,6 @@ export default ({use, declare, addParams}) => {
                         const {name} = propPath.node.value;
                         
                         declare(nodePath, name);
-                        
-                        if (isRestElement(propPath.parentPath.node.properties.at(-1)))
-                            use(nodePath, name);
                     },
                 });
             } else if (idPath.isArrayPattern()) {
@@ -581,6 +578,9 @@ export default ({use, declare, addParams}) => {
     const declareArray = traverseArrayExpression(declare);
     
     return {
+        ObjectPattern: createObjectPattern({
+            use,
+        }),
         ...visitors,
         ...jsx(use),
         ...typescript({

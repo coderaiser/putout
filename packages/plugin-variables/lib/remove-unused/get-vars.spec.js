@@ -413,7 +413,7 @@ test('remove-unused-variables: get-vars: assignment pattern', (t) => {
     }, {
         obj2: du,
     }, {
-        hello: d_,
+        hello: du,
         world: d_,
     }];
     
@@ -1157,7 +1157,7 @@ test('remove-unused-variables: get-vars: try-catch', (t) => {
         message: d_,
     }, {
         error: d_,
-        stack: d_,
+        stack: du,
     }];
     
     t.deepEqual(result, expected);

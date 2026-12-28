@@ -2,24 +2,8 @@ import {types} from 'putout';
 
 const {
     isIdentifier,
-    isObjectPattern,
-    isRestElement,
     isAssignmentPattern,
 } = types;
-
-export const usePropertiesBeforeRest = ({use}) => ({path, params}) => {
-    for (const param of params) {
-        if (!isObjectPattern(param))
-            continue;
-        
-        traverseProperties(use, path, param.properties);
-    }
-    
-    return {
-        path,
-        params,
-    };
-};
 
 export const useParamsBeforeAssign = ({use}) => ({path, params}) => {
     const last = params.at(-1);
@@ -38,25 +22,6 @@ export const useParamsBeforeAssign = ({use}) => ({path, params}) => {
         params,
     };
 };
-
-function traverseProperties(use, path, properties) {
-    const {length} = properties;
-    const last = properties.at(-1);
-    
-    if (!isRestElement(last))
-        return;
-    
-    for (let i = 0; i < length - 1; i++) {
-        const {value} = properties[i];
-        const {type} = value;
-        
-        switch(type) {
-        case 'Identifier':
-            use(path, value.name);
-            continue;
-        }
-    }
-}
 
 export const useParamsBeforeLastUsed = ({use, isUsed}) => ({path, params}) => {
     let i = params.length;

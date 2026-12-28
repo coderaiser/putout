@@ -16,3 +16,13 @@ test('putout: plugin-variables: remove-unused: transform: array-pattern', (t) =>
     t.transform('array-pattern');
     t.end();
 });
+
+test('plugin-remove-unused-variables: no transform: rest-sibling', (t) => {
+    t.noTransform('rest-sibling');
+    t.end();
+});
+
+test('plugin-remove-unused-variables: no report: rest-sibling-nested', (t) => {
+    t.noReport('rest-sibling-nested');
+    t.end();
+});
