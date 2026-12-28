@@ -32,6 +32,7 @@ npm i @putout/plugin-type-checker -D
 - ✅ [remove-useless-success](#remove-useless-success);
 - ✅ [remove-useless-tuples](#remove-useless-tuples);
 - ✅ [reverse-comparison](#reverse-comparison);
+- ✅ [split-tuples](#split-tuples);
 
 ## Config
 
@@ -43,7 +44,6 @@ npm i @putout/plugin-type-checker -D
         "type-checker/add-missing-spaces": "on",
         "type-checker/add-missing-tuples": "on",
         "type-checker/apply": "on",
-        
         "type-checker/apply-boolean-operator": "on",
         "type-checker/check-if-success-possible": "on",
         "type-checker/check-type-passed": "on",
@@ -57,7 +57,8 @@ npm i @putout/plugin-type-checker -D
         "type-checker/remove-useless-spaces": "on",
         "type-checker/remove-useless-success": "on",
         "type-checker/remove-useless-tuples": "on",
-        "type-checker/reverse-comparison": "on"
+        "type-checker/reverse-comparison": "on",
+        "type-checker/split-tuples": "on"
     }
 }
 ```

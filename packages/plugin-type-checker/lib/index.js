@@ -1,3 +1,4 @@
+import * as splitTuples from './split-tuples/index.js';
 import * as applyBooleanOperator from './apply-boolean-operator/index.js';
 import * as addMissingArrow from './add-missing-arrow/index.js';
 import * as removeUselessArrow from './remove-useless-arrow/index.js';
@@ -38,4 +39,5 @@ export const rules = {
     'apply-boolean-operator': applyBooleanOperator,
     'convert-arrow-to-checker': convertArrowToChecker,
     apply,
+    'split-tuples': splitTuples,
 };

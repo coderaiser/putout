@@ -96,3 +96,8 @@ test('type-checker: transform: apply', (t) => {
     t.transform('apply');
     t.end();
 });
+
+test('plugin-type-checker: transform: split-tuples', (t) => {
+    t.transform('split-tuples');
+    t.end();
+});
