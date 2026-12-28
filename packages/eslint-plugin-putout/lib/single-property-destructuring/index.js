@@ -3,14 +3,21 @@ import {operator, types} from 'putout';
 const {
     isRestElement,
     isImportDeclaration,
-    isVariableDeclarator,
-    isAssignmentPattern,
 } = types;
 
 const NewLinesReg = /([\s,]+)?\n(\s+)?/g;
 const AssignRegExp = /{\n?.*=.*\n?.*}/;
 
-const {compare} = operator;
+const {
+    compare,
+    createTypeChecker,
+} = operator;
+
+const isSupportedProperty = createTypeChecker([
+    ['-: computed'],
+    ['-: key -> !Identifier'],
+    ['+: value -> Identifier'],
+]);
 
 export const category = 'destructuring';
 export const report = () => 'Keep curly braces on one line when you have one destructuring property';
@@ -20,30 +27,27 @@ export const include = () => [
     'ImportDeclaration[specifiers.length=1]',
 ];
 
-export const filter = ({node, text, getText, getCommentsInside}) => {
-    if (getCommentsInside(node).length)
-        return false;
+const hasComments = ({node, getCommentsInside}) => getCommentsInside(node).length;
+const isRenamedImport = ({node}) => isImportDeclaration(node) && !compare(node.specifiers[0].local, node.specifiers[0].imported);
+const isMultilineImport = ({node, text}) => isImportDeclaration(node) && /import {\n/.test(text);
+const hasAssignInParent = ({node, getText}) => AssignRegExp.test(getText(node.parent));
+const isOneLineDeclaration = ({node, getText}) => !/(const|let|var) {\n/.test(getText(node.parent));
+
+const hasSupportedProperty = ({node}) => {
+    const [property] = node.id.properties;
     
-    const parentText = getText(node.parent);
-    
-    if (isImportDeclaration(node) && !compare(node.specifiers[0].local, node.specifiers[0].imported))
-        return false;
-    
-    if (isImportDeclaration(node) && /import {\n/.test(text))
-        return true;
-    
-    if (AssignRegExp.test(parentText))
-        return false;
-    
-    if (isVariableDeclarator(node) && /(const|let|var) {\n/.test(parentText)) {
-        const [property] = node.id.properties;
-        const {value, computed} = property;
-        
-        return !computed && !isAssignmentPattern(value);
-    }
-    
-    return false;
+    return isRestElement(property) || isSupportedProperty(property);
 };
+
+export const filter = createTypeChecker([
+    ['-', hasComments],
+    ['-', isRenamedImport],
+    ['+', isMultilineImport],
+    ['-', hasAssignInParent],
+    ['-: node -> !VariableDeclarator'],
+    ['-', isOneLineDeclaration],
+    ['+', hasSupportedProperty],
+]);
 
 export const fix = ({text, node, getText}) => {
     if (isImportDeclaration(node))

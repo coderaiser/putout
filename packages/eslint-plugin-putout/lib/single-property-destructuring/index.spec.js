@@ -45,6 +45,24 @@ ruleTester.run('single-property-destructuring', rule, {
                 },
             } = options;
         `,
+        montag`
+            const {
+                x: {
+                    a,
+                    ...b
+                },
+            } = y;
+        `,
+        montag`
+            const {
+                x: [a],
+            } = y;
+        `,
+        montag`
+            const {
+                'a-b': a,
+            } = y;
+        `,
     ],
     
     invalid: [{
