@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
-  "description": "🐊Putout DSL to check AST-nodes, with coverage of checkers",
+  "description": "\ud83d\udc0aPutout DSL to check AST-nodes, with coverage of checkers",
   "homepage": "https://github.com/coderaiser/putout/tree/master/packages/type-checker#readme",
   "main": "lib/type-checker.js",
   "exports": {
@@ -18,7 +18,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/coderaiser/putout.git",
-    "directory": "packages/type-checker"
+    "directory": "packages/happy-checker"
   },
   "scripts": {
     "wisdom": "madrun wisdom",
@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@putout/babel": "^5.0.0",
-    "jessy": "^5.0.2"
+    "happy-checker": "^1.0.1"
   },
   "keywords": [
     "putout",

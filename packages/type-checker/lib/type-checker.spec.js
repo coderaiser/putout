@@ -338,7 +338,7 @@ test('@putout/type-checker: disable instrument', (t) => {
     const {args} = instrumentCoverage;
     const [, , third] = args[0];
     
-    t.deepEqual(third, overrides);
+    t.equal(third.instrumentName, 'hello');
     t.end();
 });
 
@@ -570,5 +570,18 @@ test('@putout/type-checker: function as input', (t) => {
     const result = isPrinter(fn);
     
     t.ok(result);
+    t.end();
+});
+
+test('@putout/type-checker: caller', (t) => {
+    const instrumentCoverage = stub();
+    
+    createTypeChecker(['Program'], {
+        instrumentCoverage,
+    });
+    
+    const [, , {caller}] = instrumentCoverage.args[0];
+    
+    t.equal(caller, createTypeChecker);
     t.end();
 });

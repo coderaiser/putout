@@ -1,14 +1,6 @@
 import {createTypeChecker as _createTypeChecker} from '@putout/type-checker';
+import {extendChecker} from 'happy-checker';
 
-const typeOptions = {
+export const createTypeChecker = extendChecker(_createTypeChecker, {
     instrumentName: 'PUTOUT_INSTRUMENT',
-    stackIndex: 4,
-};
-
-export const createTypeChecker = (checkers, overrides = {}) => {
-    const {
-        create = _createTypeChecker,
-    } = overrides;
-    
-    return create(checkers, typeOptions);
-};
+});

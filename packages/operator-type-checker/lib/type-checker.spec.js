@@ -16,22 +16,15 @@ test('@putout/operator-type-checker: createTypeChecker', (t) => {
     t.end();
 });
 
-test('@putout/operator-type-checker: createTypeChecker: typeOptions', (t) => {
-    const typeOptions = {
-        instrumentName: 'PUTOUT_INSTRUMENT',
-        stackIndex: 4,
-    };
+test('@putout/operator-type-checker: createTypeChecker: instrumentName', (t) => {
+    const instrumentCoverage = stub();
     
-    const create = stub().returns(stub());
-    
-    const checkers = [
-        '+: -> !Identifier',
-    ];
-    
-    createTypeChecker(checkers, {
-        create,
+    createTypeChecker(['+: -> !Identifier'], {
+        instrumentCoverage,
     });
     
-    t.calledWith(create, [checkers, typeOptions]);
+    const [, , {instrumentName}] = instrumentCoverage.args[0];
+    
+    t.equal(instrumentName, 'PUTOUT_INSTRUMENT');
     t.end();
 });
