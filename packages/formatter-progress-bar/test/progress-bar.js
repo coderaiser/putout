@@ -65,3 +65,42 @@ test('formatter: progress bar: get stream', async ({ok}) => {
     
     ok(stream === stderr, 'should equal to stderr');
 });
+
+test('formatter: progress bar: fit: short name', async ({equal}) => {
+    const {_fit} = await freshImport('../lib/progress-bar.js');
+    const {name} = _fit('lib/a.js', {
+        columns: 120,
+        count: 10,
+    });
+    
+    equal(name, 'lib/a.js');
+});
+
+test('formatter: progress bar: fit: long name', async ({equal}) => {
+    const {_fit} = await freshImport('../lib/progress-bar.js');
+    const {name} = _fit('packages/server/src/admin/admin.spec.ts', {
+        columns: 60,
+        count: 100,
+    });
+    
+    equal(name, '…src/admin/admin.spec.ts');
+});
+
+test('formatter: progress bar: fit: narrow terminal: shorter bar', async ({equal}) => {
+    const {_fit} = await freshImport('../lib/progress-bar.js');
+    const {barsize} = _fit('lib/a.js', {
+        columns: 60,
+        count: 100,
+    });
+    
+    equal(barsize, 10);
+});
+
+test('formatter: progress bar: fit: not a tty', async ({equal}) => {
+    const {_fit} = await freshImport('../lib/progress-bar.js');
+    const {name} = _fit('packages/server/src/admin/admin.spec.ts', {
+        count: 100,
+    });
+    
+    equal(name, 'packages/server/src/admin/admin.spec.ts');
+});
