@@ -1,9 +1,9 @@
 {
   "name": "@putout/operator-type-checker",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
-  "description": "\ud83d\udc0aPutout operator adds ability to create type checker",
+  "description": "🐊Putout operator adds ability to create type checker",
   "homepage": "https://github.com/coderaiser/putout/tree/master/packages/operator-type-checker#readme",
   "main": "lib/type-checker.js",
   "release": false,
