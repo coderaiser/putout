@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-putout",
-  "version": "32.3.1",
+  "version": "32.3.2",
   "type": "module",
   "description": "ESLint plugin for 🐊Putout",
   "release": false,
