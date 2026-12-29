@@ -62,11 +62,9 @@ const tsRuleTester = new RuleTester({
 });
 
 tsRuleTester.run('destructuring-as-function-argument: typescript', rule, {
-    valid: [
-        `const fail = ({message}: {
+    valid: [`const fail = ({message}: {
             message?: string;
-        }) => {};`,
-    ],
+        }) => {};`],
     invalid: [{
         code: `
             const fail = ({
