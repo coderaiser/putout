@@ -1,4 +1,5 @@
 import {RuleTester} from 'eslint';
+import tsParser from '@typescript-eslint/parser';
 import {createPlugin} from '@putout/eslint/create-plugin';
 import * as _rule from './index.js';
 
@@ -47,6 +48,37 @@ ruleTester.run('destructuring-as-function-argument', rule, {
             `,
         output: `
             const hello = function({user}) {};
+            `,
+        errors: [{
+            message: 'Keep curly braces on one line when you use destructuring as function argument',
+        }],
+    }],
+});
+
+const tsRuleTester = new RuleTester({
+    languageOptions: {
+        parser: tsParser,
+    },
+});
+
+tsRuleTester.run('destructuring-as-function-argument: typescript', rule, {
+    valid: [
+        `const fail = ({message}: {
+            message?: string;
+        }) => {};`,
+    ],
+    invalid: [{
+        code: `
+            const fail = ({
+                message,
+            }: {
+                message?: string;
+            }) => {};
+            `,
+        output: `
+            const fail = ({message}: {
+                message?: string;
+            }) => {};
             `,
         errors: [{
             message: 'Keep curly braces on one line when you use destructuring as function argument',

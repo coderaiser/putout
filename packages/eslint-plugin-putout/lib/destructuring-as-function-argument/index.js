@@ -1,17 +1,44 @@
 export const category = 'destructuring';
 export const report = () => 'Keep curly braces on one line when you use destructuring as function argument';
 
-export const filter = ({text}) => /\n/.test(text);
+const splitType = ({node, text}) => {
+    const {typeAnnotation} = node;
+    
+    if (!typeAnnotation)
+        return [text, ''];
+    
+    const end = typeAnnotation.range[0] - node.range[0];
+    
+    return [
+        text.slice(0, end),
+        text.slice(end),
+    ];
+};
 
-export const fix = ({text}) => {
-    return text
+export const filter = ({node, text}) => {
+    const [braces] = splitType({
+        node,
+        text,
+    });
+    
+    return /\n/.test(braces);
+};
+
+export const fix = ({node, text}) => {
+    const [braces, type] = splitType({
+        node,
+        text,
+    });
+    
+    const line = braces
         .replace(/\n/g, '')
         .replace(/ /g, '')
         .replace(/,/g, ', ')
         .replace(', }', '}');
+    
+    return `${line}${type}`;
 };
 
-// can't use because of an error// ':has(ArrowFunctionExpression, FunctionExpression, FunctionDeclaration) > .params[type=ObjectPattern]'// Error: Unknown node type JSXElement
 export const include = () => [
     'ArrowFunctionExpression > .params[type=ObjectPattern]',
     'FunctionExpression > .params[type=ObjectPattern]',

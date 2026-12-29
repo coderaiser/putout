@@ -21,3 +21,11 @@ const login = ({
 const login = ({username, password}) => {
 };
 ```
+
+In TypeScript the type annotation is kept as is:
+
+```ts
+const fail = ({message}: {
+    message?: string;
+}) => {};
+```
