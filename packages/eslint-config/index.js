@@ -94,17 +94,6 @@ export const rules = {
     }],
     '@stylistic/indent': ['error', 4, {
         SwitchCase: 0,
-        ignoredNodes: [
-            'TSDeclareFunction TSTypeLiteral',
-            'TSMethodSignature TSTypeLiteral',
-            'TSFunctionType TSTypeLiteral',
-            'TSConstructorType TSTypeLiteral',
-            'TSCallSignatureDeclaration TSTypeLiteral',
-            'TSConstructSignatureDeclaration TSTypeLiteral',
-            'TSEmptyBodyFunctionExpression TSTypeLiteral',
-            'TSConditionalType',
-            'TSConditionalType > *',
-        ],
     }],
     '@stylistic/space-in-parens': 'error',
     '@stylistic/space-before-blocks': 'error',
