@@ -1,9 +1,9 @@
 {
   "name": "@putout/type-checker",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "author": "coderaiser <mnemonic.enemy@gmail.com> (https://github.com/coderaiser)",
-  "description": "\ud83d\udc0aPutout DSL to check AST-nodes, with coverage of checkers",
+  "description": "🐊Putout DSL to check AST-nodes, with coverage of checkers",
   "homepage": "https://github.com/coderaiser/putout/tree/master/packages/type-checker#readme",
   "main": "lib/type-checker.js",
   "exports": {
