@@ -82,12 +82,21 @@ tryCatch(send, 'hello');
 
 ## assign
 
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/64c8840957d5a9deaba583c2eb274391/7e57f322c110271c6e557fec1060ffc55c7d7ae0).
+
 ### ❌ Example of incorrect code
 
 ```js
-try {} catch(error) {
+let data;
+
+try {
+    data = await read(name);
+} catch(error) {
     log(error);
+    return;
 }
+
+send(data);
 ```
 
 ### ✅ Example of correct code
@@ -97,7 +106,10 @@ const [error, data] = await tryToCatch(read, name);
 
 if (error) {
     log(error);
+    return;
 }
+
+send(data);
 ```
 
 ## async
