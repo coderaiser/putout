@@ -65,7 +65,6 @@ export const rules = {
     '@stylistic/brace-style': 'error',
     '@stylistic/comma-dangle': ['error', 'always-multiline'],
     '@stylistic/comma-spacing': 'error',
-    '@stylistic/object-curly-spacing': ['error', 'never'],
     '@stylistic/eol-last': [
         'error',
         'always',
