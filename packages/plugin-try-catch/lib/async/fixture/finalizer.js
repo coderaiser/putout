@@ -4,4 +4,4 @@ const f = () => {
     } finally {
         exit('<anonymous:1>', 'trace.js:1');
     }
-}
+};

@@ -12,6 +12,7 @@ export const include = () => [
 ];
 
 export const filter = createTypeChecker([
+    ['-: node.finalizer -> +'],
     ['-: parentPath.scope.bindings.error.path.node.init -> +'],
     ['-: node.block.body.length', '!=', 1],
     ['-: node.block.body.0.expression -> !CallExpression'],

@@ -41,3 +41,18 @@ test('plugin-apply-try-catch: try-catch: no report: member', (t) => {
     t.noReport('member');
     t.end();
 });
+
+test('plugin-apply-try-catch: try-catch: no transform: finalizer', (t) => {
+    t.noTransform('finalizer');
+    t.end();
+});
+
+test('plugin-apply-try-catch: try-catch: transform: no-param', (t) => {
+    t.transform('no-param');
+    t.end();
+});
+
+test('plugin-apply-try-catch: try-catch: transform: bound', (t) => {
+    t.transform('bound');
+    t.end();
+});

@@ -7,6 +7,9 @@ const {
     variableDeclaration,
     ifStatement,
     identifier,
+    arrowFunctionExpression,
+    isMemberExpression,
+    blockStatement,
     callExpression,
 } = types;
 
@@ -21,27 +24,20 @@ export const applyTryCatch = (tryName) => (path) => {
     const expression = parseExpression(path);
     const args = expression.arguments;
     
-    const callNode = callExpression(identifier(tryName), [
-        expression.callee,
-        ...args,
-    ]);
+    const tryArgs = isMemberExpression(expression.callee)
+        ? [
+            arrowFunctionExpression([], expression),
+        ]
+        : [expression.callee, ...args];
+    
+    const callNode = callExpression(identifier(tryName), tryArgs);
     
     const {handler} = path.node;
-    
-    if (!handler) {
-        replaceWithMultiple(path, [
-            maybeAwait(path, callNode),
-        ]);
-        return;
-    }
     
     const {param, body} = handler;
     
     if (!param) {
-        replaceWithMultiple(path, [
-            maybeAwait(path, callNode),
-            ...body.body,
-        ]);
+        replaceWithMultiple(path, applyWithoutParam(path, maybeAwait(path, callNode), body.body));
         return;
     }
     
@@ -61,6 +57,23 @@ export const applyTryCatch = (tryName) => (path) => {
         ...bodyOfTry,
     ]);
 };
+
+function applyWithoutParam(path, callNode, body) {
+    const rest = path.node.block.body.slice(1);
+    
+    if (!body.length)
+        return [callNode, ...rest];
+    
+    const error = path.scope.hasBinding('error') ? path.scope.generateUidIdentifier('error') : identifier('error');
+    
+    return [
+        variableDeclaration('const', [
+            variableDeclarator(arrayPattern([error]), callNode),
+        ]),
+        ifStatement(error, blockStatement(body)),
+        ...rest,
+    ];
+}
 
 function parseExpression(path) {
     const expressionPath = path.get('block.body.0.expression');

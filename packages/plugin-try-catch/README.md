@@ -24,6 +24,7 @@ npm i @putout/plugin-try-catch
 
 - ✅ [apply-destructuring](#apply-destructuring);
 - ✅ [args](#args);
+- ✅ [assign](#assign);
 - ✅ [async](#async);
 - ✅ [await](#await);
 - ✅ [declare](#declare);
@@ -37,6 +38,7 @@ npm i @putout/plugin-try-catch
     "rules": {
         "try-catch/await": "on",
         "try-catch/args": "on",
+        "try-catch/assign": "on",
         "try-catch/apply-destructuring": "on",
         "try-catch/declare": "on",
         "try-catch/expand-args": "on",
@@ -76,6 +78,26 @@ tryCatch(send('hello'));
 
 ```js
 tryCatch(send, 'hello');
+```
+
+## assign
+
+### ❌ Example of incorrect code
+
+```js
+try {} catch(error) {
+    log(error);
+}
+```
+
+### ✅ Example of correct code
+
+```js
+const [error, data] = await tryToCatch(read, name);
+
+if (error) {
+    log(error);
+}
 ```
 
 ## async

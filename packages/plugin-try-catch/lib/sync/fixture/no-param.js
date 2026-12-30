@@ -1,0 +1,5 @@
+try {
+    enter();
+} catch {
+    fail();
+}

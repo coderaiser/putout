@@ -1,0 +1,6 @@
+try {
+    enter();
+} finally {
+    exit();
+}
+
