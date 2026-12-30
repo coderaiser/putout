@@ -260,3 +260,18 @@ test('eslint-config: loop-inside-test', async ({comparePlaces}) => {
 test('eslint-config: loop-inside-plugin', async ({comparePlaces}) => {
     await comparePlaces('loop-inside-plugin', []);
 });
+
+test('eslint-config: object-curly-spacing', async ({process}) => {
+    await process('object-curly-spacing');
+});
+
+test('eslint-config: object-curly-spacing: object-curly-spacing-ts', async ({comparePlaces}) => {
+    await comparePlaces('object-curly-spacing-ts', [{
+        message: `There should be no space after '{'.`,
+        rule: '@stylistic/object-curly-spacing (eslint)',
+        position: {
+            line: 1,
+            column: 16,
+        },
+    }]);
+});
