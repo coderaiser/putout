@@ -13,7 +13,7 @@ export class GistController {
     
     @Post()
     create(
-        @Body() body: GistBody
+        @Body() body: GistBody,
     ) {
         return this.gistService.create(body);
     }
@@ -21,7 +21,7 @@ export class GistController {
     @Patch(':id')
     update(
         @Param('id') id: string,
-        @Body() body: GistBody
+        @Body() body: GistBody,
     ) {
         return this.gistService.update(id, body);
     }
@@ -30,7 +30,7 @@ export class GistController {
     fork(
         @Param('id') id: string,
         @Param('revision') revision: string,
-        @Body() body: GistBody
+        @Body() body: GistBody,
     ) {
         return this.gistService.fork(body);
     }
@@ -38,7 +38,7 @@ export class GistController {
     @Get(':id/:revision')
     load(
         @Param('id') id: string,
-        @Param('revision') revision: string
+        @Param('revision') revision: string,
     ) {
         return this.gistService.load(id, revision);
     }

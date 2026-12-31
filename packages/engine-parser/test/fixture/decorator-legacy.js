@@ -1,6 +1,6 @@
 class H extends Y {
     constructor(
-        @IOptionsService optionsService: IOptionsService
+        @IOptionsService optionsService: IOptionsService,
     ) {
         super();
         console.log(optionsService);
