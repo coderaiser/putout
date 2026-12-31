@@ -1,11 +1,11 @@
-import {types} from 'putout';
+import {types, operator} from 'putout';
 
 const {
-    isArrayExpression,
-    isStringLiteral,
     isIdentifier,
     isCallExpression,
 } = types;
+
+const {createTypeChecker} = operator;
 
 export const report = () => `Success path ('+') is absent in Type Checker, all branches routes to fail ('-')`;
 
@@ -32,20 +32,15 @@ export const traverse = ({push}) => ({
     },
 });
 
-const getResult = (a) => {
-    if (isStringLiteral(a)) {
-        const {value} = a;
-        
-        if (value.startsWith('-'))
-            return false;
-    }
-    
-    if (isArrayExpression(a)) {
-        const {value} = a.elements[0];
-        
-        if (value.startsWith('-'))
-            return false;
-    }
-    
-    return true;
-};
+const startsWithMinus = (value) => value.startsWith('-');
+
+const isFailString = createTypeChecker([
+    ['-: -> !StringLiteral'],
+    ['+: value', startsWithMinus],
+]);
+
+const getResult = createTypeChecker([
+    ['-', isFailString],
+    ['-: elements.0', isFailString],
+    ['+: -> +'],
+]);

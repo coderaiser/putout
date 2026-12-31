@@ -21,6 +21,11 @@ const isDsl = createTypeChecker([
     ['+: node.value ->', hasResult],
 ]);
 
+const isGluedTuples = createTypeChecker([
+    '-: -> !MemberExpression',
+    '+: node.object -> ArrayExpression',
+]);
+
 const isSimple = createTypeChecker([
     ['+: -> Identifier'],
     ['+: -> CallExpression'],
@@ -72,7 +77,7 @@ export const traverse = ({push}) => ({
             return;
         
         for (const element of elements) {
-            if (!isArrayExpression(element))
+            if (!isArrayExpression(element) && !isGluedTuples(element))
                 push(element);
         }
     },

@@ -1,0 +1,5 @@
+createTypeChecker([
+    ['-', a],
+    ['+', b],
+    ['+', c],
+]);

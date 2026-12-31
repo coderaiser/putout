@@ -21,3 +21,8 @@ test('printer: check-if-success-possible: no report: wrong-name', (t) => {
     t.noReport('wrong-name');
     t.end();
 });
+
+test('type-checker: check-if-success-possible: no report: check-if-success-possible-not-string', (t) => {
+    t.noReport('check-if-success-possible-not-string');
+    t.end();
+});

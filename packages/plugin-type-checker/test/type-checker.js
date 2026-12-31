@@ -101,3 +101,8 @@ test('plugin-type-checker: transform: split-tuples', (t) => {
     t.transform('split-tuples');
     t.end();
 });
+
+test('plugin-type-checker: transform: split-tuples: split-tuples-many', (t) => {
+    t.transform('split-tuples-many');
+    t.end();
+});

@@ -1,0 +1,1 @@
+createTypeChecker([a.b]);

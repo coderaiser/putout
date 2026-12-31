@@ -1,0 +1,3 @@
+createTypeChecker([
+    [isA, isB],
+]);
