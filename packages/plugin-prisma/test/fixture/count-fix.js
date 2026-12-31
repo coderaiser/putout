@@ -10,5 +10,5 @@ const active = (await this
         active: true,
     })
     .aggregate((b) => ({
-    total: b.count(),
-}))).total;
+        total: b.count(),
+    }))).total;
