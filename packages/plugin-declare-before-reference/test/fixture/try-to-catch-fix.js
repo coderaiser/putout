@@ -9,7 +9,7 @@ import {tryToCatch} from 'try-to-catch';
 const program = new Command();
 
 program.exitOverride();
-const [error] = await tryToCatch(program.parseAsync, process.argv);
+const [error] = await tryToCatch(program.parseAsync.bind(program), process.argv);
 
 if (error) {
     if (error instanceof InvalidConfigError) {

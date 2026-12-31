@@ -9,6 +9,8 @@ const {
     identifier,
     arrowFunctionExpression,
     isMemberExpression,
+    isIdentifier,
+    memberExpression,
     blockStatement,
     callExpression,
 } = types;
@@ -22,13 +24,8 @@ const {
 
 export const applyTryCatch = (tryName) => (path) => {
     const expression = parseExpression(path);
-    const args = expression.arguments;
     
-    const tryArgs = isMemberExpression(expression.callee)
-        ? [
-            arrowFunctionExpression([], expression),
-        ]
-        : [expression.callee, ...args];
+    const tryArgs = parseTryArgs(expression);
     
     const callNode = callExpression(identifier(tryName), tryArgs);
     
@@ -57,6 +54,24 @@ export const applyTryCatch = (tryName) => (path) => {
         ...bodyOfTry,
     ]);
 };
+
+function parseTryArgs(expression) {
+    const {callee, arguments: args} = expression;
+    
+    if (!isMemberExpression(callee))
+        return [callee, ...args];
+    
+    const {object, computed} = callee;
+    
+    if (!isIdentifier(object) || computed)
+        return [
+            arrowFunctionExpression([], expression),
+        ];
+    
+    const bound = callExpression(memberExpression(callee, identifier('bind')), [object]);
+    
+    return [bound, ...args];
+}
 
 function applyWithoutParam(path, callNode, body) {
     const rest = path.node.block.body.slice(1);
