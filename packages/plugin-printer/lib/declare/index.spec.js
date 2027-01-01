@@ -21,3 +21,8 @@ test('printer: declare: transform: create-test', (t) => {
     t.transform('create-test');
     t.end();
 });
+
+test('plugin-printer: declare: transform: create-type-checker', (t) => {
+    t.transform('create-type-checker');
+    t.end();
+});
