@@ -106,3 +106,8 @@ test('plugin-type-checker: transform: split-tuples: split-tuples-many', (t) => {
     t.transform('split-tuples-many');
     t.end();
 });
+
+test('plugin-type-checker: transform: shorten-import', (t) => {
+    t.transform('shorten-import');
+    t.end();
+});

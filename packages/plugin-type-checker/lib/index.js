@@ -1,3 +1,4 @@
+import * as shortenImport from './shorten-import/index.js';
 import * as splitTuples from './split-tuples/index.js';
 import * as applyBooleanOperator from './apply-boolean-operator/index.js';
 import * as addMissingArrow from './add-missing-arrow/index.js';
@@ -40,4 +41,5 @@ export const rules = {
     'convert-arrow-to-checker': convertArrowToChecker,
     apply,
     'split-tuples': splitTuples,
+    'shorten-import': shortenImport,
 };
