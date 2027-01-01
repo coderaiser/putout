@@ -21,6 +21,7 @@ npm i @putout/plugin-printer -D
 - ✅ [apply-create-test-url](#apply-create-test-url);
 - ✅ [apply-linebreak](#apply-linebreak);
 - ✅ [apply-printer-declarations](#apply-printer-declarations);
+- ✅ [apply-putout-type-checker](#apply-putout-type-checker);
 - ✅ [apply-types](#apply-types);
 - ✅ [declare](#declare);
 - ✅ [declare-nearby](#declare-nearby);
@@ -28,7 +29,6 @@ npm i @putout/plugin-printer -D
 - ✅ [remove-legacy-test-declaration](#remove-legacy-test-declaration);
 - ✅ [remove-useless-maybe](#remove-useless-maybe);
 - ✅ [remove-useless-print](#remove-useless-print);
-- ✅ [apply-putout-type-checker](#apply-putout-type-checker);
 
 ## Config
 
@@ -41,13 +41,14 @@ npm i @putout/plugin-printer -D
         "printer/apply-create-test-url": "on",
         "printer/apply-linebreak": "on",
         "printer/apply-printer-declarations": "on",
+        
+        "printer/apply-putout-type-checker": "on",
         "printer/apply-types": "on",
         "printer/declare": "on",
         "printer/declare-nearby": "on",
         "printer/remove-args": "on",
         "printer/remove-useless-maybe": "on",
-        "printer/remove-useless-print": "on",
-        "printer/apply-putout-type-checker": "on"
+        "printer/remove-useless-print": "on"
     }
 }
 ```
@@ -164,6 +165,22 @@ export const ExportNamedDeclaration = (path, printer) => {
 };
 ```
 
+## apply-putout-type-checker
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/3eb72e0d1eef4c6efc142bfb438d764d/56fdb76143804f4350d845e5f7bf4da99b258c01).
+
+### ❌ Example of incorrect code
+
+```js
+import {createTypeChecker} from '#type-checker';
+```
+
+### ✅ Example of correct code
+
+```js
+import {createTypeChecker} from '@putout/type-checker';
+```
+
 ## apply-types
 
 Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/8a88fec812a52e302cf7b191eca2f49e/474ca87860d2eab755373ba9dc8b12efc4a80252).
@@ -273,22 +290,6 @@ maybe.print.newline(!wasNewline);
 ```js
 maybe.indent(wasNewline);
 print.newline();
-```
-
-## apply-putout-type-checker
-
-Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/3eb72e0d1eef4c6efc142bfb438d764d/56fdb76143804f4350d845e5f7bf4da99b258c01).
-
-### ❌ Example of incorrect code
-
-```js
-import {createTypeChecker} from '#type-checker';
-```
-
-### ✅ Example of correct code
-
-```js
-import {createTypeChecker} from '@putout/type-checker';
 ```
 
 ## License
