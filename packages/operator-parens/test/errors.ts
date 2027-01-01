@@ -1,8 +1,4 @@
-import {
-    addParens,
-    removeParens,
-    hasParens,
-} from '../lib/parens.js';
+import {addParens, removeParens, hasParens} from '../lib/parens.js';
 
 // THROWS Argument of type 'number' is not assignable to parameter of type 'NodePath_Final'.
 addParens(5);

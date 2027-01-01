@@ -2,11 +2,7 @@ import {performance} from 'node:perf_hooks';
 import {test} from 'supertape';
 import putout from 'putout';
 import {runPlugins} from '#runner';
-import {
-    getTime,
-    resetTime,
-    setTime,
-} from '#time';
+import {getTime, resetTime, setTime} from '#time';
 
 const getPass = ({pass}) => pass;
 

@@ -1,9 +1,5 @@
 import test from 'supertape';
-import {
-    parse,
-    traverse,
-    template,
-} from 'putout';
+import {parse, traverse, template} from 'putout';
 import getVarsOriginal from './get-vars/index.js';
 import {readFixtures} from './fixture.js';
 

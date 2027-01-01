@@ -1,8 +1,4 @@
-import {
-    basename,
-    dirname,
-    join,
-} from 'node:path';
+import {basename, dirname, join} from 'node:path';
 import {operator} from 'putout';
 
 const {

@@ -1,8 +1,4 @@
-import {
-    join,
-    basename,
-    dirname,
-} from 'node:path/posix';
+import {join, basename, dirname} from 'node:path/posix';
 import {types} from '@putout/babel';
 import {tryCatch} from 'try-catch';
 import {

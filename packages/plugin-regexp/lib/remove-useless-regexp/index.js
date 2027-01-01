@@ -1,8 +1,4 @@
-import {
-    template,
-    types,
-    operator,
-} from 'putout';
+import {template, types, operator} from 'putout';
 import * as regexp from './regexp.js';
 
 const {

@@ -1,8 +1,4 @@
-import {
-    parse,
-    print,
-    transform,
-} from 'putout';
+import {parse, print, transform} from 'putout';
 import {tryCatch} from 'try-catch';
 import * as pluginGenerate from './plugin-generate.js';
 

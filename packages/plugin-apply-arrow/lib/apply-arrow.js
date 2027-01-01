@@ -1,8 +1,4 @@
-import {
-    print,
-    types,
-    operator,
-} from 'putout';
+import {print, types, operator} from 'putout';
 
 const {createTypeChecker} = operator;
 

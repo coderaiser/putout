@@ -1,9 +1,5 @@
 import {Node, Program} from '@putout/babel';
-import {
-    Format,
-    Semantics,
-    Visitors,
-} from '@putout/printer';
+import {Format, Semantics, Visitors} from '@putout/printer';
 
 export type PrinterFormat = Format;
 

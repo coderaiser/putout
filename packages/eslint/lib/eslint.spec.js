@@ -1,10 +1,6 @@
 import process from 'node:process';
 import {test, stub} from 'supertape';
-import {
-    eslint,
-    _noConfigFound,
-    convertToPlace,
-} from './eslint.js';
+import {eslint, _noConfigFound, convertToPlace} from './eslint.js';
 
 test('putout: eslint: places', async (t) => {
     const [, result] = await eslint({

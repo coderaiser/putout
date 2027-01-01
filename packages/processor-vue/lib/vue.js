@@ -1,10 +1,6 @@
 import {lint as lintCSS} from '@putout/processor-css';
 import {convertCssToJs, convertJsToCss} from '@putout/operator-css';
-import {
-    __css,
-    fromJS,
-    toJS,
-} from '@putout/operator-json';
+import {__css, fromJS, toJS} from '@putout/operator-json';
 import {tryCatch} from 'try-catch';
 
 const transformPrintBlock = (list) => (block, i) => printBlock(block, list[i]);

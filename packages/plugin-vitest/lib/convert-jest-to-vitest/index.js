@@ -1,8 +1,4 @@
-import {
-    template,
-    types,
-    operator,
-} from 'putout';
+import {template, types, operator} from 'putout';
 
 const {replaceWith} = operator;
 const {isCallExpression} = types;

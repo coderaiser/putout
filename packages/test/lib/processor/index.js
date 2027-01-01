@@ -1,13 +1,5 @@
-import {
-    readFile,
-    writeFile,
-    unlink,
-} from 'node:fs/promises';
-import {
-    join,
-    extname,
-    basename,
-} from 'node:path';
+import {readFile, writeFile, unlink} from 'node:fs/promises';
+import {join, extname, basename} from 'node:path';
 import {tryToCatch} from 'try-to-catch';
 import test from 'supertape';
 import {initProcessFile} from '@putout/cli-process-file';

@@ -1,8 +1,4 @@
-import {
-    Node,
-    NodePath,
-    Binding,
-} from '@putout/babel';
+import {Node, NodePath, Binding} from '@putout/babel';
 
 export function isSimple(a: Node): boolean;
 export function extract(node: NodePath | Node): string;

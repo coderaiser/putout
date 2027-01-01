@@ -1,8 +1,4 @@
-import {
-    operator,
-    template,
-    types,
-} from 'putout';
+import {operator, template, types} from 'putout';
 
 const {
     compare,

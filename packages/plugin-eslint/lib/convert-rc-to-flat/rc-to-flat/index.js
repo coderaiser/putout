@@ -1,8 +1,4 @@
-import {
-    operator,
-    types,
-    template,
-} from 'putout';
+import {operator, types, template} from 'putout';
 
 const {
     objectProperty,

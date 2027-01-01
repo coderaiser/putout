@@ -1,10 +1,6 @@
 import {test} from 'supertape';
 import {montag} from 'montag';
-import {
-    parse,
-    print,
-    transform,
-} from 'putout';
+import {parse, print, transform} from 'putout';
 
 test('putout: parser: print: printer: babel: preserve format', (t) => {
     const source = montag`

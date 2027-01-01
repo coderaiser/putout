@@ -1,8 +1,4 @@
-import {
-    toJS,
-    fromJS,
-    __markdown,
-} from '@putout/operator-json';
+import {toJS, fromJS, __markdown} from '@putout/operator-json';
 import {
     convertJsToMarkdown,
     convertMarkdownToJs,

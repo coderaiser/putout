@@ -1,9 +1,5 @@
 import {test} from 'supertape';
-import {
-    template,
-    operator,
-    print,
-} from 'putout';
+import {template, operator, print} from 'putout';
 import {tryCatch} from 'try-catch';
 import {
     addClassName,

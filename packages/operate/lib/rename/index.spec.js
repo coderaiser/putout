@@ -1,10 +1,6 @@
 import test from 'supertape';
 import {montag} from 'montag';
-import {
-    parse,
-    print,
-    traverse,
-} from 'putout';
+import {parse, print, traverse} from 'putout';
 import {rename} from './index.js';
 
 test('putout: operate: rename: assignment pattern', (t) => {

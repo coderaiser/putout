@@ -1,8 +1,4 @@
-import {
-    __ignore,
-    toJS,
-    fromJS,
-} from '@putout/operator-json';
+import {__ignore, toJS, fromJS} from '@putout/operator-json';
 
 const {stringify} = JSON;
 const rmLast = (a) => !a.endsWith('\n') ? a : a.slice(0, -1);

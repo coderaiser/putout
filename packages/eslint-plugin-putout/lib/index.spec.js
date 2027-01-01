@@ -1,11 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {test} from 'supertape';
 import {lint} from '@putout/eslint/lint';
-import {
-    recommended,
-    safe,
-    safeAlign,
-} from '#eslint-plugin-putout';
+import {recommended, safe, safeAlign} from '#eslint-plugin-putout';
 
 test('eslint-plugin-putout: config: recommended', (t) => {
     const [code] = lint('debugger', {

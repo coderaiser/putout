@@ -1,9 +1,5 @@
 import test from 'supertape';
-import {
-    __filesystem,
-    toJS,
-    fromJS,
-} from '@putout/operator-json';
+import {__filesystem, toJS, fromJS} from '@putout/operator-json';
 import {
     parse,
     transform,

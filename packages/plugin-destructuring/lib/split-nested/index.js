@@ -1,8 +1,4 @@
-import {
-    types,
-    template,
-    operator,
-} from 'putout';
+import {types, template, operator} from 'putout';
 
 const matchesNestedDefault = (a) => !isRestElement(a) && isNestedDefault(a);
 

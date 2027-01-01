@@ -1,8 +1,4 @@
-import {
-    print,
-    types,
-    operator,
-} from 'putout';
+import {print, types, operator} from 'putout';
 
 const {awaitExpression} = types;
 const {replaceWith, addParens} = operator;

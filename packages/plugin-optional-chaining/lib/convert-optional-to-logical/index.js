@@ -1,8 +1,4 @@
-import {
-    template,
-    operator,
-    types,
-} from 'putout';
+import {template, operator, types} from 'putout';
 import {getLogical} from '../get-logical.js';
 
 export const report = () => `Use Logical Expression instead of Optional Chaining`;

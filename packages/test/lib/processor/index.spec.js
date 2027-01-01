@@ -1,8 +1,4 @@
-import {
-    stat,
-    unlink,
-    readFile,
-} from 'node:fs/promises';
+import {stat, unlink, readFile} from 'node:fs/promises';
 import {tryToCatch} from 'try-to-catch';
 import {operator} from 'putout';
 import {stub} from 'supertape';

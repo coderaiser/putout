@@ -1,14 +1,6 @@
 import {readFile} from 'node:fs/promises';
-import {
-    readFileSync,
-    writeFileSync,
-    unlinkSync,
-} from 'node:fs';
-import {
-    join,
-    extname,
-    basename,
-} from 'node:path';
+import {readFileSync, writeFileSync, unlinkSync} from 'node:fs';
+import {join, extname, basename} from 'node:path';
 import process from 'node:process';
 import {eslint} from '@putout/eslint';
 import {tryToCatch} from 'try-to-catch';

@@ -1,8 +1,4 @@
-import {
-    parse,
-    operator,
-    print,
-} from 'putout';
+import {parse, operator, print} from 'putout';
 import {test} from 'supertape';
 import {getPathAfterRequires} from './get-path-after-requires.js';
 

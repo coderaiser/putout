@@ -1,10 +1,6 @@
 import test from 'supertape';
 import {montag} from 'montag';
-import {
-    parse,
-    print,
-    traverse,
-} from 'putout';
+import {parse, print, traverse} from 'putout';
 import {renameProperty} from './rename-property.js';
 
 test('putout: operate: rename-property: rename', (t) => {

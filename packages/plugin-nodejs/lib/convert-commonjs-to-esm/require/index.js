@@ -1,9 +1,5 @@
 import justCamelCase from 'just-camel-case';
-import {
-    types,
-    operator,
-    template,
-} from 'putout';
+import {types, operator, template} from 'putout';
 
 const {
     awaitExpression,

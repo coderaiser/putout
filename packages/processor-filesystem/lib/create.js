@@ -1,10 +1,6 @@
 import * as _filesystemCLI from '@putout/cli-filesystem';
 import {inject, eject} from '@putout/operator-filesystem/maybe';
-import {
-    fromJS,
-    toJS,
-    __filesystem,
-} from '@putout/operator-json';
+import {fromJS, toJS, __filesystem} from '@putout/operator-json';
 import {isFilesystem} from './is-filesystem.js';
 import {maybeFromSimple} from './from-simple.js';
 

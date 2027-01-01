@@ -1,8 +1,4 @@
-import {
-    types,
-    operator,
-    template,
-} from 'putout';
+import {types, operator, template} from 'putout';
 import {
     TEST,
     TEST_ONLY,

@@ -1,14 +1,6 @@
 import test from 'supertape';
-import {
-    parse,
-    print,
-    traverse,
-} from 'putout';
-import {
-    addParens,
-    removeParens,
-    hasParens,
-} from './parens.js';
+import {parse, print, traverse} from 'putout';
+import {addParens, removeParens, hasParens} from './parens.js';
 
 test('putout: operator: parens: removeParens: putout', (t) => {
     const source = '(b = 3)';

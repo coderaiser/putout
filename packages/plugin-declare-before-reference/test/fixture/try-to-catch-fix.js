@@ -1,9 +1,5 @@
 import chalk from 'chalk';
-import {
-    Command,
-    Option,
-    CommanderError,
-} from 'commander';
+import {Command, Option, CommanderError} from 'commander';
 import {tryToCatch} from 'try-to-catch';
 
 const program = new Command();

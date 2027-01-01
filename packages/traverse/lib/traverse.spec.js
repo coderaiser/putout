@@ -1,10 +1,6 @@
 import {test, stub} from 'supertape';
 import {template, parse} from 'putout';
-import {
-    traverse,
-    superTraverse,
-    contains,
-} from './traverse.js';
+import {traverse, superTraverse, contains} from './traverse.js';
 
 test('putout: traverse', (t) => {
     const node = template.ast(`

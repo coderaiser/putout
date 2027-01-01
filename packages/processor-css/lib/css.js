@@ -2,11 +2,7 @@ import stylelint from 'stylelint';
 import {cosmiconfig} from 'cosmiconfig';
 import {alignSpaces} from 'align-spaces';
 import {convertJsToCss, convertCssToJs} from '@putout/operator-css';
-import {
-    __css,
-    toJS,
-    fromJS,
-} from '@putout/operator-json';
+import {__css, toJS, fromJS} from '@putout/operator-json';
 import {createConfigLoader} from './config-loader.js';
 
 const loadConfig = createConfigLoader({

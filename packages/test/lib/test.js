@@ -13,11 +13,7 @@ import currify from 'currify';
 import {createProgress} from '@putout/engine-runner/progress';
 import {createError} from './create-error.js';
 import {preTest} from './pre-test.js';
-import {
-    format,
-    noFormat,
-    formatMany,
-} from './format/index.js';
+import {format, noFormat, formatMany} from './format/index.js';
 import {maybeDirectory} from './maybe-directory.js';
 import {
     readFixture,

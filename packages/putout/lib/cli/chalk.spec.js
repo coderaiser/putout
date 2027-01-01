@@ -1,9 +1,5 @@
 import test from 'supertape';
-import {
-    red,
-    green,
-    bgBlueBright,
-} from './chalk.js';
+import {red, green, bgBlueBright} from './chalk.js';
 
 test('putout: cli: chalk: red', (t) => {
     const result = red('hello');

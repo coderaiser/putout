@@ -1,9 +1,5 @@
 import {tryCatch} from 'try-catch';
-import {
-    parse,
-    print,
-    operator,
-} from 'putout';
+import {parse, print, operator} from 'putout';
 import {createGetPrivateImports} from '#private-imports';
 import {determineImportType} from '#determine-import-type';
 import {getImportsTuples} from '#get-imports-tuples';

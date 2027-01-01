@@ -1,8 +1,4 @@
-import {
-    parse,
-    print,
-    transform,
-} from 'putout';
+import {parse, print, transform} from 'putout';
 import {parseOptions} from 'putout/parse-options';
 
 export default () => ({

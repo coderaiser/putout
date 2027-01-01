@@ -1,8 +1,4 @@
-import {
-    types,
-    operator,
-    template,
-} from 'putout';
+import {types, operator, template} from 'putout';
 import {getProperty} from '../get-property.js';
 
 const {replaceWithMultiple} = operator;

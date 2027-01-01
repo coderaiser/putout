@@ -1,11 +1,7 @@
 import {createTest} from '@putout/test/processor';
 import {montag} from 'montag';
 import * as madcut from 'madcut/plugin';
-import {
-    find,
-    branch,
-    merge,
-} from '../lib/markdown.js';
+import {find, branch, merge} from '../lib/markdown.js';
 
 const test = createTest(import.meta.url, {
     extension: 'md',

@@ -1,8 +1,4 @@
-import {
-    toJS,
-    fromJS,
-    __sql,
-} from '@putout/operator-json';
+import {toJS, fromJS, __sql} from '@putout/operator-json';
 import {convertJsToSql, convertSqlToJs} from 'happy-sql';
 
 export const files = ['*.sql'];

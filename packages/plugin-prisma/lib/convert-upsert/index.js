@@ -1,10 +1,6 @@
 import {createQueryRule} from '../query.js';
 import {parseWhere} from '../where.js';
-import {
-    includeSteps,
-    join,
-    selectSteps,
-} from '../shape.js';
+import {includeSteps, join, selectSteps} from '../shape.js';
 import {isFlat} from '../data.js';
 import {
     arrayExpression,

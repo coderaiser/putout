@@ -2,11 +2,7 @@ import {test, stub} from 'supertape';
 import putout from 'putout';
 import {tryCatch} from 'try-catch';
 import {runPlugins} from '#runner';
-import {
-    resetTime,
-    setTime,
-    getTime,
-} from '#time';
+import {resetTime, setTime, getTime} from '#time';
 import template, {_log} from './index.js';
 
 const isUndefined = (a) => typeof a === 'undefined';

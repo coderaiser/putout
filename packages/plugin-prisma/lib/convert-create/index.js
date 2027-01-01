@@ -1,15 +1,7 @@
 import {createQueryRule} from '../query.js';
-import {
-    includeSteps,
-    join,
-    selectSteps,
-} from '../shape.js';
+import {includeSteps, join, selectSteps} from '../shape.js';
 import {isFlat, isFlatList} from '../data.js';
-import {
-    isTrue,
-    object,
-    stringLiteral,
-} from '../ast.js';
+import {isTrue, object, stringLiteral} from '../ast.js';
 
 export const {
     report,

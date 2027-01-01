@@ -1,10 +1,6 @@
 import {extend} from 'supertape';
 import {parse, print} from 'putout';
-import {
-    toJS,
-    fromJS,
-    __filesystem,
-} from '@putout/operator-json';
+import {toJS, fromJS, __filesystem} from '@putout/operator-json';
 import {parseSimpleFilesystem} from './parse-simple-filesystem.js';
 
 const {isArray} = Array;

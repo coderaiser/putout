@@ -1,8 +1,4 @@
-import {
-    template,
-    operator,
-    types,
-} from 'putout';
+import {template, operator, types} from 'putout';
 
 const {isArrowFunctionExpression} = types;
 const {insertAfter, getBinding} = operator;

@@ -2,11 +2,7 @@ import {montag} from 'montag';
 import test from 'supertape';
 import {putout, traverse} from 'putout';
 import {tryCatch} from 'try-catch';
-import {
-    parse,
-    generate,
-    print,
-} from '../lib/parser.js';
+import {parse, generate, print} from '../lib/parser.js';
 import {readFixtures} from './fixture.js';
 
 const fixture = readFixtures([

@@ -1,11 +1,7 @@
 import {types} from '@putout/babel';
 import {replaceWith, getProperty} from '@putout/operate';
 import {__filesystem_name} from '@putout/operator-json';
-import {
-    findFile,
-    getFilename,
-    getFileType,
-} from '@putout/operator-filesystem';
+import {findFile, getFilename, getFileType} from '@putout/operator-filesystem';
 
 const {
     stringLiteral,

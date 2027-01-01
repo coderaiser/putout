@@ -1,9 +1,5 @@
 import removeBlankLines from 'remove-blank-lines';
-import {
-    toJS,
-    fromJS,
-    isJSON,
-} from '@putout/operator-json';
+import {toJS, fromJS, isJSON} from '@putout/operator-json';
 
 export const files = ['*.json'];
 

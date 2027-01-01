@@ -1,8 +1,4 @@
-import {
-    traverse,
-    superTraverse,
-    contains,
-} from '../lib/traverse.js';
+import {traverse, superTraverse, contains} from '../lib/traverse.js';
 
 // THROWS Expected 2 arguments, but got 1
 traverse(5);

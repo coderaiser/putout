@@ -2620,11 +2620,7 @@ export const fix = (path) => {
 ☝️ *When you need, you can use [@babel/types](https://babeljs.io/docs/en/next/babel-types.html), [template](https://babeljs.io/docs/en/next/babel-template.html) and [generate](https://babeljs.io/docs/en/babel-generator). All of this can be gotten from **🐊Putout**:*
 
 ```js
-import {
-    types,
-    template,
-    generate,
-} from 'putout';
+import {types, template, generate} from 'putout';
 ```
 
 ### Operator

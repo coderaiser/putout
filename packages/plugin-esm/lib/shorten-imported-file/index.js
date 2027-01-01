@@ -1,8 +1,4 @@
-import {
-    join,
-    dirname,
-    basename,
-} from 'node:path';
+import {join, dirname, basename} from 'node:path';
 import {tryCatch} from 'try-catch';
 import {
     parse,

@@ -1,8 +1,4 @@
-import {
-    types,
-    operator,
-    template,
-} from 'putout';
+import {types, operator, template} from 'putout';
 
 const createHasProperty = (name, propertyName) => (properties) => {
     for (const property of properties) {
