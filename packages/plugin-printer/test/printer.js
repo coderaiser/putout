@@ -71,3 +71,8 @@ test('plugin-printer: transform: declare-nearby', (t) => {
     t.transform('declare-nearby');
     t.end();
 });
+
+test('plugin-printer: transform: apply-putout-type-checker', (t) => {
+    t.transform('apply-putout-type-checker');
+    t.end();
+});

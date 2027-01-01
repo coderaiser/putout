@@ -1,3 +1,4 @@
+import * as applyPutoutTypeChecker from './apply-putout-type-checker/index.js';
 import * as declareNearby from './declare-nearby/index.js';
 import * as applyPrinterDeclarations from './apply-printer-declarations/index.js';
 import * as removeUselessPrint from './remove-useless-print/index.js';
@@ -26,4 +27,5 @@ export const rules = {
     'remove-useless-maybe': removeUselessMaybe,
     'remove-useless-print': removeUselessPrint,
     'declare-nearby': declareNearby,
+    'apply-putout-type-checker': applyPutoutTypeChecker,
 };

@@ -28,6 +28,7 @@ npm i @putout/plugin-printer -D
 - ✅ [remove-legacy-test-declaration](#remove-legacy-test-declaration);
 - ✅ [remove-useless-maybe](#remove-useless-maybe);
 - ✅ [remove-useless-print](#remove-useless-print);
+- ✅ [apply-putout-type-checker](#apply-putout-type-checker);
 
 ## Config
 
@@ -45,7 +46,8 @@ npm i @putout/plugin-printer -D
         "printer/declare-nearby": "on",
         "printer/remove-args": "on",
         "printer/remove-useless-maybe": "on",
-        "printer/remove-useless-print": "on"
+        "printer/remove-useless-print": "on",
+        "printer/apply-putout-type-checker": "on"
     }
 }
 ```
@@ -271,6 +273,22 @@ maybe.print.newline(!wasNewline);
 ```js
 maybe.indent(wasNewline);
 print.newline();
+```
+
+## apply-putout-type-checker
+
+Checkout in 🐊[**Putout Editor**](https://putout.cloudcmd.io/#/gist/3eb72e0d1eef4c6efc142bfb438d764d/56fdb76143804f4350d845e5f7bf4da99b258c01).
+
+### ❌ Example of incorrect code
+
+```js
+import {createTypeChecker} from '#type-checker';
+```
+
+### ✅ Example of correct code
+
+```js
+import {createTypeChecker} from '@putout/type-checker';
 ```
 
 ## License
