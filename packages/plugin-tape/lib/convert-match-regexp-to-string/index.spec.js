@@ -26,3 +26,18 @@ test('plugin-tape: convert-match-regexp-to-string: no transform: not-simple', (t
     t.noTransform('not-simple');
     t.end();
 });
+
+test('plugin-tape: convert-match-regexp-to-string: transform: escaped', (t) => {
+    t.transform('escaped');
+    t.end();
+});
+
+test('plugin-tape: convert-match-regexp-to-string: no transform: meaningful-escape', (t) => {
+    t.noTransform('meaningful-escape');
+    t.end();
+});
+
+test('plugin-tape: convert-match-regexp-to-string: no transform: flags', (t) => {
+    t.noTransform('flags');
+    t.end();
+});
