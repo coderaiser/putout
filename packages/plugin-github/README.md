@@ -23,7 +23,7 @@ npm i @putout/plugin-github -D
 - ✅ [add-madrun-init](#add-madrun-init);
 - ✅ [convert-npm-to-bun](#convert-npm-to-bun);
 - ✅ [convert-typos-to-typos-ai](#convert-typos-to-typos-ai);
-- ✅ [insert-rust](#insert-rust);
+- ✅ [insert-rust](#install-rust);
 - ✅ [install-bun](#install-bun);
 - ✅ [remove-empty-needs](#remove-empty-needs);
 - ✅ [remove-useless-with-from-typos-step](#remove-useless-with-from-typos-step);
@@ -56,9 +56,9 @@ npm i @putout/plugin-github -D
 }
 ```
 
-## add-continue-on-error-to-coveralls
+## add-continue-on-error-to-add-and-commit
 
-Add ability to continue when cannot submit coverage to Coveralls using [`continue-on-error`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error).
+Add ability to continue when cannot commit fixes using [`continue-on-error`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error).
 
 ```diff
   - name: Commit fixes
