@@ -41,3 +41,8 @@ test('plugin-regexp/simplify: meta', (t) => {
     t.noTransform('meta');
     t.end();
 });
+
+test('plugin-regexp: convert-to-string: transform: escaped', (t) => {
+    t.transform('escaped');
+    t.end();
+});

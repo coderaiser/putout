@@ -24,11 +24,13 @@ const check = (flags) => ({__b}) => {
     return false;
 };
 
+const unescape = (a) => a.replaceAll(/\\(.)/g, '$1');
+
 const transform = ({__b}, path) => {
     const {pattern} = __b;
     const regExpPath = path.get('arguments.0');
     
-    replaceWith(regExpPath, stringLiteral(pattern));
+    replaceWith(regExpPath, stringLiteral(unescape(pattern)));
     
     return path;
 };
