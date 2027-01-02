@@ -15,7 +15,7 @@ npm i putout @putout/plugin-react-router -D
 
 - ✅ [declare](#declare);
 - ✅ [v6-convert-component-to-element](#v6-convert-component-to-element);
-- ✅ [v6-convert-switch-to-routers](#v6-convert-switch-to-routers);
+- ✅ [v6-convert-switch-to-routers](#v6-convert-switch-to-routes);
 - ✅ [v7-apply-memory-router](#v7-apply-memory-router);
 - ✅ [v7-remove-useless-server](#v7-remove-useless-server);
 - ✅ [v7-split-multi-segment-route](#v7-split-multi-segment-route);

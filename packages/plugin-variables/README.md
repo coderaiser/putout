@@ -18,8 +18,8 @@ npm i @putout/plugin-variables -D
 ## Rules
 
 - ✅ [apply-declarations-order](#apply-declarations-order);
-- ✅ [convert-const-to-let](#convert-const-to-let');
-- ✅ [extract-keywords](#extract-keywords');
+- ✅ [convert-const-to-let](#convert-const-to-let);
+- ✅ [extract-keywords](#extract-keywords);
 - ✅ [remove-unused](#remove-unused);
 - ✅ [remove-useless](#remove-useless);
 - ✅ [remove-useless-assignment](#remove-useless-assignmenn);
@@ -57,7 +57,7 @@ npm i @putout/plugin-variables -D
 
 ## apply-declarations-order
 
-Helps to [reuse duplicate init](#reuse-duplicate-init'). Checkout in 🐊[**Putout Editor**](https://putout.vercel.app/#/gist/b70ff926b36e1e97ec7129aa0e0458a7/ece0a706de2fd24a66b4671284f7f75017f3c268).
+Helps to [reuse duplicate init](#reuse-duplicate-init). Checkout in 🐊[**Putout Editor**](https://putout.vercel.app/#/gist/b70ff926b36e1e97ec7129aa0e0458a7/ece0a706de2fd24a66b4671284f7f75017f3c268).
 
 ### ❌ Example of incorrect code
 
